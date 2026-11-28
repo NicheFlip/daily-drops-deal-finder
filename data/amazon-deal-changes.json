@@ -1,51 +1,5 @@
 {
-  "updated": "2026-11-28T23:11:12.758101+00:00",
-  "changes": [
-    {
-      "asin": "B0HNMM62Q4",
-      "title": "Cordless Vacuum Cleaners for Home, 55Kpa Suction, Max 70Min Runtime | 600W Bushless Motor, Self-Standing, LED Display, Anti-tangle, Lightweight Vacuum Cleaners for Pet Hair, Carpet",
-      "previousObservedPrice": 219.99,
-      "currentObservedPrice": 89.99,
-      "dropPercent": 59.1,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-28T23:11:12.758101+00:00",
-      "url": "https://www.amazon.com/dp/B0HNMM62Q4",
-      "seller": "NeaTec",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B0FWK41WF2",
-      "title": "eufy C28 Robot Vacuum and Mop for Pet Hair, 15,000 Pa, HydroJet Roller Mop | Self-Clean Mop, Zero-Tangle, Auto Mop Washing&Drying, Self-Emptying&Refilling, Hard Floor&Carpet, Upgra",
-      "previousObservedPrice": 799.99,
-      "currentObservedPrice": 379.99,
-      "dropPercent": 52.5,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-28T23:11:12.758101+00:00",
-      "url": "https://www.amazon.com/dp/B0FWK41WF2",
-      "seller": "Anker EufyHome",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B072LVG9NM",
-      "title": "Scotch-Brite Scrub Dots Non-Scratch Scrub Sponge, Rinses Clean, for Washing Dishes and Cleaning Kitchen, 3 Scrub Sponges",
-      "previousObservedPrice": 3.86,
-      "currentObservedPrice": 3.59,
-      "dropPercent": 7.0,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-28T23:11:12.758101+00:00",
-      "url": "https://www.amazon.com/dp/B072LVG9NM",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-11-28T23:41:19.385207+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
