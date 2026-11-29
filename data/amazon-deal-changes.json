@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-29T19:41:14.327443+00:00",
+  "updated": "2026-11-29T20:11:12.784272+00:00",
   "changes": [
     {
-      "asin": "B0CB1R8MHC",
-      "title": "Maxwell House K-Cup Coffee Pods, 48 ct Box, Original Roast Medium Roast | Smooth & Rich Medium Roast Coffee Pods, Full-Bodied Flavor, Rich Aroma, Compatible with All Keurig Brewers",
-      "previousObservedPrice": 21.99,
-      "currentObservedPrice": 13.97,
-      "dropPercent": 36.5,
-      "newObservedLow": true,
-      "checkedAt": "2026-11-29T19:41:14.327443+00:00",
-      "url": "https://www.amazon.com/dp/B0CB1R8MHC",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
+      "asin": "B0HLG4L7ZS",
+      "title": "5 Pack Closet Organizers and Storage, Reinforced Stackable Closet 16.73\" in | Foldable Closet Storage Bins for Clothes, Towels, Stackable Wardrobe Shelf Organizer for Bedroom & Lau",
+      "previousObservedPrice": 59.99,
+      "currentObservedPrice": 34.18,
+      "dropPercent": 43.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T20:11:12.784272+00:00",
+      "url": "https://www.amazon.com/dp/B0HLG4L7ZS",
+      "seller": "Woot",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
