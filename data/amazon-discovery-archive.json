@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T17:41:14.777852+00:00",
+  "updated": "2026-11-29T18:11:14.083509+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0GVSP6B3M",
+      "title": "3D Printed Dragon Egg with Articulated Crystal Design | Surprise Toy for Kids, Fidget Dragon Inside, Cool Party Favors, For Boys Girls Teen Ages 5-7 4-6 8-12",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0GVSP6B3M",
+      "imageUrl": "https://m.media-amazon.com/images/I/41f8OHm4DuL._SL160_.jpg",
+      "price": 5.99,
+      "referencePrice": 9.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T18:11:14.083509+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "YIFENGTEC",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B01COSEDKS",
       "title": "VTech Drill and Learn Toolbox",
