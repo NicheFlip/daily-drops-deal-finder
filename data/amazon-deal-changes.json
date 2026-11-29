@@ -1,51 +1,5 @@
 {
-  "updated": "2026-11-29T23:11:13.703398+00:00",
-  "changes": [
-    {
-      "asin": "B0HKNJYRKD",
-      "title": "Robot Vacuum and Mop, 8000Pa Strong Suction, 2in1 Vacuum Robot for Pet Hair | Schedule Cleaning, Obstacle Avoidance, App Control, Self-Charging, for Hard Floor & Low-Pile Carpet",
-      "previousObservedPrice": 472.99,
-      "currentObservedPrice": 125.99,
-      "dropPercent": 73.4,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-29T23:11:13.703398+00:00",
-      "url": "https://www.amazon.com/dp/B0HKNJYRKD",
-      "seller": "Zhuina11",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B0GLQYTWSL",
-      "title": "Cuisinart Coffee Maker, Personal Brew, Programmable, 12-Cup, DCC-12 | Automatic coffee machine for home brewing convenience, adjustable brew strength, stainless steel/black",
-      "previousObservedPrice": 59.99,
-      "currentObservedPrice": 50.99,
-      "dropPercent": 15.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-11-29T23:11:13.703398+00:00",
-      "url": "https://www.amazon.com/dp/B0GLQYTWSL",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    },
-    {
-      "asin": "B0DPNKGT13",
-      "title": "bella Fits-Anywhere\u2122 SAUTE Make & Take Skillet, Non-Toxic Ceramic, Seaglass",
-      "previousObservedPrice": 29.99,
-      "currentObservedPrice": 25.49,
-      "dropPercent": 15.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-11-29T23:11:13.703398+00:00",
-      "url": "https://www.amazon.com/dp/B0DPNKGT13",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-11-29T23:41:12.651988+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
