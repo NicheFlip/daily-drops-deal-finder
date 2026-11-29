@@ -1,5 +1,21 @@
 {
-  "updated": "2026-11-29T13:11:11.983799+00:00",
-  "changes": [],
+  "updated": "2026-11-29T13:41:13.945177+00:00",
+  "changes": [
+    {
+      "asin": "B0C7QGYY65",
+      "title": "Ellinjan Farm Animals Toys for Toddlers Girls Boys, Big Red Barn Farm with Figures Animals and Tractor Toy for Kids, Farm Playset Educational Learning Toys, Ideal Christmas Birthda",
+      "previousObservedPrice": 28.99,
+      "currentObservedPrice": 16.99,
+      "dropPercent": 41.4,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-29T13:41:13.945177+00:00",
+      "url": "https://www.amazon.com/dp/B0C7QGYY65",
+      "seller": "Ellinjan",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
