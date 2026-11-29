@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T20:11:12.784272+00:00",
+  "updated": "2026-11-29T20:41:12.696576+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B07JPFHQKG",
+      "title": "DEWALT 20V MAX XR Jig Saw, 3,200 Blade Speed, Cordless, Brushless Motor, LED Light, Bare Tool Only (DCS334B)",
+      "category": "ToolsAndHomeImprovement",
+      "url": "https://www.amazon.com/dp/B07JPFHQKG",
+      "imageUrl": "https://m.media-amazon.com/images/I/51-jKoyzPrL._SL160_.jpg",
+      "price": 113.99,
+      "referencePrice": 239.0,
+      "discountPercent": 52,
+      "dealScore": 12,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 118.05,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T20:41:12.696576+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Atlantic Prime.",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B07PK5C8WN",
       "title": "Green Mountain Nantucket Blend Coffee, K-Cup Pods, 48 Count | Medium roast, Buttery caramel notes with smoky hint, Responsibly sourced, Kosher, Compatible with all Keurig brewers",
