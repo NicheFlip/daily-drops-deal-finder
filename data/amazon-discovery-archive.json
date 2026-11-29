@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T05:41:12.975767+00:00",
+  "updated": "2026-11-29T06:11:14.845984+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0G67636H9",
+      "title": "Philips Sonicare 7300 Rechargeable Electric Toothbrush, 3 Brush Head, Black | 2000% More Plaque Removal\u00b9, Visual Pressure Sensor, 12 Brush Settings, 21-Day Battery, App Connected, ",
+      "category": "HealthPersonalCare",
+      "url": "https://www.amazon.com/dp/B0G67636H9",
+      "imageUrl": "https://m.media-amazon.com/images/I/41syhfzQWHL._SL160_.jpg",
+      "price": 99.96,
+      "referencePrice": 199.99,
+      "discountPercent": 50,
+      "dealScore": 10,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T06:11:14.845984+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HBB2N79H",
       "title": "Christmas Decorations - Set of 4 Double-Sided Print Christmas Pillow Covers | Red Wreath Snowman Joy Merry Christmas Throw Pillow Covers 18\" x 18\" - Xmas Favors Supplies for Couch ",
