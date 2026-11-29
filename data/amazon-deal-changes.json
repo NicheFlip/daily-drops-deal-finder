@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-29T02:41:12.726635+00:00",
+  "updated": "2026-11-29T03:41:13.005100+00:00",
   "changes": [
     {
-      "asin": "B000S5S1AI",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
-      "previousObservedPrice": 4.0,
-      "currentObservedPrice": 1.85,
-      "dropPercent": 53.8,
+      "asin": "B072LVG9NM",
+      "title": "Scotch-Brite Scrub Dots Non-Scratch Scrub Sponge, Rinses Clean, for Washing Dishes and Cleaning Kitchen, 3 Scrub Sponges",
+      "previousObservedPrice": 3.86,
+      "currentObservedPrice": 3.59,
+      "dropPercent": 7.0,
       "newObservedLow": false,
-      "checkedAt": "2026-11-29T02:41:12.726635+00:00",
-      "url": "https://www.amazon.com/dp/B000S5S1AI",
-      "seller": "BR_Med",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
+      "checkedAt": "2026-11-29T03:41:13.005100+00:00",
+      "url": "https://www.amazon.com/dp/B072LVG9NM",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
