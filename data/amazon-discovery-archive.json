@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T05:11:12.344939+00:00",
+  "updated": "2026-11-29T05:41:12.975767+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0HBB2N79H",
+      "title": "Christmas Decorations - Set of 4 Double-Sided Print Christmas Pillow Covers | Red Wreath Snowman Joy Merry Christmas Throw Pillow Covers 18\" x 18\" - Xmas Favors Supplies for Couch ",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0HBB2N79H",
+      "imageUrl": "https://m.media-amazon.com/images/I/51X9MRgAi-L._SL160_.jpg",
+      "price": 7.58,
+      "referencePrice": 12.99,
+      "discountPercent": 42,
+      "dealScore": 2,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T05:41:12.975767+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Home Daily",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B07VB8PJLD",
       "title": "OLEVS Luxury Watches for Men Green Face Men's Wrist Watches Big Man Watch | Stainless Steel Waterproof Quartz Analog with Date Fashion Elegant Silver Mens Dress Watch Relojes Para ",
