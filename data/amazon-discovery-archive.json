@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T00:11:13.152930+00:00",
+  "updated": "2026-11-29T00:41:13.608013+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CW7DMH1Z",
+      "title": "Hot Tools Professional 1\" Extended Barrel Curling Iron for Defined Curls | Classic size for defined curls, 24K Gold surface for even heat, versatile styling",
+      "category": "Beauty",
+      "url": "https://www.amazon.com/dp/B0CW7DMH1Z",
+      "imageUrl": "https://m.media-amazon.com/images/I/31t7nZ+DwVL._SL160_.jpg",
+      "price": 42.0,
+      "referencePrice": 79.99,
+      "discountPercent": 47,
+      "dealScore": 7,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 47.99,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T00:41:13.608013+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0H3KST5B6",
       "title": "WVSAW Steam Mop Cleaner, Floor Steamer for Hardwood, Tile, Laminate | All-in-One Accessories, Fast Heat-up, \ufeffHeavy Duty Grade, Removes 99.99% of stubborn stains and sticky messes",
