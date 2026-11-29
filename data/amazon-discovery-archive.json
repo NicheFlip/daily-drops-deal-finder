@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-28T23:41:19.385207+00:00",
+  "updated": "2026-11-29T00:11:13.152930+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0H3KST5B6",
+      "title": "WVSAW Steam Mop Cleaner, Floor Steamer for Hardwood, Tile, Laminate | All-in-One Accessories, Fast Heat-up, \ufeffHeavy Duty Grade, Removes 99.99% of stubborn stains and sticky messes",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0H3KST5B6",
+      "imageUrl": "https://m.media-amazon.com/images/I/41CmF9RhbFL._SL160_.jpg",
+      "price": 24.99,
+      "referencePrice": 55.99,
+      "discountPercent": 55,
+      "dealScore": 15,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T00:11:13.152930+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "JunHUAMY",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B00R56UUDY",
       "title": "Little Debbie Christmas Tree Cakes (Vanilla)",
