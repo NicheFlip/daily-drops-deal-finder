@@ -1,51 +1,5 @@
 {
-  "updated": "2026-11-29T18:11:14.083509+00:00",
-  "changes": [
-    {
-      "asin": "B07MG5YJLT",
-      "title": "Mrs. Meyer's Clean Day, Hand Soap, Rain Water Scent, 12.5 Fl Oz",
-      "previousObservedPrice": 4.25,
-      "currentObservedPrice": 2.09,
-      "dropPercent": 50.8,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-29T18:11:14.083509+00:00",
-      "url": "https://www.amazon.com/dp/B07MG5YJLT",
-      "seller": "Texas 53 Logistics",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B00F1U0YB4",
-      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
-      "previousObservedPrice": 7.61,
-      "currentObservedPrice": 4.98,
-      "dropPercent": 34.6,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-29T18:11:14.083509+00:00",
-      "url": "https://www.amazon.com/dp/B00F1U0YB4",
-      "seller": "Texas 53 Logistics",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B01N1N6FMZ",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Hand Soap, Lavender, 12.5 fl oz, 3 Pack | Moisturizing Liquid Hand Soap, Softens and Cleans Hands, Cruelty Free, Made with Essential Oils, Olive Oil, ",
-      "previousObservedPrice": 12.75,
-      "currentObservedPrice": 10.99,
-      "dropPercent": 13.8,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-29T18:11:14.083509+00:00",
-      "url": "https://www.amazon.com/dp/B01N1N6FMZ",
-      "seller": "Texas 53 Logistics",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-11-29T18:41:13.151347+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
