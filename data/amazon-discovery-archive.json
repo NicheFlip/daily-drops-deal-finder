@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T11:11:13.433449+00:00",
+  "updated": "2026-11-29T11:41:12.645353+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CKMC3Q2S",
+      "title": "adidas Men's Daily 4.0, Black/White/Gum, 11.5 | Casual Shoes, Skateboarding Shoes, Low-Cut, Regular Fit, Lace-Up, For Skateboarding and Everyday Wear",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0CKMC3Q2S",
+      "imageUrl": "https://m.media-amazon.com/images/I/31UYsIba2AL._SL160_.jpg",
+      "price": 30.0,
+      "referencePrice": 65.0,
+      "discountPercent": 54,
+      "dealScore": 14,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 34.57,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T11:41:12.645353+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B07JLJMXTJ",
       "title": "ALTERNA CAVIAR Anti Aging Replenishing Moisture Shampoo, 33.8 Ounce (Packaging May Vary)",
