@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T12:11:12.727111+00:00",
+  "updated": "2026-11-29T12:33:37.138831+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0BFJJV95V",
+      "title": "DEWALT 20V MAX* XR Brushless Drywall Cut-Out Tool (Tool Only) (DCE555B)",
+      "category": "ToolsAndHomeImprovement",
+      "url": "https://www.amazon.com/dp/B0BFJJV95V",
+      "imageUrl": "https://m.media-amazon.com/images/I/31TiUpSD7rL._SL160_.jpg",
+      "price": 102.5,
+      "referencePrice": 219.0,
+      "discountPercent": 53,
+      "dealScore": 13,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T12:33:37.138831+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Household Trends",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B09MGCNMVC",
       "title": "Lacoste Heritage 100% Supima Cotton Bath Towel 30\" x 54\", Aloe | Highly Absorbent & Quick Drying, Premium Super Soft, Bathroom Essential, Gift for All Occasions, Machine Washable",
