@@ -1,6 +1,29 @@
 {
-  "updated": "2026-11-29T10:11:13.780068+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-11-29T10:41:14.191713+00:00",
+  "candidates": [
+    {
+      "asin": "B00PBX3L7K",
+      "title": "COSRX Snail Mucin 96% Repairing Face Serum, Korean Skin Care 3.38 Fl Oz | Snail Mucin Repairing Essence for Korean Glass Glow, Soothes and Hydrates Dry Sensitive Skin, Targets Dull",
+      "category": "Beauty",
+      "url": "https://www.amazon.com/dp/B00PBX3L7K",
+      "imageUrl": "https://m.media-amazon.com/images/I/310Qckf2ZtL._SL160_.jpg",
+      "price": 12.91,
+      "referencePrice": 25.0,
+      "discountPercent": 48,
+      "dealScore": 8,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 13.58,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T10:41:14.191713+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "COSRX",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
