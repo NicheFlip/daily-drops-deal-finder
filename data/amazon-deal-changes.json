@@ -1,5 +1,21 @@
 {
-  "updated": "2026-11-29T08:11:13.814971+00:00",
-  "changes": [],
+  "updated": "2026-11-29T08:41:13.493993+00:00",
+  "changes": [
+    {
+      "asin": "B01NASH63G",
+      "title": "The Honest Company Multi-Use Baby Wipes, Geo Mood, Unscented, 576 Count | Baby Wipes, 576 Ct. Hypoallergenic, Fragrance-Free, Plant-Based, 99% Water, Dermatologist Tested. For Sens",
+      "previousObservedPrice": 26.59,
+      "currentObservedPrice": 20.85,
+      "dropPercent": 21.6,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-29T08:41:13.493993+00:00",
+      "url": "https://www.amazon.com/dp/B01NASH63G",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
