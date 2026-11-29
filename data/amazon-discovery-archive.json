@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T10:41:14.191713+00:00",
+  "updated": "2026-11-29T11:11:13.433449+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B07JLJMXTJ",
+      "title": "ALTERNA CAVIAR Anti Aging Replenishing Moisture Shampoo, 33.8 Ounce (Packaging May Vary)",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B07JLJMXTJ",
+      "imageUrl": "https://m.media-amazon.com/images/I/31qyV+11l7L._SL160_.jpg",
+      "price": 46.0,
+      "referencePrice": 80.0,
+      "discountPercent": 42,
+      "dealScore": 2,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-29T11:11:13.433449+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0FF4KV7DZ",
       "title": "Spin Master Games Cardinal Classics Tic Tac Toe Classic Board Game | A Beautifully Designed Classic Game, Get Three In A Row To Win This Strategy Game, For 2 or More Players, Ages ",
