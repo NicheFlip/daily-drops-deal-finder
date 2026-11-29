@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-29T14:41:13.802998+00:00",
+  "updated": "2026-11-29T15:11:13.251238+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B00555EWJU",
+      "title": "Hefty Slider Jumbo Storage Bags, Extra Large 2.5 Gallon Size, 12ct | Oversized 2.5 Gallon Storage Bags, Store Bulk Food, Clothes, Shoes, and More, Writable Label, Secure Slider Clo",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B00555EWJU",
+      "imageUrl": "https://m.media-amazon.com/images/I/41TUrgxtKOL._SL160_.jpg",
+      "price": 1.48,
+      "referencePrice": 6.69,
+      "discountPercent": 78,
+      "dealScore": 80,
+      "everydayEssential": true,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 2.09,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-29T15:11:13.251238+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Texas 53 Logistics",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B09H7N1KC2",
       "title": "Samsonite Freeform 2-Piece Luggage Set - Carry-On & Large Checked Luggage with Dual Spinner Wheels - Durable Polypropylene Hardshell - TSA Lock, Airline-Approved - Expandable Hard ",
