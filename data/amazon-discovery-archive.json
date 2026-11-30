@@ -1,7 +1,29 @@
 {
-  "updated": "2026-11-30T13:41:13.455452+00:00",
+  "updated": "2026-11-30T14:11:14.858266+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0DQWC47JN",
+      "title": "De'Longhi Classic Signature Espresso Machine, Adjustable Milk Frother | #1 Worldwide Espresso Machine Maker, Rapid Heat-Up, Preset Single & Double Espresso, Frother, Pressure Gauge",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0DQWC47JN",
+      "imageUrl": "https://m.media-amazon.com/images/I/41meqsmZQvL._SL160_.jpg",
+      "price": 127.49,
+      "referencePrice": 229.95,
+      "discountPercent": 45,
+      "dealScore": 5,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T14:11:14.858266+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B01EA5ZHIA",
       "title": "Braun BrewSense 12-Cup Drip Coffee Maker w/ 24 Hour Timer, 2 Brew Styles | Smart Cleaning Features, Anti-Drip System, 1-4 Cup Sizing, Bold and Regular Strength Brewing, 24 Hour Pro",
