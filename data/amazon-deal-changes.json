@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-30T23:11:13.502319+00:00",
+  "updated": "2026-11-30T23:41:20.392491+00:00",
   "changes": [
     {
-      "asin": "B00T7PDB3C",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
-      "previousObservedPrice": 4.99,
-      "currentObservedPrice": 2.11,
-      "dropPercent": 57.7,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T23:11:13.502319+00:00",
-      "url": "https://www.amazon.com/dp/B00T7PDB3C",
-      "seller": "SICOL PLUS\u00ae",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
+      "asin": "B0BCR23QDG",
+      "title": "L'Oreal Paris Elvive Hyaluron Plump Shampoo, 12.6 Fl Oz | Shampoo Infused with Hyaluronic Acid Complex, Up to 72HRs of Hydration with System for Dry, Dehydrated Hair, Paraben-Free",
+      "previousObservedPrice": 5.49,
+      "currentObservedPrice": 3.91,
+      "dropPercent": 28.8,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-30T23:41:20.392491+00:00",
+      "url": "https://www.amazon.com/dp/B0BCR23QDG",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
