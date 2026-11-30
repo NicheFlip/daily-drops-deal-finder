@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-30T03:11:14.415792+00:00",
+  "updated": "2026-11-30T03:41:13.204608+00:00",
   "changes": [
     {
-      "asin": "B076H6F974",
-      "title": "Frito-Lay Fun Times Mix Variety Pack, 40 Count",
-      "previousObservedPrice": 22.43,
-      "currentObservedPrice": 13.32,
-      "dropPercent": 40.6,
-      "newObservedLow": true,
-      "checkedAt": "2026-11-30T03:11:14.415792+00:00",
-      "url": "https://www.amazon.com/dp/B076H6F974",
-      "seller": "Amazon Resale",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
+      "asin": "B000S5S1AI",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
+      "previousObservedPrice": 4.0,
+      "currentObservedPrice": 1.85,
+      "dropPercent": 53.8,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T03:41:13.204608+00:00",
+      "url": "https://www.amazon.com/dp/B000S5S1AI",
+      "seller": "BR_Med",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
