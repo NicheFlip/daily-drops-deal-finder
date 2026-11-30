@@ -1,5 +1,21 @@
 {
-  "updated": "2026-11-29T23:41:12.651988+00:00",
-  "changes": [],
+  "updated": "2026-11-30T00:11:13.059279+00:00",
+  "changes": [
+    {
+      "asin": "B0HLG4L7ZS",
+      "title": "5 Pack Closet Organizers and Storage, Reinforced Stackable Closet 16.73\" in | Foldable Closet Storage Bins for Clothes, Towels, Stackable Wardrobe Shelf Organizer for Bedroom & Lau",
+      "previousObservedPrice": 59.99,
+      "currentObservedPrice": 34.18,
+      "dropPercent": 43.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T00:11:13.059279+00:00",
+      "url": "https://www.amazon.com/dp/B0HLG4L7ZS",
+      "seller": "Woot",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
