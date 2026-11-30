@@ -1,5 +1,21 @@
 {
-  "updated": "2026-11-30T10:41:14.500201+00:00",
-  "changes": [],
+  "updated": "2026-11-30T11:11:13.659951+00:00",
+  "changes": [
+    {
+      "asin": "B00JH98GR4",
+      "title": "Shark Navigator Lift-Away Vacuum, HEPA, Carpet and Pet Hair, Blue, NV360 | Lift-Away Pod, Carpet and Hard Floor Cleaning, Swivel Steering, Brushroll Shutoff, 0.9-Qt Dust Cup, Uphol",
+      "previousObservedPrice": 124.99,
+      "currentObservedPrice": 119.99,
+      "dropPercent": 4.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-30T11:11:13.659951+00:00",
+      "url": "https://www.amazon.com/dp/B00JH98GR4",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
