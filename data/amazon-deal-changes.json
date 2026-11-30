@@ -1,51 +1,5 @@
 {
-  "updated": "2026-11-30T13:26:16.762915+00:00",
-  "changes": [
-    {
-      "asin": "B0BL41SSK3",
-      "title": "Hefty 8 Gallon Medium Trash Bags, White, Fabuloso Lavender Scent, 26ct | Drawstring Closure, 8G Medium White Trash Bags for Bathrooms, Bedrooms, Home Offices, Scented, Continuous O",
-      "previousObservedPrice": 6.49,
-      "currentObservedPrice": 1.95,
-      "dropPercent": 70.0,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T13:26:16.762915+00:00",
-      "url": "https://www.amazon.com/dp/B0BL41SSK3",
-      "seller": "Vistora Shop",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B0BL439NQ5",
-      "title": "Hefty 8 Gallon Medium Trash Bags, Ocean Water, White, 26 Count | Bathroom And Office Use, Continuous Odor Control, Easy Drawstring Closure",
-      "previousObservedPrice": 5.79,
-      "currentObservedPrice": 1.95,
-      "dropPercent": 66.3,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T13:26:16.762915+00:00",
-      "url": "https://www.amazon.com/dp/B0BL439NQ5",
-      "seller": "Vistora Shop",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B01LB1J9BW",
-      "title": "Folgers Classic Roast Instant Coffee, 8 Oz. Jar",
-      "previousObservedPrice": 8.97,
-      "currentObservedPrice": 5.69,
-      "dropPercent": 36.6,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T13:26:16.762915+00:00",
-      "url": "https://www.amazon.com/dp/B01LB1J9BW",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-11-30T13:41:13.455452+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
