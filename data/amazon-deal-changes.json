@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-30T08:11:20.287694+00:00",
+  "updated": "2026-11-30T08:41:12.738248+00:00",
   "changes": [
     {
-      "asin": "B00F1U0YB4",
-      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
-      "previousObservedPrice": 7.61,
-      "currentObservedPrice": 4.5,
-      "dropPercent": 40.9,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T08:11:20.287694+00:00",
-      "url": "https://www.amazon.com/dp/B00F1U0YB4",
-      "seller": "CheapCorner Store",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
+      "asin": "B0FC9DTDJ3",
+      "title": "Razer Wolverine V3 Pro 8K PC Wireless Gaming Controller, Black | 8000 Hz Polling Rate, TMR Thumbsticks with Swappable Caps, 36 Hr Battery, 6 Remappable Buttons, Fast Triggers, Carr",
+      "previousObservedPrice": 116.27,
+      "currentObservedPrice": 115.61,
+      "dropPercent": 0.6,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-30T08:41:12.738248+00:00",
+      "url": "https://www.amazon.com/dp/B0FC9DTDJ3",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
