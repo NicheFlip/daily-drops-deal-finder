@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-30T20:41:14.622857+00:00",
+  "updated": "2026-11-30T21:11:16.163829+00:00",
   "changes": [
     {
-      "asin": "B07MG5YJLT",
-      "title": "Mrs. Meyer's Clean Day, Hand Soap, Rain Water Scent, 12.5 Fl Oz",
-      "previousObservedPrice": 4.25,
-      "currentObservedPrice": 2.11,
-      "dropPercent": 50.4,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T20:41:14.622857+00:00",
-      "url": "https://www.amazon.com/dp/B07MG5YJLT",
-      "seller": "SR Store deals",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
+      "asin": "B00I5FWWPI",
+      "title": "Green Mountain Dark Magic Coffee, K-Cup Pods, 72 Count | Dark roast, Dried fruit & dark chocolate notes, Responsibly sourced, Kosher, Compatible with all Keurig brewers",
+      "previousObservedPrice": 32.06,
+      "currentObservedPrice": 24.05,
+      "dropPercent": 25.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-30T21:11:16.163829+00:00",
+      "url": "https://www.amazon.com/dp/B00I5FWWPI",
+      "seller": "Amazon Resale",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
