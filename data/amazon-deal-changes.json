@@ -1,51 +1,5 @@
 {
-  "updated": "2026-11-30T15:11:15.208894+00:00",
-  "changes": [
-    {
-      "asin": "B01H3VFA9E",
-      "title": "Hefty Ultra Strong 13 Gal Kitchen Trash Bags, Black, Clean Burst, 40ct | 13G Tall Trash Bags with Drawstrings for Kitchen and Home Use, Continuous Odor Control, Tear-Resistant",
-      "previousObservedPrice": 9.48,
-      "currentObservedPrice": 3.5,
-      "dropPercent": 63.1,
-      "newObservedLow": false,
-      "checkedAt": "2026-11-30T15:11:15.208894+00:00",
-      "url": "https://www.amazon.com/dp/B01H3VFA9E",
-      "seller": "BR_Med",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B00555EWJU",
-      "title": "Hefty Slider Jumbo Storage Bags, Extra Large 2.5 Gallon Size, 12ct | Oversized 2.5 Gallon Storage Bags, Store Bulk Food, Clothes, Shoes, and More, Writable Label, Secure Slider Clo",
-      "previousObservedPrice": 4.89,
-      "currentObservedPrice": 2.0,
-      "dropPercent": 59.1,
-      "newObservedLow": true,
-      "checkedAt": "2026-11-30T15:11:15.208894+00:00",
-      "url": "https://www.amazon.com/dp/B00555EWJU",
-      "seller": "BR_Med",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B09RTVD1GF",
-      "title": "Energizer AA Batteries Alkaline Power, 32 Count Alkaline Double A Battery Pack",
-      "previousObservedPrice": 14.99,
-      "currentObservedPrice": 11.86,
-      "dropPercent": 20.9,
-      "newObservedLow": true,
-      "checkedAt": "2026-11-30T15:11:15.208894+00:00",
-      "url": "https://www.amazon.com/dp/B09RTVD1GF",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-11-30T15:41:14.978893+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
