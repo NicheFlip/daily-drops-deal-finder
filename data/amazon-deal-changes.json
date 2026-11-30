@@ -1,5 +1,66 @@
 {
-  "updated": "2026-11-30T15:41:14.978893+00:00",
-  "changes": [],
+  "updated": "2026-11-30T16:11:14.825254+00:00",
+  "changes": [
+    {
+      "asin": "B00T7PDB3C",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
+      "previousObservedPrice": 4.55,
+      "currentObservedPrice": 2.11,
+      "dropPercent": 53.6,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T16:11:14.825254+00:00",
+      "url": "https://www.amazon.com/dp/B00T7PDB3C",
+      "seller": "SICOL PLUS\u00ae",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0DTB2N2D9",
+      "title": "Crayola Marker Airbrush Spray Art Kit, Arts & Crafts Toys, Holiday Gift | With 8 Washable Markers & 5 Stencils, Arts & Crafts Toys for Kids, Ages 6+, Battery-Powered Sprayer Kids A",
+      "previousObservedPrice": 14.99,
+      "currentObservedPrice": 8.99,
+      "dropPercent": 40.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-11-30T16:11:14.825254+00:00",
+      "url": "https://www.amazon.com/dp/B0DTB2N2D9",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
+    {
+      "asin": "B00F1U0YB4",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
+      "previousObservedPrice": 5.29,
+      "currentObservedPrice": 3.93,
+      "dropPercent": 25.7,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T16:11:14.825254+00:00",
+      "url": "https://www.amazon.com/dp/B00F1U0YB4",
+      "seller": "DEPPY SHOP",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00262227E",
+      "title": "Mrs. Meyer's Clean Day, Hand Soap Refill, Lavender Scent, 33 Fl Oz",
+      "previousObservedPrice": 3.98,
+      "currentObservedPrice": 3.19,
+      "dropPercent": 19.8,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T16:11:14.825254+00:00",
+      "url": "https://www.amazon.com/dp/B00262227E",
+      "seller": "DEPPY SHOP",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
