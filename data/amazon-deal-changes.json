@@ -1,5 +1,21 @@
 {
-  "updated": "2026-11-30T12:41:13.839100+00:00",
-  "changes": [],
+  "updated": "2026-11-30T13:11:19.975435+00:00",
+  "changes": [
+    {
+      "asin": "B000S5S1AI",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
+      "previousObservedPrice": 4.0,
+      "currentObservedPrice": 1.8,
+      "dropPercent": 55.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-11-30T13:11:19.975435+00:00",
+      "url": "https://www.amazon.com/dp/B000S5S1AI",
+      "seller": "BR_Med",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
