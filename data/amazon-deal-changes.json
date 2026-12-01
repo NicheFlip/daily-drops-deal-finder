@@ -1,51 +1,5 @@
 {
-  "updated": "2026-12-01T23:08:11.549038+00:00",
-  "changes": [
-    {
-      "asin": "B00T7PDB3C",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
-      "previousObservedPrice": 4.99,
-      "currentObservedPrice": 1.97,
-      "dropPercent": 60.5,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-01T23:08:11.549038+00:00",
-      "url": "https://www.amazon.com/dp/B00T7PDB3C",
-      "seller": "Texas 53 Logistics",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B01BUNHFAS",
-      "title": "OxiClean Odor Blasters Versatile Odor and Stain Remover Powder, 5 lb | Eliminates Tough Odors, Laundry Stain Remover, Oxygen-Powered Cleaning, Multi-Purpose Cleaner, Color Safe For",
-      "previousObservedPrice": 11.79,
-      "currentObservedPrice": 7.99,
-      "dropPercent": 32.2,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-01T23:08:11.549038+00:00",
-      "url": "https://www.amazon.com/dp/B01BUNHFAS",
-      "seller": "CheapCorner Store",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B00NU9MJYS",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Hand Soap, Lemon Verbena, 12.5 fl oz, 3 Pack | Moisturizing Liquid Hand Soap, Softens and Cleans Hands, Cruelty Free, Made with Essential Oils, Olive ",
-      "previousObservedPrice": 14.28,
-      "currentObservedPrice": 10.49,
-      "dropPercent": 26.5,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-01T23:08:11.549038+00:00",
-      "url": "https://www.amazon.com/dp/B00NU9MJYS",
-      "seller": "Texas 53 Logistics",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-01T23:41:14.912410+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
