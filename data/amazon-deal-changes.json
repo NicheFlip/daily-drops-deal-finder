@@ -1,5 +1,81 @@
 {
-  "updated": "2026-12-01T20:11:14.759605+00:00",
-  "changes": [],
+  "updated": "2026-12-01T20:41:14.834102+00:00",
+  "changes": [
+    {
+      "asin": "B00555EWJU",
+      "title": "Hefty Slider Jumbo Storage Bags, Extra Large 2.5 Gallon Size, 12ct | Oversized 2.5 Gallon Storage Bags, Store Bulk Food, Clothes, Shoes, and More, Writable Label, Secure Slider Clo",
+      "previousObservedPrice": 5.29,
+      "currentObservedPrice": 1.48,
+      "dropPercent": 72.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T20:41:14.834102+00:00",
+      "url": "https://www.amazon.com/dp/B00555EWJU",
+      "seller": "Texas 53 Logistics",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B000S5S1AI",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
+      "previousObservedPrice": 5.29,
+      "currentObservedPrice": 2.09,
+      "dropPercent": 60.5,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T20:41:14.834102+00:00",
+      "url": "https://www.amazon.com/dp/B000S5S1AI",
+      "seller": "Texas 53 Logistics",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00T7PDB3C",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
+      "previousObservedPrice": 4.99,
+      "currentObservedPrice": 1.97,
+      "dropPercent": 60.5,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T20:41:14.834102+00:00",
+      "url": "https://www.amazon.com/dp/B00T7PDB3C",
+      "seller": "Texas 53 Logistics",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00F1U0YB4",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
+      "previousObservedPrice": 7.61,
+      "currentObservedPrice": 4.98,
+      "dropPercent": 34.6,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T20:41:14.834102+00:00",
+      "url": "https://www.amazon.com/dp/B00F1U0YB4",
+      "seller": "Texas 53 Logistics",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00262227E",
+      "title": "Mrs. Meyer's Clean Day, Hand Soap Refill, Lavender Scent, 33 Fl Oz",
+      "previousObservedPrice": 7.18,
+      "currentObservedPrice": 4.99,
+      "dropPercent": 30.5,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T20:41:14.834102+00:00",
+      "url": "https://www.amazon.com/dp/B00262227E",
+      "seller": "Skyline Merchants LLC",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
