@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-01T17:11:15.751170+00:00",
+  "updated": "2026-12-01T17:41:23.393328+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B01IMEJV5U",
+      "title": "OGX Extra Creamy + Coconut Miracle Oil Moisture Body Wash, 19.5 fl oz | Ultra Moisture, Infused with Coconut Oil, Rich Shower Gel for Dry Skin, Sulfate-Free Surfactants",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B01IMEJV5U",
+      "imageUrl": "https://m.media-amazon.com/images/I/31sNxe2oAqL._SL160_.jpg",
+      "price": 6.24,
+      "referencePrice": 10.36,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T17:41:23.393328+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HBWQX4XP",
       "title": "Robot Vacuum and Mop, 8000Pa Strong Suction, 2in1 Vacuum Robot for Pet Hair | Schedule Cleaning, Obstacle Avoidance, App Control, Self-Charging, for Hard Floor & Low-Pile Carpet",
