@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-01T08:41:15.842912+00:00",
+  "updated": "2026-12-01T09:11:14.925594+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0BZXBDSP2",
+      "title": "Under Armour Men's Charged Surge 4, 002 Black, 9",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0BZXBDSP2",
+      "imageUrl": "https://m.media-amazon.com/images/I/31o2X+9qyRL._SL160_.jpg",
+      "price": 38.99,
+      "referencePrice": 65.0,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T09:11:14.925594+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Orva Stores",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B01N97PCBH",
       "title": "Garnier Fructis Pure Clean Purifying Shampoo, All Hair Types, 12.5 Fl Oz | Hair Shampoo with Aloe Extract and Vitamin B3 & B6, Gently Cleanses, Hydrates, and Softens with No Weighd",
