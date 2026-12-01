@@ -86,6 +86,9 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('Paste exact Amazon or Walmart link',html)
         self.assertIn('function applyCardProductLink(',html)
         self.assertIn('Save link',html)
+        self.assertIn('walmrt.us',html)
+        self.assertIn('Please paste an Amazon or Walmart link',html)
+        self.assertIn('isSavableRetailerLink',html)
 
     def test_public_shop_excludes_admin_controls(self):
         html,_=parse('shop.html')

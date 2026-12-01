@@ -334,7 +334,10 @@ class ReadyToPostRouting(unittest.TestCase):
 
         self.assertIn('Paste exact Amazon or Walmart link', INDEX)
         self.assertIn('Save link', INDEX)
-        self.assertIn('Direct tagged link saved', INDEX)
+        self.assertIn('savedRetailerLinkMessage(tagged)', INDEX)
+        self.assertIn('walmrt.us', INDEX)
+        self.assertIn('Please paste an Amazon or Walmart link', INDEX)
+        self.assertIn('isSavableRetailerLink', INDEX)
         self.assertIn('function applyCardProductLink(', INDEX)
         self.assertIn('function isExactProductLink(', INDEX)
         self.assertIn('data-post-exact-link', INDEX)

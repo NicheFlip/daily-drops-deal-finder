@@ -15,15 +15,21 @@ const AFFILIATE_TAG='dealstoday0b3-20';
 // campaign (sometimes called Program ID). Ad ID is the specific ad used for the link.
 const WALMART_IMPACT={accountId:'',adId:'',campaignId:''};
 
+function rootHost(host){return String(host||'').toLowerCase().replace(/^www\./,'')}
+function isAmazonShortHost(host){const h=rootHost(host);return h==='amzn.to'||h==='amzn.com'||h==='a.co'||h==='link.amazon'}
+function isWalmartShortHost(host){const h=rootHost(host);return h==='walmrt.us'||h==='wmt.co'||h==='goto.walmart.com'||h.endsWith('.goto.walmart.com')}
+function isAmazonHost(host){const h=rootHost(host);return isAmazonShortHost(h)||h==='amazon.com'||h.endsWith('.amazon.com')}
+function isWalmartHost(host){const h=rootHost(host);return isWalmartShortHost(h)||h==='walmart.com'||h.endsWith('.walmart.com')}
+function normalizeRetailerLink(value){let raw=String(value||'').trim().replace(/^[<\[]+|[>\]]+$/g,'').replace(/[),.;]+$/,'');if(!raw)return '';if(!/^https?:\/\//i.test(raw)&&/^((?:www\.)?(?:amazon\.com|amzn\.to|amzn\.com|a\.co|link\.amazon|walmart\.com|walmrt\.us|wmt\.co|goto\.walmart\.com))\b/i.test(raw))raw='https://'+raw;try{const u=new URL(raw);if(u.protocol!=='http:'&&u.protocol!=='https:')return '';u.protocol='https:';return u.href}catch{return ''}}
 function amazonAffiliateUrl(value,asinHint){
  const asin=/^[A-Z0-9]{10}$/i.test(String(asinHint||''))?String(asinHint).toUpperCase():'';
- const raw=String(value||'').trim();
+ const raw=normalizeRetailerLink(value)||String(value||'').trim();
  try{
   const u=new URL(raw);
   const host=u.hostname.toLowerCase();
-  if(host==='link.amazon'||host==='amzn.to'||host==='a.co')return u.href;
+  if(isAmazonShortHost(host))return u.href;
   if(u.protocol!=='http:'&&u.protocol!=='https:')throw new Error('skip');
-  if(/(^|\.)amazon\.com$/.test(host)){
+  if(isAmazonHost(host)){
    u.protocol='https:';
    u.searchParams.delete('tag');
    u.searchParams.set('tag',AFFILIATE_TAG);
@@ -35,13 +41,14 @@ function amazonAffiliateUrl(value,asinHint){
 }
 
 function walmartAffiliateUrl(value){
- const raw=String(value||'').trim();
+ const raw=normalizeRetailerLink(value)||String(value||'').trim();
  try{
   const u=new URL(raw);
   if(u.protocol!=='http:'&&u.protocol!=='https:')return raw;
   const host=u.hostname.toLowerCase();
-  if(host==='goto.walmart.com'||host.endsWith('.goto.walmart.com'))return u.href;
-  if(!/(^|\.)walmart\.com$/.test(host))return raw;
+  // Official creator / Impact short links already carry Heather's credit. Never unwrap or rewrite them.
+  if(isWalmartShortHost(host))return u.href;
+  if(!isWalmartHost(host))return raw;
   u.protocol='https:';
   const {accountId,adId,campaignId}=WALMART_IMPACT;
   if(!accountId||!adId||!campaignId)return u.href;
@@ -51,14 +58,35 @@ function walmartAffiliateUrl(value){
 }
 
 function affiliateUrl(value,asinHint){
- const raw=String(value||'').trim();
+ const raw=normalizeRetailerLink(value)||String(value||'').trim();
  let host='';
  try{host=new URL(raw).hostname.toLowerCase()}catch{}
  if(!raw&&asinHint)return amazonAffiliateUrl('',asinHint);
- if(/(^|\.)amazon\.com$/.test(host)||host==='link.amazon'||host==='amzn.to'||host==='a.co')return amazonAffiliateUrl(raw,asinHint);
- if(/(^|\.)walmart\.com$/.test(host)||host==='goto.walmart.com')return walmartAffiliateUrl(raw);
+ if(isAmazonHost(host))return amazonAffiliateUrl(raw,asinHint);
+ if(isWalmartHost(host))return walmartAffiliateUrl(raw);
  if(asinHint)return amazonAffiliateUrl(raw,asinHint);
  return raw;
+}
+
+function isSavableRetailerLink(value){
+ const raw=normalizeRetailerLink(value);
+ if(!raw)return '';
+ try{
+  const host=new URL(raw).hostname.toLowerCase();
+  if(isAmazonShortHost(host)||isWalmartShortHost(host))return affiliateUrl(raw);
+  if(isAmazonHost(host)||isWalmartHost(host))return affiliateUrl(raw);
+ }catch{}
+ return '';
+}
+
+function savedRetailerLinkMessage(url){
+ try{
+  const host=new URL(url).hostname.toLowerCase();
+  if(isWalmartHost(host))return '✓ Walmart link saved';
+  if(isAmazonShortHost(host))return '✓ Amazon link saved';
+  if(isAmazonHost(host))return '✓ Direct Amazon link saved with your tag';
+ }catch{}
+ return '✓ Link saved';
 }
 
 function stampAffiliateAnchors(root){
@@ -76,5 +104,5 @@ if(typeof document!=='undefined'){
  else stampAffiliateAnchors();
 }
 if(typeof module!=='undefined'&&module.exports){
- module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors};
+ module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage};
 }

@@ -66,6 +66,45 @@ console.log(JSON.stringify({before,wrapped,still,expected:'https://goto.walmart.
         self.assertEqual(r['wrapped'], r['expected'])
         self.assertEqual(r['still'], r['before']['already'])
 
+    def test_short_walmart_and_amazon_links_are_accepted_and_kept(self):
+        r = self.run_js(r"""
+const {isSavableRetailerLink,normalizeRetailerLink,walmartAffiliateUrl,amazonAffiliateUrl,affiliateUrl,savedRetailerLinkMessage,WALMART_IMPACT}=h;
+const walmrt=isSavableRetailerLink('https://walmrt.us/4B972Y');
+const bare=isSavableRetailerLink('walmrt.us/4B972Y');
+const amzn=isSavableRetailerLink('https://amzn.to/abcd');
+const aco=isSavableRetailerLink('a.co/d/xyz');
+const rejected=isSavableRetailerLink('https://www.target.com/p/x');
+const junk=isSavableRetailerLink('not-a-link');
+WALMART_IMPACT.accountId='111';WALMART_IMPACT.adId='222';WALMART_IMPACT.campaignId='333';
+const still=walmartAffiliateUrl('https://walmrt.us/4B972Y');
+const wrapped=walmartAffiliateUrl('https://www.walmart.com/ip/1234567');
+WALMART_IMPACT.accountId='';WALMART_IMPACT.adId='';WALMART_IMPACT.campaignId='';
+console.log(JSON.stringify({
+  walmrt,bare,amzn,aco,rejected,junk,still,wrapped,
+  tagged:amazonAffiliateUrl('https://www.amazon.com/dp/B0ABCDEF12?tag=other-20'),
+  messages:{
+    walmrt:savedRetailerLinkMessage('https://walmrt.us/4B972Y'),
+    amazon:savedRetailerLinkMessage('https://www.amazon.com/dp/B0ABCDEF12?tag=dealstoday0b3-20'),
+    short:savedRetailerLinkMessage('https://amzn.to/abcd')
+  }
+}));
+""")
+        self.assertEqual(r['walmrt'], 'https://walmrt.us/4B972Y')
+        self.assertEqual(r['bare'], 'https://walmrt.us/4B972Y')
+        self.assertEqual(r['amzn'], 'https://amzn.to/abcd')
+        self.assertEqual(r['aco'], 'https://a.co/d/xyz')
+        self.assertEqual(r['rejected'], '')
+        self.assertEqual(r['junk'], '')
+        # A pasted walmrt.us Creator link must keep her credit even after Impact IDs are filled in.
+        self.assertEqual(r['still'], 'https://walmrt.us/4B972Y')
+        self.assertTrue(r['wrapped'].startswith('https://goto.walmart.com/c/111/222/333?u='))
+        self.assertIn('tag=dealstoday0b3-20', r['tagged'])
+        self.assertNotIn('other-20', r['tagged'])
+        self.assertEqual(r['messages']['walmrt'], '✓ Walmart link saved')
+        self.assertEqual(r['messages']['amazon'], '✓ Direct Amazon link saved with your tag')
+        self.assertEqual(r['messages']['short'], '✓ Amazon link saved')
+
+
 class HelperIsWiredIn(unittest.TestCase):
     def test_pages_and_worker_use_the_shared_helpers(self):
         self.assertIn('src="./affiliate-links.js"', INDEX)

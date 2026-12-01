@@ -4,15 +4,21 @@ const SHOP_ORIGIN='https://nicheflip.github.io';
 const AFFILIATE_TAG='dealstoday0b3-20';
 const WALMART_IMPACT={accountId:'',adId:'',campaignId:''};
 
+function rootHost(host){return String(host||'').toLowerCase().replace(/^www\./,'')}
+function isAmazonShortHost(host){const h=rootHost(host);return h==='amzn.to'||h==='amzn.com'||h==='a.co'||h==='link.amazon'}
+function isWalmartShortHost(host){const h=rootHost(host);return h==='walmrt.us'||h==='wmt.co'||h==='goto.walmart.com'||h.endsWith('.goto.walmart.com')}
+function isAmazonHost(host){const h=rootHost(host);return isAmazonShortHost(h)||h==='amazon.com'||h.endsWith('.amazon.com')}
+function isWalmartHost(host){const h=rootHost(host);return isWalmartShortHost(h)||h==='walmart.com'||h.endsWith('.walmart.com')}
+function normalizeRetailerLink(value){let raw=String(value||'').trim().replace(/^[<\[]+|[>\]]+$/g,'').replace(/[),.;]+$/,'');if(!raw)return '';if(!/^https?:\/\//i.test(raw)&&/^((?:www\.)?(?:amazon\.com|amzn\.to|amzn\.com|a\.co|link\.amazon|walmart\.com|walmrt\.us|wmt\.co|goto\.walmart\.com))\b/i.test(raw))raw='https://'+raw;try{const u=new URL(raw);if(u.protocol!=='http:'&&u.protocol!=='https:')return '';u.protocol='https:';return u.href}catch{return ''}}
 function amazonAffiliateUrl(value,asinHint){
  const asin=/^[A-Z0-9]{10}$/i.test(String(asinHint||''))?String(asinHint).toUpperCase():'';
- const raw=String(value||'').trim();
+ const raw=normalizeRetailerLink(value)||String(value||'').trim();
  try{
   const u=new URL(raw);
   const host=u.hostname.toLowerCase();
-  if(host==='link.amazon'||host==='amzn.to'||host==='a.co')return u.href;
+  if(isAmazonShortHost(host))return u.href;
   if(u.protocol!=='http:'&&u.protocol!=='https:')throw new Error('skip');
-  if(/(^|\.)amazon\.com$/.test(host)){
+  if(isAmazonHost(host)){
    u.protocol='https:';
    u.searchParams.delete('tag');
    u.searchParams.set('tag',AFFILIATE_TAG);
@@ -24,13 +30,13 @@ function amazonAffiliateUrl(value,asinHint){
 }
 
 function walmartAffiliateUrl(value){
- const raw=String(value||'').trim();
+ const raw=normalizeRetailerLink(value)||String(value||'').trim();
  try{
   const u=new URL(raw);
   if(u.protocol!=='http:'&&u.protocol!=='https:')return raw;
   const host=u.hostname.toLowerCase();
-  if(host==='goto.walmart.com'||host.endsWith('.goto.walmart.com'))return u.href;
-  if(!/(^|\.)walmart\.com$/.test(host))return raw;
+  if(isWalmartShortHost(host))return u.href;
+  if(!isWalmartHost(host))return raw;
   u.protocol='https:';
   const {accountId,adId,campaignId}=WALMART_IMPACT;
   if(!accountId||!adId||!campaignId)return u.href;
@@ -40,12 +46,12 @@ function walmartAffiliateUrl(value){
 }
 
 function affiliateUrl(value,asinHint){
- const raw=String(value||'').trim();
+ const raw=normalizeRetailerLink(value)||String(value||'').trim();
  let host='';
  try{host=new URL(raw).hostname.toLowerCase()}catch{}
  if(!raw&&asinHint)return amazonAffiliateUrl('',asinHint);
- if(/(^|\.)amazon\.com$/.test(host)||host==='link.amazon'||host==='amzn.to'||host==='a.co')return amazonAffiliateUrl(raw,asinHint);
- if(/(^|\.)walmart\.com$/.test(host)||host==='goto.walmart.com')return walmartAffiliateUrl(raw);
+ if(isAmazonHost(host))return amazonAffiliateUrl(raw,asinHint);
+ if(isWalmartHost(host))return walmartAffiliateUrl(raw);
  if(asinHint)return amazonAffiliateUrl(raw,asinHint);
  return raw;
 }
@@ -140,8 +146,8 @@ const CONDITIONS=['Used','Open Box','Warehouse','Renewed'];
 // Deal hashtags: deterministic, max 5, no duplicates. Same function in index.html, shop.html and the Worker (tested).
 const HASHTAG_TOPICS=[[/\b(ps5|playstation|xbox|nintendo|switch 2|video ?games?|gaming)\b/,'#GamingDeals'],[/\b(lego|toys?|puzzles?|dolls?|plush|toysandgames|board games?)\b/,'#ToyDeals'],[/\b(kitchen|cookware|air fryer|blender|coffee|knife|knives|skillet|pans?|slow cooker|instant pot|homeandkitchen)\b/,'#KitchenDeals'],[/\b(headphones?|earbuds|laptop|tablet|ipad|tv|monitor|charger|camera|speaker|electronics|smart watch|doorbell|router)\b/,'#TechDeals'],[/\b(beauty|makeup|skincare|serum|lip|lipstick|mascara|fragrance|perfume|shampoo|hair)\b/,'#BeautyDeals'],[/\b(shirts?|shoes|sneakers?|jackets?|dress|pants|socks|hoodie|pajamas?|leggings|fashion|boots)\b/,'#FashionDeals'],[/\b(dogs?|cats?|pets?|petsupplies|litter)\b/,'#PetDeals'],[/\b(baby|diapers?|toddler|wipes)\b/,'#BabyDeals'],[/\b(tools?|drill|socket|craftsman|dewalt|milwaukee|toolsandhomeimprovement)\b/,'#ToolDeals'],[/\b(office|pens?|notebooks?|paper|officeproducts|school supplies)\b/,'#OfficeDeals'],[/\b(home|decor|bedding|towels?|sheets|vacuum|storage|trash bags?|blanket)\b/,'#HomeDeals']];
 function dealStore(d){d=d||{};if(d.store)return String(d.store);const u=String(d.url||d.link||'');let host='';try{host=new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch{}
- if(/(^|\.)amazon\.com$|^amzn\.to$|^link\.amazon$/.test(host)||(!host&&/^[A-Z0-9]{10}$/.test(String(d.asin||''))))return 'Amazon';
- if(/walmart|^goto\.walmart\.com$/.test(host))return 'Walmart';if(!host)return '';const base=host.split('.').slice(-2,-1)[0]||host;return base.charAt(0).toUpperCase()+base.slice(1)}
+ if(/(^|\.)amazon\.com$|^amzn\.to$|^amzn\.com$|^a\.co$|^link\.amazon$/.test(host)||(!host&&/^[A-Z0-9]{10}$/.test(String(d.asin||''))))return 'Amazon';
+ if(/(^|\.)walmart\.com$|^walmrt\.us$|^wmt\.co$/.test(host))return 'Walmart';if(!host)return '';const base=host.split('.').slice(-2,-1)[0]||host;return base.charAt(0).toUpperCase()+base.slice(1)}
 function dealHashtags(d){d=d||{};const tags=[],add=t=>{if(t&&tags.length<5&&!tags.some(x=>x.toLowerCase()===t.toLowerCase()))tags.push(t)};
  const store=dealStore(d);add(store==='Amazon'?'#AmazonDeals':store==='Walmart'?'#WalmartDeals':store?'#'+store.replace(/[^A-Za-z0-9]/g,'')+'Deals':'#DealAlert');
  const text=(String(d.title||'')+' '+String(d.category||'')).toLowerCase();for(const [re,tag] of HASHTAG_TOPICS){if(re.test(text)){add(tag);break}}
@@ -164,7 +170,7 @@ function asinFromUrl(value){try{const u=new URL(String(value||''));if(!/(^|\.)am
 function amazonLink(asin,value){
  const canonical='https://www.amazon.com/dp/'+asin+'?tag='+AFFILIATE_TAG;
  try{const u=new URL(String(value||''));if(u.protocol!=='https:'||u.username||u.password||u.port)return canonical;
-  if(u.hostname==='link.amazon'||u.hostname==='amzn.to')return u.href.slice(0,300);
+  if(isAmazonShortHost(u.hostname)||isWalmartShortHost(u.hostname))return u.href.slice(0,300);
  }catch{}
  return canonical;
 }
