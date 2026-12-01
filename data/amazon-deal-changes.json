@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-01T07:11:15.839764+00:00",
-  "changes": [
-    {
-      "asin": "B0FMS7PPHV",
-      "title": "LEGO Creator 3 in 1 Turtle with a Water Lily Flower 31377 | Building Toys for Girls & Boys, Ages 7+, 3 Building Options, Kids Bedroom & Desk D\u00e9cor, 124 Pieces, Gift for Birthdays",
-      "previousObservedPrice": 7.01,
-      "currentObservedPrice": 5.59,
-      "dropPercent": 20.3,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-01T07:11:15.839764+00:00",
-      "url": "https://www.amazon.com/dp/B0FMS7PPHV",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-01T07:41:14.509332+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }

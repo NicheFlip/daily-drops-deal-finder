@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-01T07:11:15.839764+00:00",
+  "updated": "2026-12-01T07:41:14.509332+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09JTSYBX6",
+      "title": "Virtue Flourish Shampoo for Thinning Hair | Detoxifies, Volumizes, Repairs Thinning Hair",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B09JTSYBX6",
+      "imageUrl": "https://m.media-amazon.com/images/I/31uaiK2hUJL._SL160_.jpg",
+      "price": 26.91,
+      "referencePrice": 46.0,
+      "discountPercent": 42,
+      "dealScore": 2,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T07:41:14.509332+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Virtue Labs",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0DWXX6TXD",
       "title": "Oakley Men's OO9102 Holbrook Square Sunglasses | Matte Black/Prizm Ruby, 57 mm, Everyday, lightweight,contrast enhancement, mens sunglasses, 100% UV Protection",
