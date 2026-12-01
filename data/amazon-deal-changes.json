@@ -1,5 +1,51 @@
 {
-  "updated": "2026-12-01T21:11:16.555149+00:00",
-  "changes": [],
+  "updated": "2026-12-01T21:41:15.068067+00:00",
+  "changes": [
+    {
+      "asin": "B07MG5YJLT",
+      "title": "Mrs. Meyer's Clean Day, Hand Soap, Rain Water Scent, 12.5 Fl Oz",
+      "previousObservedPrice": 4.25,
+      "currentObservedPrice": 2.09,
+      "dropPercent": 50.8,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T21:41:15.068067+00:00",
+      "url": "https://www.amazon.com/dp/B07MG5YJLT",
+      "seller": "Texas 53 Logistics",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B07MFMWFYL",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Rain Water Scent, 33 Fl Oz Bottle | Hand Soaps, Liquid Hand Soaps, Hand Soap Refills, Scented Hand Soaps, Meyer's 11216 Hand Soap Refill, L",
+      "previousObservedPrice": 8.78,
+      "currentObservedPrice": 5.09,
+      "dropPercent": 42.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T21:41:15.068067+00:00",
+      "url": "https://www.amazon.com/dp/B07MFMWFYL",
+      "seller": "Skyline Merchants LLC",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0CN7RT73S",
+      "title": "ARM & HAMMER Plus TheraBreath Toothpaste, Icy Mint, 5.5 oz, 2-Pack | Whitening, Anticavity Fluoride, Toothpaste For Bad Breath",
+      "previousObservedPrice": 6.75,
+      "currentObservedPrice": 4.08,
+      "dropPercent": 39.6,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T21:41:15.068067+00:00",
+      "url": "https://www.amazon.com/dp/B0CN7RT73S",
+      "seller": "Skyline Merchants LLC",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
