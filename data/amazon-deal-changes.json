@@ -1,5 +1,51 @@
 {
-  "updated": "2026-12-01T10:11:15.685083+00:00",
-  "changes": [],
+  "updated": "2026-12-01T10:41:14.471032+00:00",
+  "changes": [
+    {
+      "asin": "B0GZK88RB5",
+      "title": "Robot Vacuum and Mop Combo, 90-Day Self-Emptying Base, LiDAR Mapping, Black | Powerful Suction for Carpet, Hard Floors & Pet Hair, Anti-Hair Wrap, 150 Minutes of Runtime, 5G & 2.4G",
+      "previousObservedPrice": 899.99,
+      "currentObservedPrice": 246.99,
+      "dropPercent": 72.6,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T10:41:14.471032+00:00",
+      "url": "https://www.amazon.com/dp/B0GZK88RB5",
+      "seller": "Phzejin",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0HMGCL686",
+      "title": "Smart Mini Projector with WiFi6 and Bluetooth5.4 Support 1080P 550ANSI | 4K Decoding Built in App Store, Auto Keystone Portable Projector for Bedroom, E Focus Home Movie Projectors",
+      "previousObservedPrice": 359.99,
+      "currentObservedPrice": 99.99,
+      "dropPercent": 72.2,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T10:41:14.471032+00:00",
+      "url": "https://www.amazon.com/dp/B0HMGCL686",
+      "seller": "AoWiTo",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0HGYCQHVB",
+      "title": "Jasion RetroVolt Electric Bike, 70-Mile Range, 2000W Peak, Fat Tire | 48V 15Ah Removable Battery, 30MPH E bike, 5 Riding Modes, 7-Speed, Full Suspension, IPX6, for Commuters, Beach",
+      "previousObservedPrice": 1169.99,
+      "currentObservedPrice": 569.99,
+      "dropPercent": 51.3,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T10:41:14.471032+00:00",
+      "url": "https://www.amazon.com/dp/B0HGYCQHVB",
+      "seller": "JASION USA",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
