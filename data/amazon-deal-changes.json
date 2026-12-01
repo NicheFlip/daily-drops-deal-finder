@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-01T07:41:14.509332+00:00",
-  "changes": [],
+  "updated": "2026-12-01T08:11:15.189866+00:00",
+  "changes": [
+    {
+      "asin": "B071NFVVNG",
+      "title": "Samsung HAF-QIN/EXP Genuine Refrigerator Water Filter, Reduces 99% of Harmful Contaminants for Clean, Clear Drinking Water, 6-Month Life, Easy Install, Pack of 1",
+      "previousObservedPrice": 29.99,
+      "currentObservedPrice": 28.74,
+      "dropPercent": 4.2,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T08:11:15.189866+00:00",
+      "url": "https://www.amazon.com/dp/B071NFVVNG",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
