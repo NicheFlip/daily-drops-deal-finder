@@ -1,20 +1,35 @@
 {
-  "updated": "2026-12-01T06:11:13.842981+00:00",
+  "updated": "2026-12-01T06:41:14.795581+00:00",
   "changes": [
     {
-      "asin": "B0HNW7BNRM",
-      "title": "Smart Watch for Men Women, 2.01\" HD Fitness Tracker with Heart Rate and Sleep Monitor, Bluetooth Calls & Notifications, 120+ Sport Modes, IP67 Waterproof, Compatible with Android &",
-      "previousObservedPrice": 209.99,
-      "currentObservedPrice": 24.99,
-      "dropPercent": 88.1,
+      "asin": "B0GQXVD9S4",
+      "title": "Nicebay 1600W High-Speed Hair Dryer with Diffuser & Curler for Women | Fast Drying Portable Blow Dryer,Professional Ionic Design,Lightweight,Low Noise, Lock Function, Travel Home S",
+      "previousObservedPrice": 299.99,
+      "currentObservedPrice": 69.99,
+      "dropPercent": 76.7,
       "newObservedLow": true,
-      "checkedAt": "2026-12-01T06:11:13.842981+00:00",
-      "url": "https://www.amazon.com/dp/B0HNW7BNRM",
-      "seller": "FUTING-US",
+      "checkedAt": "2026-12-01T06:41:14.795581+00:00",
+      "url": "https://www.amazon.com/dp/B0GQXVD9S4",
+      "seller": "BEAULIFE US",
       "soldByAmazon": false,
       "isPrime": null,
       "freeShipping": null,
       "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0CQKSXHKJ",
+      "title": "Tide Power PODs + Downy Laundry Detergent Pods, 63 Count, Soft Boosters + April Fresh",
+      "previousObservedPrice": 16.29,
+      "currentObservedPrice": 15.94,
+      "dropPercent": 2.1,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-01T06:41:14.795581+00:00",
+      "url": "https://www.amazon.com/dp/B0CQKSXHKJ",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
