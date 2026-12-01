@@ -181,23 +181,61 @@ function dealIdentity(rawLink,asinHint){
  const store=dealStore({url:target.href})||host;
  return {id:'u:'+th+target.pathname.replace(/\/+$/,'').toLowerCase().slice(0,200),asin:null,store,url:u.href};
 }
-const htmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const htmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const DISCLOSE=d=>dealStore(d)==='Amazon'?AMAZON_DISCLOSURE:'I may earn a commission from links in this post.';
-// Caption (Facebook text or built) -> Telegram HTML caption within the limit. Keeps link, code, disclosure.
+function moneyText(n){n=Number(n);return Number.isFinite(n)&&n>0?'$'+(Math.round(n*100)/100).toFixed(2):''}
+function dealPrice(d){const n=Number(d&&d.price);return Number.isFinite(n)&&n>0?n:null}
+function dealWasPrice(d){
+ const p=dealPrice(d);let best=null;
+ for(const k of ['wasPrice','listPrice','originalPrice','referencePrice','previousPrice']){const n=Number(d&&d[k]);if(Number.isFinite(n)&&n>0&&(!p||n>p)&&(best===null||n>best))best=n}
+ if(best)return best;
+ const m=String((d&&(d.caption||d.note))||'').match(/(?:was|list price|down from|originally|reg(?:ular)?\.?)\s*:?\s*\$\s*(\d{1,5}(?:\.\d{2})?)/i);
+ if(m){const n=Number(m[1]);if(n>0&&(!p||n>p))return n}
+ return null;
+}
+function dealDiscountPct(d){
+ for(const k of ['discountPercent','discountPct','pctOff','percentOff']){const n=Number(d&&d[k]);if(Number.isFinite(n)&&n>=1&&n<=99)return Math.round(n)}
+ const p=dealPrice(d),was=dealWasPrice(d);
+ if(p&&was&&was>p){const pct=Math.round((1-p/was)*100);if(pct>=1&&pct<=99)return pct}
+ const m=String((d&&d.caption)||'').match(/(\d{1,2})\s*%\s*off/i);
+ if(m){const n=Number(m[1]);if(n>=1&&n<=99)return n}
+ return null;
+}
+function isPriceDrop(d){if(d&&d.priceDrop===true)return true;const p=dealPrice(d),prev=Number(d&&d.previousPrice);return !!(p&&prev>p)}
+function telegramCoupon(d){
+ const code=cleanCoupon(d&&(d.couponCode||d.coupon));if(code)return {kind:'code',code};
+ if(/clip(?:\s+\w+){0,4}\s+coupon|\bcoupon on (?:the )?page\b/i.test(String((d&&(d.couponNote||d.note||d.caption))||'')))return {kind:'clip'};
+ return null;
+}
+function shopLabel(d){const store=dealStore(d);return store==='Amazon'?'Shop Deal on Amazon':store==='Walmart'?'Shop Deal on Walmart':store?'Shop Deal on '+store:'Shop this Deal'}
+function telegramLink(d){
+ const tagged=affiliateUrl((d&&(d.url||d.link))||'',d&&d.asin);
+ return /^https:\/\//.test(tagged)?tagged:(d&&d.asin?'https://www.amazon.com/dp/'+d.asin+'?tag='+AFFILIATE_TAG:'');
+}
+function trimTitle(title,max=160){
+ const t=String(title||'').replace(/\s+/g,' ').trim();if(!t)return 'Deal';if(t.length<=max)return t;
+ const cut=t.slice(0,max-1),br=cut.replace(/[\s,|;:\-–]+[^\s,|;:\-–]*$/,'');
+ return (br.length>=40?br:cut).trimEnd()+'…';
+}
+// Clean Kickass-style Telegram HTML: bold discount header, price, title, coupon, tappable affiliate link, short disclosure. No hashtag dump.
 function buildTelegramCaption(d,limit=TELEGRAM_CAPTION_LIMIT){
- const link=d.url||d.link||('https://www.amazon.com/dp/'+d.asin+'?tag='+AFFILIATE_TAG);
- let text=String(d.caption||'').replace(/\r/g,'').replace(/#DailyDropsWithHeather\s*/gi,'').trim();
- if(!text){const price=Number(d.price)>0?'🔥 $'+Number(d.price).toFixed(2):'🔥 Deal';text=[price+(d.conditionLabel?' · '+d.conditionLabel:''),'',String(d.title||'Deal').slice(0,200),d.note?'📝 '+String(d.note).slice(0,200):'',d.prime?'✅ Sold by Amazon · free shipping with Prime':'','👉 '+link,'',dealHashtags(d).join(' ')].filter((x,i)=>x||i===1||i===6).join('\n')}
- if(d.couponCode&&!text.toUpperCase().includes(d.couponCode))text=text.includes('\n')?text.replace(/\n/,'\n🏷 Use code '+d.couponCode+'\n'):text+'\n🏷 Use code '+d.couponCode;
- if(!/https:\/\//.test(text))text+='\n\n👉 '+link;
- let lines=text.split('\n');
- if(!lines.some(l=>/as an amazon associate|earn a commission/i.test(l)))lines.push('',DISCLOSE(d));
- const keep=l=>/https:\/\//.test(l)||/as an amazon associate|earn a commission|use code/i.test(l);
- const fits=()=>lines.join('\n').length<=limit;
- if(!fits())lines=lines.filter(l=>!/^\s*(#\w+\s*)+$/.test(l));
- if(!fits())lines=lines.filter(l=>!/prices change fast/i.test(l));
- while(!fits()){const c=lines.map((l,i)=>[l,i]).filter(([l])=>!keep(l)&&l.trim()).sort((a,b)=>b[0].length-a[0].length)[0];if(!c)break;const over=lines.join('\n').length-limit;lines[c[1]]=c[0].length-over-1>20?c[0].slice(0,c[0].length-over-1).trimEnd()+'…':''}
- return htmlEscape(lines.join('\n').replace(/\n{3,}/g,'\n\n').slice(0,limit));
+ d=d||{};
+ const price=dealPrice(d),was=dealWasPrice(d),pct=dealDiscountPct(d),drop=isPriceDrop(d)||!!was;
+ const head=pct?'🔥 <b>'+pct+'% OFF'+(drop?' — PRICE DROP':'')+'</b>':price?'🚨 <b>LOW PRICE</b>':'🔥 <b>DEAL ALERT</b>';
+ const cond=d.conditionLabel&&CONDITIONS.includes(d.conditionLabel)?d.conditionLabel:'';
+ let priceLine=price&&was?'<b>'+htmlEscape(moneyText(price))+'</b> <s>'+htmlEscape(moneyText(was))+'</s>':price?'<b>'+htmlEscape(moneyText(price))+'</b>':'';
+ if(priceLine&&cond)priceLine+=' · '+htmlEscape(cond);
+ const coupon=telegramCoupon(d);
+ const couponLine=coupon&&coupon.kind==='code'?'✂️ Code: <code>'+htmlEscape(coupon.code)+'</code>':coupon?'✂️ Clip coupon on page':'';
+ const link=telegramLink(d);
+ const linkLine=link?'👉 <a href="'+htmlEscape(link)+'">'+htmlEscape(shopLabel(d))+'</a>':'';
+ const disc=htmlEscape(DISCLOSE(d));
+ const titleFallback=String(d.title||'').trim()?d.title:(typeof postTitle==='function'?postTitle(String(d.caption||'')):'');
+ const assemble=t=>{const parts=[head];if(priceLine)parts.push(priceLine);parts.push(t);if(couponLine)parts.push(couponLine);if(linkLine)parts.push('',linkLine);parts.push('',disc);return parts.join('\n').replace(/\n{3,}/g,'\n\n').trim()};
+ let maxTitle=160,text=assemble(htmlEscape(trimTitle(titleFallback,maxTitle)));
+ while(text.length>limit&&maxTitle>36){maxTitle=Math.max(36,maxTitle-24);text=assemble(htmlEscape(trimTitle(titleFallback,maxTitle)))}
+ if(text.length>limit){const essential=[head,priceLine,couponLine,linkLine,disc].filter(Boolean).join('\n\n');text=essential.length<=limit?essential:head+'\n'+(linkLine||disc)}
+ return text;
 }
 async function telegramCall(env,method,body){
  const r=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});

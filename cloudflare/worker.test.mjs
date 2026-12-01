@@ -24,18 +24,50 @@ function fakeFetch(log,{tgOk=true,photoOk=true}={}){return async(url,opt={})=>{u
 const env=(extra={})=>({DB:d1(),PUBLISH_SECRET:'s3cret',...extra});
 const TG={TELEGRAM_BOT_TOKEN:'123:ABC',TELEGRAM_CHAT_ID:'@dailydrops'};
 
-test('caption keeps link + disclosure and fits Telegram limit',()=>{
- const long='🔥 $9.99\n\n'+'Very long product description '.repeat(80)+'\n\n👉 https://www.amazon.com/dp/B0ABCDEF12?tag=dealstoday0b3-20\n\n#DailyDropsWithHeather #AmazonFinds';
- const c=T.buildTelegramCaption({asin:'B0ABCDEF12',caption:long});
- const plain=c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
- assert.ok(plain.length<=1024);assert.ok(plain.includes('https://www.amazon.com/dp/B0ABCDEF12?tag=dealstoday0b3-20'));
- assert.ok(plain.includes('As an Amazon Associate, I earn from qualifying purchases.'));
- assert.ok(!plain.includes('#AmazonFinds'));
- const coup=T.buildTelegramCaption({asin:'B0ABCDEF12',title:'Lamp',price:5,couponCode:'SAVE20'});assert.ok(coup.includes('Use code SAVE20'));
- const wm=T.buildTelegramCaption({store:'Walmart',url:'https://www.walmart.com/ip/x/123456',title:'Bike',price:99});assert.ok(wm.includes('earn a commission')&&!wm.includes('Amazon Associate')&&wm.includes('#WalmartDeals'));
- assert.ok(!T.buildTelegramCaption({asin:'B0ABCDEF12',caption:'x\n#DailyDropsWithHeather #AmazonDeals'}).includes('DailyDropsWithHeather'));
- assert.equal(T.buildTelegramCaption({asin:'B0ABCDEF12',caption:'a <b> & c'}).split('\n')[0],'a &lt;b&gt; &amp; c');
- const built=T.buildTelegramCaption({asin:'B0ABCDEF12',title:'Lamp',price:5,prime:true});assert.ok(built.includes('tag=dealstoday0b3-20')&&built.includes('Prime'));
+test('telegram caption: discount + code, clip coupon, minimal fields, long-title fallback',()=>{
+ const deal={asin:'B0ABCDEF12',title:'Ninja Air Fryer 4qt, Black',price:19.99,referencePrice:44.99,discountPercent:55,couponCode:'SAVE20'};
+ const c=T.buildTelegramCaption(deal);
+ assert.ok(c.includes('🔥 <b>55% OFF — PRICE DROP</b>'));
+ assert.ok(c.includes('<b>$19.99</b> <s>$44.99</s>'));
+ assert.ok(c.includes('Ninja Air Fryer 4qt, Black'));
+ assert.ok(c.includes('✂️ Code: <code>SAVE20</code>'));
+ assert.ok(c.includes('👉 <a href="https://www.amazon.com/dp/B0ABCDEF12?tag=dealstoday0b3-20">Shop Deal on Amazon</a>'));
+ assert.ok(c.includes('As an Amazon Associate, I earn from qualifying purchases.'));
+ assert.ok(!c.includes('#AmazonDeals')&&!c.includes('DailyDropsWithHeather')&&!c.includes('Use code SAVE20'));
+
+ const fromCaption=T.buildTelegramCaption({asin:'B0ABCDEF12',title:'Cozy throw blanket',price:19.99,caption:'🔥 $19.99 (was $44.99 list price, 56% off)\n#DailyDropsWithHeather #AmazonFinds'});
+ assert.ok(fromCaption.includes('🔥 <b>56% OFF — PRICE DROP</b>'));
+ assert.ok(fromCaption.includes('<b>$19.99</b> <s>$44.99</s>'));
+ assert.ok(!fromCaption.includes('DailyDropsWithHeather')&&!fromCaption.includes('#AmazonFinds'));
+ const pctOnly=T.buildTelegramCaption({asin:'B0ABCDEF12',title:'Cozy throw blanket',price:12,caption:'40% off today'});
+ assert.ok(pctOnly.includes('🔥 <b>40% OFF</b>'));
+ assert.ok(!pctOnly.includes('PRICE DROP'));
+
+ const clip=T.buildTelegramCaption({store:'Walmart',url:'https://www.walmart.com/ip/x/123456',title:'Kids Bike',price:99,note:'Clip the 20% coupon on the page'});
+ assert.ok(clip.includes('🚨 <b>LOW PRICE</b>'));
+ assert.ok(clip.includes('<b>$99.00</b>'));
+ assert.ok(clip.includes('✂️ Clip coupon on page'));
+ assert.ok(clip.includes('Shop Deal on Walmart'));
+ assert.ok(clip.includes('earn a commission')&&!clip.includes('Amazon Associate')&&!clip.includes('#WalmartDeals'));
+
+ const min=T.buildTelegramCaption({asin:'B0ABCDEF12'});
+ assert.ok(min.includes('🔥 <b>DEAL ALERT</b>'));
+ assert.ok(min.includes('Shop Deal on Amazon')&&min.includes('tag=dealstoday0b3-20'));
+ assert.ok(min.includes('As an Amazon Associate, I earn from qualifying purchases.'));
+ assert.ok(min.length<=1024);
+
+ const escaped=T.buildTelegramCaption({asin:'B0ABCDEF12',title:'Lamp <b> & "quotes"',price:5});
+ assert.ok(escaped.includes('🚨 <b>LOW PRICE</b>'));
+ assert.ok(escaped.includes('Lamp &lt;b&gt; &amp; &quot;quotes&quot;'));
+ assert.ok(!escaped.includes('Lamp <b>'));
+
+ const long=T.buildTelegramCaption({asin:'B0ABCDEF12',title:'Very long product description '.repeat(80),price:9.99,couponCode:'SAVE20',referencePrice:29.99});
+ assert.ok(long.length<=1024);
+ assert.ok(long.includes('tag=dealstoday0b3-20'));
+ assert.ok(long.includes('<code>SAVE20</code>'));
+ assert.ok(long.includes('As an Amazon Associate, I earn from qualifying purchases.'));
+ assert.ok(long.includes('…'));
+ assert.ok(!long.includes('Very long product description '.repeat(80)));
 });
 test('affiliate links always carry the tag',()=>{
  assert.equal(T.amazonLink('B0ABCDEF12','https://www.amazon.com/dp/B0ABCDEF12?tag=someoneelse-20'),'https://www.amazon.com/dp/B0ABCDEF12?tag=dealstoday0b3-20');
