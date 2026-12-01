@@ -8,6 +8,9 @@ on:
       - 'manifest.webmanifest'
       - 'app-icon.svg'
       - 'test_frontend.py'
+      - 'test_community_feeds.py'
+      - 'scan.py'
+      - 'feeds.json'
       - 'data/featured-finds.json'
   workflow_dispatch:
 permissions:
@@ -22,4 +25,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify website controls, links, and app assets
-        run: python -m unittest -v test_frontend.py
+        run: python -m unittest -v test_frontend.py test_community_feeds.py

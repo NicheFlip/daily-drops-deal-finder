@@ -18,7 +18,7 @@ Amazon Creators API research dashboard hosted on GitHub Pages. No retailer scrap
 Required GitHub Actions secrets: `AMAZON_CREATORS_CREDENTIAL_ID`, `AMAZON_CREATORS_SECRET`, `AMAZON_PARTNER_TAG`.
 Workflow: Actions > Amazon automated deal research > Run workflow. Inspect `data/amazon-deals.json` for errors and results.
 
-The community RSS workflow is separate and its leads are unverified. Walmart official API integration is not yet implemented.
+The community RSS workflow is separate and its leads are unverified. It pulls public feeds from Slickdeals, DealNews, Hip2Save, Passionate Penny Pincher, Ben's Bargains, and TechBargains, then shows Amazon and Walmart finds in Ready to Post. Walmart official API integration is not yet implemented.
 
 ## Important limitations
 

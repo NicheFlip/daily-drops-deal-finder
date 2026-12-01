@@ -200,6 +200,14 @@ nav button#tab-deals{padding-left:18px;padding-right:18px;font-size:.95rem}
 .fb-add{margin:12px 0}.fb-add summary{cursor:pointer;padding:4px 0;line-height:1.5}.fb-add input{display:block;width:100%;margin-top:6px}.fb-add .btn{width:100%;margin-top:10px}.fb-add-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .post-feedback{min-height:1.2em;font-weight:700;color:#12664a;margin:8px 0}
 @media(max-width:760px){.post-card{padding:12px!important}.post-layout{display:flex;flex-direction:column;gap:14px}.post-price{font-size:1.7rem}.post-buttons{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post-buttons .post-copy{grid-column:1/-1;min-height:56px;font-size:1.08rem}.post-buttons .btn{min-height:50px;font-size:.98rem;padding:10px 8px}.post-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.post-mini .btn{padding:10px 6px;font-size:.88rem;margin:0}.post-tools textarea{min-height:190px;font-size:16px}.post-label input{font-size:16px}.fb-text{max-height:none;font-size:.92rem}.fb-photo{max-height:220px}.watch-add{flex-direction:column}}
+.post-source{display:inline-block;font-size:.72rem;font-weight:800;color:#1e4a9b;background:#e6efff;border:1px solid #cfe0fb;padding:3px 8px;border-radius:999px;margin:0 6px 4px 0}
+.post-warn{font-size:.85rem;color:#7a4b00;background:#fff8e8;border:1px solid #f2c45c;border-radius:10px;padding:8px 10px;margin:8px 0;line-height:1.35;overflow-wrap:anywhere}
+#postingTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
+#postingTools input{flex:1 1 180px;min-width:min(100%,180px);height:44px;min-height:44px;max-height:44px;padding:8px 12px;border:1px solid #d6dbe4;border-radius:10px;background:#fff;box-sizing:border-box;font-size:16px;-webkit-appearance:none;appearance:none}
+#postingFilter{display:flex;flex-wrap:wrap;gap:8px}
+#postingFilter button{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #d6dbe4;background:#fff;font-weight:700;cursor:pointer}
+#postingFilter button[aria-pressed="true"]{background:#1c365c;color:#fff;border-color:#1c365c}
+@media(max-width:760px){#postingTools{flex-direction:column;align-items:stretch}#postingTools input{flex:none;width:100%;height:44px;max-height:44px}.post-head-text .post-source{margin-top:2px}}
 </style></head>
 <body><header><div class="wrap"><div class="brand">DAILY DROPS <span style="color:#a8c7ff">/ HEATHER</span></div><p class="sub">Amazon + Walmart deal research workspace</p></div></header>
 <main>
@@ -245,7 +253,7 @@ nav button#tab-deals{padding-left:18px;padding-right:18px;font-size:.95rem}
 <h1>New & improved deal candidates</h1><p class="muted small">First-time API discoveries and observed price drops from the latest scan. Unchanged offers are excluded. Research only—not checkout-verified.</p>
 <div class="actions"><p id="candidateStatus" class="muted small" role="status">Open this tab to load new finds.</p><button type="button" class="btn secondary" id="candidateRefresh">Refresh candidates</button></div>
 <div id="candidateResults" class="grid"></div></section>
-<section id="panel-posting" role="tabpanel" aria-labelledby="tab-posting" hidden><h1>Ready to Post</h1><p class="muted small">Products you marked ✓ Deal, with a ready Facebook post. Check the preview, edit if you like, then tap Copy post.</p><details class="card fb-add" id="fbAdd"><summary><strong>➕ Add a deal you found elsewhere</strong> <span class="small muted">(not from the scanner) → shop + Telegram</span></summary>
+<section id="panel-posting" role="tabpanel" aria-labelledby="tab-posting" hidden><h1>Ready to Post</h1><p class="muted small">Products you marked ✓ Deal, plus every community find from deal sites — already in this list, with a ready Facebook post. Community prices are not scanner-verified, so check them before you post. Tap Pass / Remove on any you don’t want.</p><div id="postingTools"><div id="postingFilter" role="group" aria-label="Filter Ready to Post"><button type="button" data-posting-view="all" aria-pressed="true">All</button><button type="button" data-posting-view="picks" aria-pressed="false">My ✓ Deal picks</button><button type="button" data-posting-view="community">Community finds</button></div><input id="postingFind" type="search" placeholder="Filter posts…" aria-label="Filter Ready to Post"></div><p id="postingStatus" role="status"></p><div id="postingResults" class="grid"></div><details class="card fb-add" id="fbAdd"><summary><strong>➕ Add a deal you found elsewhere</strong> <span class="small muted">(not from the scanner) → shop + Telegram</span></summary>
 <p class="small muted">Paste the product link from any store. Amazon links get your tag automatically; Walmart (Impact) and other store links are used exactly as pasted.</p>
 <label class="post-label">Product link<input id="fbLink" type="url" inputmode="url" autocomplete="off" placeholder="https://www.amazon.com/dp/… or any store link"></label>
 <button type="button" class="btn secondary" id="fbFill">✨ Auto-fill title &amp; photo</button>
@@ -254,8 +262,7 @@ nav button#tab-deals{padding-left:18px;padding-right:18px;font-size:.95rem}
 <label class="post-label">Short note (optional)<input id="fbNote" maxlength="200" placeholder="e.g. Clip the 20% coupon on the page"></label>
 <label class="post-label">Photo link (optional)<input id="fbImage" type="url" inputmode="url" placeholder="https://…"></label>
 <img id="fbPhoto" alt="" hidden class="post-thumb" style="margin-top:10px">
-<button type="button" class="btn post-posted" id="fbGo">📣 Continue: add to shop + Telegram</button><p id="fbMsg" class="post-feedback" role="status"></p></details>
-<p id="postingStatus" role="status"></p><div id="postingResults" class="grid"></div><details class="card" style="margin:16px 0"><summary><strong>Remove rejected products from follower shop</strong></summary><p class="small muted">New scanner deals appear automatically. Pass and No Deal hide products in this browser immediately. To remove them for every follower, publish the rejection list to GitHub.</p><button type="button" class="btn" id="exportShopApproved">Download Pass / No Deal exclusion list</button><a href="https://github.com/NicheFlip/daily-drops-deal-finder/edit/main/data/shop-excluded.json" target="_blank" rel="noopener noreferrer" style="margin-left:10px">Edit exclusion list on GitHub ↗</a><p class="small muted">Replace the GitHub file with the downloaded JSON and commit. Until then, other followers can still see those products. Do not publish private review notes.</p></details></section>
+<button type="button" class="btn post-posted" id="fbGo">📣 Continue: add to shop + Telegram</button><p id="fbMsg" class="post-feedback" role="status"></p></details><details class="card" style="margin:16px 0"><summary><strong>Remove rejected products from follower shop</strong></summary><p class="small muted">New scanner deals appear automatically. Pass and No Deal hide products in this browser immediately. To remove them for every follower, publish the rejection list to GitHub.</p><button type="button" class="btn" id="exportShopApproved">Download Pass / No Deal exclusion list</button><a href="https://github.com/NicheFlip/daily-drops-deal-finder/edit/main/data/shop-excluded.json" target="_blank" rel="noopener noreferrer" style="margin-left:10px">Edit exclusion list on GitHub ↗</a><p class="small muted">Replace the GitHub file with the downloaded JSON and commit. Until then, other followers can still see those products. Do not publish private review notes.</p></details></section>
 <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden><h1>Observed Price History</h1><p class="muted small">Amazon prices recorded by the scanner.</p><div class="actions"><input id="historyFind" type="search" placeholder="Search tracked products…" aria-label="Search tracked products"><button type="button" class="btn secondary" id="historyRefresh">Refresh history</button></div><p id="historyStatus" role="status" class="muted small">Open this tab to load history.</p><div class="actions"><button type="button" class="btn secondary" id="exportJudgments">Export my Deal / No Deal decisions</button><span class="small muted">Saved on this browser only. Export a backup before clearing browser data.</span></div><div id="historyResults" class="grid"></div></section>
 <section id="panel-walmart" role="tabpanel" aria-labelledby="tab-walmart" hidden>
 <h1>Walmart Radar</h1><p class="muted small">Quick access to Walmart clearance, deals, and category searches. Verify prices and stock on Walmart before sharing.</p>
@@ -315,7 +322,7 @@ nav button#tab-deals{padding-left:18px;padding-right:18px;font-size:.95rem}
 <div class="search-links" style="margin-top:16px"><a href="https://www.amazon.com/amazonwarehouse" target="_blank" rel="noopener noreferrer">Amazon Resale homepage ↗</a></div>
 </section>
 <section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
-<h1>Community deal leads</h1><div class="search-links" style="margin:12px 0 16px"><a href="https://sales-aholic.com/deals" target="_blank" rel="noopener noreferrer">Sales-Aholic ↗</a><a href="https://www.heavenlysteals.com/" target="_blank" rel="noopener noreferrer">Heavenly Steals ↗</a></div><p class="notice">These are third-party community posts, not verified Amazon prices. They may be expired or inaccurate.</p>
+<h1>Community deal leads</h1><div class="search-links" style="margin:12px 0 16px"><a href="https://slickdeals.net/" target="_blank" rel="noopener noreferrer">Slickdeals ↗</a><a href="https://www.dealnews.com/" target="_blank" rel="noopener noreferrer">DealNews ↗</a><a href="https://hip2save.com/" target="_blank" rel="noopener noreferrer">Hip2Save ↗</a><a href="https://www.passionatepennypincher.com/" target="_blank" rel="noopener noreferrer">Passionate Penny Pincher ↗</a><a href="https://www.bensbargains.com/" target="_blank" rel="noopener noreferrer">Ben’s Bargains ↗</a><a href="https://www.techbargains.com/" target="_blank" rel="noopener noreferrer">TechBargains ↗</a><a href="https://sales-aholic.com/deals" target="_blank" rel="noopener noreferrer">Sales-Aholic ↗</a><a href="https://www.heavenlysteals.com/" target="_blank" rel="noopener noreferrer">Heavenly Steals ↗</a></div><p class="notice">These are third-party community posts, not verified Amazon or Walmart prices. They also appear automatically in Ready to Post. Tap Pass / Remove there on any that are not a fit.</p>
 <div class="actions"><input id="leadfind" type="search" placeholder="Filter community leads" style="max-width:350px"><button type="button" class="btn secondary" id="leadreload">Refresh leads</button></div><p id="leadstatus" class="muted small"></p><div id="leaditems" class="grid"></div>
 </section>
 <footer>Independent affiliate research tool. Not affiliated with or endorsed by Amazon. Availability, eligibility, and prices may change. Use approved affiliate links when publishing posts.</footer>
@@ -331,7 +338,7 @@ const cash=n=>'$'+Number(n).toFixed(2);
 const imageMarkup=d=>{try{const u=new URL(d.imageUrl);if(u.protocol!=='https:'||!/(^|\.)images-amazon\.com$|(^|\.)media-amazon\.com$|(^|\.)ssl-images-amazon\.com$/.test(u.hostname))return '';return '<img src="'+esc(u.href)+'" alt="'+esc(d.title||'Product image')+'" loading="lazy" style="width:100%;height:170px;object-fit:contain;background:#fff;border-radius:10px;margin:8px 0" referrerpolicy="no-referrer">'}catch{return ''}};
 const validUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'&&(x.hostname==='www.amazon.com'||x.hostname==='amazon.com')}catch{return false}};
 let candidateAsins=new Set();let data=null,leads=[];let verifiedCommunity=[];let cloudCommunity=[];let communityMatches=[];let lastRenderTimer=null;let usedLoaded=false;let detailIndex=[];let candidatesLoaded=false;let historyData=null;
-function selectTab(name){if(name==='candidates'){name='deals';$('newOnly').checked=true;loadCandidates()}for(const n of ['deals','inbox','candidates','posting','watch','history','walmart','clearance','search','used','leads']){$('panel-'+n).hidden=n!==name;$('tab-'+n).setAttribute('aria-selected',String(n===name));$('tab-'+n).tabIndex=n===name?0:-1}if(name==='inbox')loadInbox();if(name==='walmart')loadWalmartRadar();if(name==='history')loadHistory();if(name==='posting')renderPostingQueue();if(name==='watch')renderWatch();if(name==='leads'){if(!leads.length)loadLeads();else refreshCommunityPublished()}if(name==='candidates'&&!candidatesLoaded)loadCandidates();if(name==='used'&&!usedLoaded)loadUsed();if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);window.scrollTo({top:0,behavior:'instant'})}
+function selectTab(name){if(name==='candidates'){name='deals';$('newOnly').checked=true;loadCandidates()}for(const n of ['deals','inbox','candidates','posting','watch','history','walmart','clearance','search','used','leads']){$('panel-'+n).hidden=n!==name;$('tab-'+n).setAttribute('aria-selected',String(n===name));$('tab-'+n).tabIndex=n===name?0:-1}if(name==='inbox')loadInbox();if(name==='walmart')loadWalmartRadar();if(name==='history')loadHistory();if(name==='posting'){if(!leads.length)loadLeads();else renderPostingQueue()}if(name==='watch')renderWatch();if(name==='leads'){if(!leads.length)loadLeads();else refreshCommunityPublished()}if(name==='candidates'&&!candidatesLoaded)loadCandidates();if(name==='used'&&!usedLoaded)loadUsed();if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);window.scrollTo({top:0,behavior:'instant'})}
 for(const n of ['deals','inbox','candidates','posting','watch','history','walmart','clearance','search','used','leads'])$('tab-'+n).addEventListener('click',()=>selectTab(n));
 const tabNames=['deals','inbox','candidates','posting','watch','history','walmart','clearance','search','used','leads'];document.querySelector('nav').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;const current=tabNames.findIndex(n=>$('tab-'+n)===document.activeElement);if(current<0)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabNames.length-1:(current+(e.key==='ArrowRight'?1:-1)+tabNames.length)%tabNames.length;selectTab(tabNames[next]);$('tab-'+tabNames[next]).focus()});
 $('copyShopLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(new URL('./shop.html',location.href).href);$('copyShopStatus').textContent=' Link copied!'}catch{$('copyShopStatus').textContent=' Copy the URL from the follower shop page.'}});
@@ -462,7 +469,7 @@ $('panel-watch').addEventListener('click',e=>{const a=e.target.closest('[data-un
  if(e.target.closest('#watchDownload')){const blob=new Blob([watchFileText(readWatch())],{type:'application/json'}),url=URL.createObjectURL(blob),x=document.createElement('a');x.href=url;x.download='watchlist.json';x.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}});
 $('watchResults').addEventListener('click',handleJudgmentClick);
 (async()=>{try{const r=await fetch('data/watchlist.json?ts='+Date.now(),{cache:'no-store'});if(r.ok)repoWatch=await r.json()}catch{}afterWatchChange()})();
-function updatePostingCount(){const n=Object.values(readJudgments()).filter(x=>x?.choice==='deal').length;const node=$('postingCount');if(node)node.textContent=n}
+function updatePostingCount(){const n=postingPickEntries().length+communityPostingItems().length;const node=$('postingCount');if(node)node.textContent=n}
 // Deals already marked as posted (public list from the Cloudflare publisher). The write itself happens on the
 // private publisher page, where Heather is signed in; this dashboard never holds a secret or token.
 const PUBLISHER='https://daily-drops-publisher.alcorn224.workers.dev';let postedCloud=new Map(),postedCloudAt=0;
@@ -489,43 +496,86 @@ function postFacts(d){const f=[],price=Number(d.price);
  else if(!d.conditionLabel&&Number(d.referencePrice)>price)f.push('<span class="post-fact">'+(String(d.referenceType||'').toLowerCase().includes('list')?'List price ':'Was ')+'<s>'+cash(d.referencePrice)+'</s> · '+Math.round((1-price/Number(d.referencePrice))*100)+'% off</span>');
  const h=!d.conditionLabel&&historyFacts(d.asin,price);if(h&&h.prev&&Number(h.prev[1])>h.cur)f.push('<span class="post-fact good">↓ Down '+cash(Number(h.prev[1])-h.cur)+' from '+cash(h.prev[1])+' (tracked)</span>');
  if(d.conditionLabel&&Number(d.previousPrice)>price)f.push('<span class="post-fact good">↓ Down from '+cash(d.previousPrice)+' (tracked)</span>');
- if(shipsFree(d))f.push('<span class="post-fact good">✓ Prime · free shipping</span>');else if(d.shippingStatus!=='amazon')f.push('<span class="post-fact" title="The scan did not report the seller">Shipping not checked</span>');
+ if(!d.communityLead){if(shipsFree(d))f.push('<span class="post-fact good">✓ Prime · free shipping</span>');else if(d.shippingStatus!=='amazon')f.push('<span class="post-fact" title="The scan did not report the seller">Shipping not checked</span>')}
  return f.join('')}
 function setCouponLine(text,code){const nl=String.fromCharCode(10);let lines=String(text||'').split(nl).filter(l=>!/^🏷 Use code /.test(l));if(code)lines.splice(1,0,'🏷 Use code '+code);let t=lines.join(nl);t=t.replace(/(#\w+ ?)*#CouponCode ?/g,m=>m.replace(/#CouponCode ?/,''));if(code){t=t.split(nl).map(l=>/^\s*(#\w+\s*)+$/.test(l)&&!/#CouponCode/.test(l)?(l.trim().split(/\s+/).length>=5?l.trim().split(/\s+/).slice(0,4).join(' ')+' #CouponCode':l.trim()+' #CouponCode'):l).join(nl)}return t}
 function previewHtml(text){return esc(text).replace(/https:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="sponsored noopener noreferrer">'+u+'</a>')}
+
+const COMMUNITY_PASSED_KEY='dailyDropsCommunityPassedV1';
+const COMMUNITY_DRAFTS_KEY='dailyDropsCommunityDraftsV1';
+let postingView='all';
+let communityShown=40;
+function communityLeadKey(d){const url=String(d&&d.url||'').split('?')[0];if(url)return url;const title=communityKey(d&&d.title||'');return title?'title:'+title:''}
+function readCommunityMap(key){try{const obj=JSON.parse(localStorage.getItem(key)||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{}}catch{return {}}}
+function writeCommunityMap(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));return true}catch{return false}}
+function isCommunityPassed(key){return !!(key&&readCommunityMap(COMMUNITY_PASSED_KEY)[key])}
+function passCommunityLead(key,title){if(!key)return;const all=readCommunityMap(COMMUNITY_PASSED_KEY);all[key]={passedAt:new Date().toISOString(),title:String(title||'').slice(0,160)};writeCommunityMap(COMMUNITY_PASSED_KEY,all);renderPostingQueue();if(leads.length)renderLeads()}
+function readCommunityDraft(key){return readCommunityMap(COMMUNITY_DRAFTS_KEY)[key]||{}}
+function saveCommunityDraft(key,patch){if(!key)return;const all=readCommunityMap(COMMUNITY_DRAFTS_KEY);all[key]={...readCommunityDraft(key),...patch};writeCommunityMap(COMMUNITY_DRAFTS_KEY,all)}
+function communityDealLink(d,entry){const custom=String(entry&&entry.customLink||'').trim();if(/^https:\/\//.test(custom))return affiliateUrl(custom,leadAsin(d));const asin=leadAsin(d);const product=String(d.productUrl||'').trim();if(product)return affiliateUrl(product,asin);if(asin)return postingLink(asin);const retailer=d.retailer||dealStore(d);const q=encodeURIComponent(String(d.title||'').slice(0,110));if(retailer==='Walmart')return walmartAffiliateUrl('https://www.walmart.com/search?q='+q);if(retailer==='Amazon')return amazonAffiliateUrl('https://www.amazon.com/s?k='+q);const src=String(d.url||'');return src.startsWith('https://')?affiliateUrl(src,asin):''}
+function communityCaption(d,link){const price=Number(d.price),code=cleanCoupon(d.couponCode||''),nl=String.fromCharCode(10);const store=dealStore({...d,url:link||d.productUrl||d.url,store:d.retailer});const amazon=store==='Amazon';return [price>0?'🔥 $'+price.toFixed(2):'🔥 Deal alert',code?'🏷 Use code '+code:'','',String(d.title||'').replace(/\s+/g,' ').trim(),'','👉 '+(link||communityDealLink(d)),'','Spotted on '+(d.source||'a deal site')+'. Prices change fast, so check before you buy.','',dealHashtags({...d,couponCode:code,url:link||d.productUrl||d.url,store:store||d.retailer}).join(' '),amazon?'As an Amazon Associate, I earn from qualifying purchases.':'I may earn a commission from links in this post.'].filter((x,i,a)=>x!==''||(a[i-1]!==''&&i>0)).join(nl)}
+function communityPostingItems(){const pickAsins=new Set(postingPickEntries().map(([asin])=>asin));const seen=new Set();const rows=[];for(const d of (leads||[])){if(!d||!d.title)continue;const retailer=d.retailer||dealStore(d);if(retailer!=='Amazon'&&retailer!=='Walmart')continue;const key=communityLeadKey(d);if(!key||seen.has(key)||isCommunityPassed(key))continue;const asin=leadAsin(d);if(asin&&(pickAsins.has(asin)||isRejectedDeal(asin)))continue;seen.add(key);rows.push({...d,asin:asin||d.asin||'',price:d.price,communityLead:true,_key:key})}rows.sort((a,b)=>String(b.lastSeen||b.firstSeen||'').localeCompare(String(a.lastSeen||a.firstSeen||'')));return rows}
+function postingPickEntries(){return Object.entries(readJudgments()).filter(([asin,x])=>x?.choice==='deal'&&/^[A-Z0-9]{10}$/.test(asin)).sort((a,b)=>String(b[1].updatedAt||'').localeCompare(String(a[1].updatedAt||'')))}
+function postingCardHtml(opts){const {kind,key,asin,d,link,caption,img,posted,badge,sub,source,warning,removeLabel}=opts;const openLabel=d.productUrl||asin?'↗ Open product':'↗ Find product';return '<article class="card post-card" data-post-card data-post-kind="'+esc(kind)+'" data-post-key="'+esc(key)+'"'+(asin?' data-post-asin="'+esc(asin)+'"':'')+'>'+
+  '<div class="post-head">'+(img?'<img class="post-thumb" loading="lazy" referrerpolicy="no-referrer" src="'+esc(img)+'" alt="">':'')+'<div class="post-head-text">'+badge+'<strong class="post-title">'+esc(String(d.title||''))+'</strong><span class="small muted">'+esc(sub)+'</span></div></div>'+
+  (warning?'<p class="post-warn">'+warning+'</p>':'')+
+  '<div class="post-layout"><div class="post-tools"><div class="post-price">'+(Number(d.price)>0?cash(d.price):'Check price')+'</div><div class="post-facts">'+postFacts(d)+(d.couponCode?'<span class="post-fact good">🏷 Code '+esc(d.couponCode)+'</span>':'')+(source?'<span class="post-source">'+esc(source)+'</span>':'')+'</div>'+
+  '<div class="post-buttons"><button class="btn post-copy" type="button" data-post-action="caption">📋 Copy post</button><button class="btn secondary" type="button" data-post-action="comment">🔗 Copy link</button><a class="btn secondary" href="'+esc(link||'#')+'" target="_blank" rel="sponsored noopener noreferrer">'+openLabel+'</a></div>'+
+  '<button class="btn post-posted" type="button" data-post-action="posted">'+(posted?'✓ In the shop'+(posted.telegramStatus==='sent'?' · sent to Telegram':'')+' (tap to update)':'📣 I posted it: add to shop + Telegram')+'</button><p class="post-feedback" data-post-feedback role="status"></p>'+
+  '<label class="post-label">Coupon code (optional)<input data-post-coupon type="text" maxlength="30" autocomplete="off" placeholder="e.g. SAVE20" value="'+esc(d.couponCode||'')+'"></label>'+
+  '<label class="post-label">Caption (tap to edit · saved automatically)<textarea data-post-caption rows="9">'+esc(caption)+'</textarea></label>'+
+  '<div class="post-mini"><button class="btn secondary" type="button" data-post-action="reset">↺ Reset</button><button class="btn secondary" type="button" data-post-action="graphic">⬇ Graphic</button><button class="btn secondary" type="button" data-post-action="remove">'+esc(removeLabel)+'</button></div>'+
+  '<details class="small post-more"><summary>Use a different affiliate link</summary><input data-post-link type="url" value="'+esc(link)+'" aria-label="Product affiliate link"><span class="muted">Paste a verified Amazon short link (link.amazon/…) or a Walmart product link if you prefer.</span></details></div>'+
+  '<div class="fb-preview" aria-label="Facebook post preview"><div class="fb-top"><span class="fb-avatar">DD</span><div><strong>Daily Drops with Heather</strong><small>Preview · what followers see</small></div></div><div class="fb-text" data-post-preview>'+previewHtml(caption)+'</div>'+(img?'<img class="fb-photo" loading="lazy" referrerpolicy="no-referrer" src="'+esc(img)+'" alt="'+esc(d.title||'')+'">':'')+'<div class="fb-link"><small>'+esc((dealStore(d)||'DEAL').toUpperCase())+'</small><strong>'+esc(String(d.title||'').slice(0,90))+'</strong></div></div></div></article>'}
 function renderPostingQueue(){
  updatePostingCount();refreshPostedCloud();
- const entries=Object.entries(readJudgments()).filter(([asin,x])=>x?.choice==='deal'&&/^[A-Z0-9]{10}$/.test(asin)).sort((a,b)=>String(b[1].updatedAt||'').localeCompare(String(a[1].updatedAt||'')));
- $('postingStatus').textContent=entries.length?entries.length+(entries.length===1?' post':' posts')+' ready · newest first · saved on this browser':'';
- $('postingResults').innerHTML=entries.map(([asin,x])=>{
+ const q=(($('postingFind')&&$('postingFind').value)||'').toLowerCase().trim();
+ const picks=postingPickEntries();
+ const community=communityPostingItems();
+ const match=t=>!q||String(t||'').toLowerCase().includes(q);
+ const visiblePicks=postingView==='community'?[]:picks.filter(([asin,x])=>{const live=findDealForQueue(asin);return match((x.product&&x.product.title)||(live&&live.title)||asin)});
+ const visibleCommunity=postingView==='picks'?[]:community.filter(d=>match(d.title)||match(d.source)||match(d.retailer));
+ const shownCommunity=visibleCommunity.slice(0,communityShown);
+ const more=visibleCommunity.length-shownCommunity.length;
+ const total=visiblePicks.length+visibleCommunity.length;
+ const bits=[];
+ if(visiblePicks.length)bits.push(visiblePicks.length+(visiblePicks.length===1?' ✓ Deal pick':' ✓ Deal picks'));
+ if(visibleCommunity.length)bits.push(visibleCommunity.length+(visibleCommunity.length===1?' community find':' community finds'));
+ $('postingStatus').textContent=total?(bits.join(' · ')+' · newest first · Pass / Remove hides a find in this browser'):'No posts in this view. Community finds appear here automatically, and products you mark ✓ Deal are added too.';
+ document.querySelectorAll('#postingFilter [data-posting-view]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.postingView===postingView)));
+ const pickCards=visiblePicks.map(([asin,x])=>{
   const live=findDealForQueue(asin),d={...(x.product||{}),...(live||{})};if(!d.title)d.title='Amazon product '+asin;d.asin=asin;d.couponCode=x.couponCode||'';
   const link=postingLinkFor(d,x),caption=x.customCaption||shareCaption(d,link),img=d.imageUrl&&/^https:/.test(d.imageUrl)?d.imageUrl:'';
-  const posted=postedCloud.get(asin);
-  return '<article class="card post-card" data-post-asin="'+esc(asin)+'">'+
-  '<div class="post-head">'+(img?'<img class="post-thumb" loading="lazy" referrerpolicy="no-referrer" src="'+esc(img)+'" alt="">':'')+'<div class="post-head-text"><span class="pill">✓ Ready to post</span><strong class="post-title">'+esc(String(d.title))+'</strong><span class="small muted">Price checked '+esc(d.checkedAt?date(d.checkedAt):'—')+'</span></div></div>'+
-  '<div class="post-layout"><div class="post-tools"><div class="post-price">'+(Number(d.price)>0?cash(d.price):'Check price')+'</div><div class="post-facts">'+postFacts(d)+(d.couponCode?'<span class="post-fact good">🏷 Code '+esc(d.couponCode)+'</span>':'')+'</div>'+
-  '<div class="post-buttons"><button class="btn post-copy" type="button" data-post-action="caption">📋 Copy post</button><button class="btn secondary" type="button" data-post-action="comment">🔗 Copy link</button><a class="btn secondary" href="'+esc(link)+'" target="_blank" rel="sponsored noopener noreferrer">↗ Open product</a></div>'+
-  '<button class="btn post-posted" type="button" data-post-action="posted">'+(posted?'✓ In the shop'+(posted.telegramStatus==='sent'?' · sent to Telegram':'')+' (tap to update)':'📣 I posted it: add to shop + Telegram')+'</button><p class="post-feedback" data-post-feedback role="status"></p>'+
-  '<label class="post-label">Coupon code (optional)<input data-post-coupon type="text" maxlength="30" autocomplete="off" placeholder="e.g. SAVE20" value="'+esc(d.couponCode)+'"></label>'+
-  '<label class="post-label">Caption (tap to edit · saved automatically)<textarea data-post-caption rows="9">'+esc(caption)+'</textarea></label>'+
-  '<div class="post-mini"><button class="btn secondary" type="button" data-post-action="reset">↺ Reset</button><button class="btn secondary" type="button" data-post-action="graphic">⬇ Graphic</button><button class="btn secondary" type="button" data-post-action="remove">✕ Remove</button></div>'+
-  '<details class="small post-more"><summary>Use a different affiliate link</summary><input data-post-link type="url" value="'+esc(link)+'" aria-label="Product affiliate link"><span class="muted">Paste a verified Amazon short link (link.amazon/…) if you prefer.</span></details></div>'+
-  '<div class="fb-preview" aria-label="Facebook post preview"><div class="fb-top"><span class="fb-avatar">DD</span><div><strong>Daily Drops with Heather</strong><small>Preview · what followers see</small></div></div><div class="fb-text" data-post-preview>'+previewHtml(caption)+'</div>'+(img?'<img class="fb-photo" loading="lazy" referrerpolicy="no-referrer" src="'+esc(img)+'" alt="'+esc(d.title)+'">':'')+'<div class="fb-link"><small>AMAZON.COM</small><strong>'+esc(String(d.title).slice(0,90))+'</strong></div></div></div></article>';
- }).join('')||'<div class="empty">No posts ready yet. On the Deals tab, tap <strong>✓ Deal</strong> on a product and it appears here with a ready-to-copy Facebook post.</div>';
+  return postingCardHtml({kind:'pick',key:asin,asin,d,link,caption,img,posted:postedCloud.get(asin),badge:'<span class="pill">✓ Ready to post</span>',sub:'Price checked '+(d.checkedAt?date(d.checkedAt):'—'),source:'',warning:'',removeLabel:'✕ Remove'});
+ });
+ const communityCards=shownCommunity.map(d=>{
+  const key=d._key,draft=readCommunityDraft(key);d.couponCode=draft.couponCode||d.couponCode||'';
+  const link=communityDealLink(d,draft),caption=draft.customCaption||communityCaption(d,link),img=(d.imageUrl||d.image)&&/^https:/.test(d.imageUrl||d.image)?(d.imageUrl||d.image):'';
+  const asin=leadAsin(d);
+  const source=(d.retailer&&d.retailer!=='Other / verify'?d.retailer+' · ':'')+(d.source||'Community');
+  return postingCardHtml({kind:'community',key,asin,d,link,caption,img,posted:asin?postedCloud.get(asin):null,badge:'<span class="pill">✓ Ready to post</span><span class="post-source">'+esc(source)+'</span>',sub:'Spotted '+(d.lastSeen||d.firstSeen?date(d.lastSeen||d.firstSeen):'—')+(d.alsoSeenOn&&d.alsoSeenOn.length?' · also on '+d.alsoSeenOn.join(', '):''),source:'',warning:'Unverified community lead — check the price and seller before you post.',removeLabel:'✕ Pass / Remove'});
+ });
+ const empty='<div class="empty">No posts in this view. Community finds land here automatically. On the Deals tab, tap <strong>✓ Deal</strong> to add a scanner product.</div>';
+ const moreBtn=more>0?'<div class="card" style="grid-column:1/-1;padding:12px"><button type="button" class="btn secondary" id="postingMore">Show '+Math.min(40,more)+' more community finds ('+more+' hidden)</button></div>':'';
+ $('postingResults').innerHTML=(communityCards.join('')+pickCards.join('')+moreBtn)||empty;
 }
-$('postingResults').addEventListener('change',e=>{if(!e.target.matches('[data-post-coupon]'))return;const card=e.target.closest('[data-post-asin]'),asin=card.dataset.postAsin,all=readJudgments(),entry=all[asin];if(!entry)return;const code=cleanCoupon(e.target.value);e.target.value=code;entry.couponCode=code;const ta=card.querySelector('[data-post-caption]');ta.value=setCouponLine(ta.value,code);entry.customCaption=ta.value;card.querySelector('[data-post-preview]').innerHTML=previewHtml(ta.value);try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}card.querySelector('[data-post-feedback]').textContent=code?'Code '+code+' added to the caption.':'Coupon removed from the caption.'});
-$('postingResults').addEventListener('input',e=>{if(!e.target.matches('[data-post-caption]'))return;const pv=e.target.closest('[data-post-asin]')?.querySelector('[data-post-preview]');if(pv)pv.innerHTML=previewHtml(e.target.value)});
+
+$('postingResults').addEventListener('change',e=>{if(!e.target.matches('[data-post-coupon]'))return;const card=e.target.closest('[data-post-card],[data-post-asin]');if(!card)return;const code=cleanCoupon(e.target.value);e.target.value=code;const ta=card.querySelector('[data-post-caption]');ta.value=setCouponLine(ta.value,code);card.querySelector('[data-post-preview]').innerHTML=previewHtml(ta.value);if(card.dataset.postKind==='community'){saveCommunityDraft(card.dataset.postKey,{couponCode:code,customCaption:ta.value})}else{const all=readJudgments(),entry=all[card.dataset.postAsin];if(!entry)return;entry.couponCode=code;entry.customCaption=ta.value;try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}}card.querySelector('[data-post-feedback]').textContent=code?'Code '+code+' added to the caption.':'Coupon removed from the caption.'});
+$('postingResults').addEventListener('input',e=>{if(!e.target.matches('[data-post-caption]'))return;const pv=e.target.closest('[data-post-card],[data-post-asin]')?.querySelector('[data-post-preview]');if(pv)pv.innerHTML=previewHtml(e.target.value)});
 $('postingResults').addEventListener('change',e=>{
- const card=e.target.closest('[data-post-asin]');if(!card)return;
- const asin=card.dataset.postAsin,all=readJudgments(),entry=all[asin];if(!entry)return;
+ const card=e.target.closest('[data-post-card],[data-post-asin]');if(!card)return;
+ const kind=card.dataset.postKind||'pick';
+ const validLink=v=>/^https:\/\/(link\.amazon|www\.amazon\.com|amazon\.com|(?:www\.)?walmart\.com|goto\.walmart\.com)\//i.test(v);
  if(e.target.matches('[data-post-link]')){
   const link=e.target.value.trim();
-  if(!/^https:\/\/(link\.amazon|www\.amazon\.com|amazon\.com)\//i.test(link)){card.querySelector('[data-post-feedback]').textContent='Use a valid Amazon product or affiliate link.';return}
-  entry.customLink=link;
-  const textarea=card.querySelector('[data-post-caption]');textarea.value=textarea.value.replace(/https:\/\/(?:link\.amazon|(?:www\.)?amazon\.com)\/[^\s]+/i,link);const pv=card.querySelector('[data-post-preview]');if(pv)pv.innerHTML=previewHtml(textarea.value);
-  entry.customCaption=textarea.value;
- }else if(e.target.matches('[data-post-caption]'))entry.customCaption=e.target.value;
- try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}
+  if(!validLink(link)){card.querySelector('[data-post-feedback]').textContent='Use a valid Amazon or Walmart product / affiliate link.';return}
+  const textarea=card.querySelector('[data-post-caption]');textarea.value=textarea.value.replace(/https:\/\/(?:link\.amazon|(?:www\.)?amazon\.com|(?:www\.)?walmart\.com|goto\.walmart\.com)\/[^\s]+/i,affiliateUrl(link));const pv=card.querySelector('[data-post-preview]');if(pv)pv.innerHTML=previewHtml(textarea.value);
+  if(kind==='community')saveCommunityDraft(card.dataset.postKey,{customLink:link,customCaption:textarea.value});
+  else {const all=readJudgments(),entry=all[card.dataset.postAsin];if(!entry)return;entry.customLink=link;entry.customCaption=textarea.value;try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}}
+ }else if(e.target.matches('[data-post-caption]')){
+  if(kind==='community')saveCommunityDraft(card.dataset.postKey,{customCaption:e.target.value});
+  else {const all=readJudgments(),entry=all[card.dataset.postAsin];if(!entry)return;entry.customCaption=e.target.value;try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}}
+ }
 });
 async function postingGraphic(d){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
@@ -551,22 +601,38 @@ async function postingGraphic(d){
  c.fillStyle='#6b203d';c.fillRect(62,966,956,235);
  c.fillStyle='#fff';c.font='bold 30px Arial';c.fillText('A FIND WORTH A LOOK',96,1020);
  c.font='bold 108px Arial';c.fillText(Number(d.price)>0?'$'+Number(d.price).toFixed(2):'CHECK PRICE',92,1138);
- c.fillStyle='#625d63';c.font='23px Arial';c.fillText('Price captured by scanner',62,1258);
+ c.fillStyle='#625d63';c.font='23px Arial';c.fillText(d.communityLead?'Community lead · confirm the price':'Price captured by scanner',62,1258);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Graphic export failed');
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='daily-drops-'+d.asin+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='daily-drops-'+(d.asin||('lead-'+String(d.title||'deal').slice(0,20)))+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
  return hasImage;
 }
 $('postingResults').addEventListener('click',async e=>{
+ const more=e.target.closest('#postingMore');if(more){communityShown+=40;renderPostingQueue();return}
  const btn=e.target.closest('[data-post-action]');if(!btn)return;
- const card=btn.closest('[data-post-asin]'),asin=card.dataset.postAsin,entry=readJudgments()[asin];if(!entry)return;
- const d={...(entry.product||{}),...(findDealForQueue(asin)||{})};d.asin=asin;d.couponCode=entry.couponCode||'';if(!d.title)d.title='Amazon product '+asin;
+ const card=btn.closest('[data-post-card],[data-post-asin]');if(!card)return;
+ const kind=card.dataset.postKind||'pick',key=card.dataset.postKey||card.dataset.postAsin,asin=card.dataset.postAsin||'';
  const feedback=card.querySelector('[data-post-feedback]');
- if(btn.dataset.postAction==='posted'){window.open(postedPageUrl(d,card.querySelector('[data-post-caption]').value,card.querySelector('[data-post-link]').value.trim()),'_blank','noopener');feedback.textContent='Opened your private Posted page: tap “Add to shop” there to confirm.';return}
+ let d,link;
+ if(kind==='community'){
+  const lead=(leads||[]).find(x=>communityLeadKey(x)===key)||{title:card.querySelector('.post-title')?.textContent||'Community find',url:key};
+  const draft=readCommunityDraft(key);d={...lead,couponCode:draft.couponCode||lead.couponCode||'',communityLead:true,asin:leadAsin(lead)||asin};
+  d.imageUrl=d.imageUrl||d.image||'';link=communityDealLink(d,draft);
+ }else{
+  const entry=readJudgments()[asin];if(!entry)return;
+  d={...(entry.product||{}),...(findDealForQueue(asin)||{})};d.asin=asin;d.couponCode=entry.couponCode||'';if(!d.title)d.title='Amazon product '+asin;
+  link=postingLinkFor(d,entry);
+ }
+ if(btn.dataset.postAction==='posted'){const postedLink=card.querySelector('[data-post-link]').value.trim()||link;const u=new URL(postedPageUrl(d,card.querySelector('[data-post-caption]').value,postedLink));if(!d.asin)u.searchParams.delete('asin');if(!shipsFree(d))u.searchParams.delete('prime');window.open(u.href,'_blank','noopener');feedback.textContent='Opened your private Posted page: tap “Add to shop” there to confirm.';return}
  try{
-  if(btn.dataset.postAction==='remove'){saveJudgment(asin,'clear');return}
-  if(btn.dataset.postAction==='caption'){const t=card.querySelector('[data-post-caption]').value;const ok=await copyText(t);feedback.textContent=ok?'✓ Post copied: open Facebook and paste.'+(/amazon associate/i.test(t)?'':' Tip: keep the “As an Amazon Associate…” line.'):'Copy blocked. Long-press the caption to copy.'}
-  if(btn.dataset.postAction==='comment'){const ok=await copyText(card.querySelector('[data-post-link]').value.trim()||postingLink(asin));feedback.textContent=ok?'✓ Affiliate link copied.':'Copy blocked. Long-press the link to copy.'}
-  if(btn.dataset.postAction==='reset'){const all=readJudgments();if(all[asin]){delete all[asin].customCaption;try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}}const ta=card.querySelector('[data-post-caption]');ta.value=shareCaption(d,postingLinkFor(d,all[asin]));card.querySelector('[data-post-preview]').innerHTML=previewHtml(ta.value);feedback.textContent='Caption reset to the evidence-based version.'}
+  if(btn.dataset.postAction==='remove'){if(kind==='community')passCommunityLead(key,d.title);else saveJudgment(asin,'clear');return}
+  if(btn.dataset.postAction==='caption'){const t=card.querySelector('[data-post-caption]').value;const ok=await copyText(t);feedback.textContent=ok?'✓ Post copied: open Facebook and paste.'+(/amazon associate|commission from links/i.test(t)?'':' Tip: keep the disclosure line at the bottom.'):'Copy blocked. Long-press the caption to copy.'}
+  if(btn.dataset.postAction==='comment'){const ok=await copyText(card.querySelector('[data-post-link]').value.trim()||link);feedback.textContent=ok?'✓ Affiliate link copied.':'Copy blocked. Long-press the link to copy.'}
+  if(btn.dataset.postAction==='reset'){
+   const ta=card.querySelector('[data-post-caption]');
+   if(kind==='community'){const drafts=readCommunityMap(COMMUNITY_DRAFTS_KEY);if(drafts[key]){delete drafts[key].customCaption;writeCommunityMap(COMMUNITY_DRAFTS_KEY,drafts)}ta.value=communityCaption(d,communityDealLink(d,readCommunityDraft(key)));}
+   else {const all=readJudgments();if(all[asin]){delete all[asin].customCaption;try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all))}catch{}}ta.value=shareCaption(d,postingLinkFor(d,all[asin]));}
+   card.querySelector('[data-post-preview]').innerHTML=previewHtml(ta.value);feedback.textContent='Caption reset to the evidence-based version.';
+  }
   if(btn.dataset.postAction==='graphic'){btn.disabled=true;const imageUsed=await postingGraphic(d);feedback.textContent=imageUsed?'Graphic downloaded with original product image.':'Text-only graphic downloaded; original image export was blocked.'}
  }catch(err){feedback.textContent='Action failed: '+err.message}finally{btn.disabled=false}
 });
@@ -943,8 +1009,8 @@ async function loadCommunityMatches(){
  }
 }
 function bestCommunityMatch(d){const tokens=x=>new Set(String(x||'').toLowerCase().match(/[a-z0-9]{3,}/g)||[]);const wanted=tokens(d.title);let best=null,score=0;for(const item of communityMatches){if(!item.asin||!item.title)continue;const t=tokens(item.title);const shared=[...wanted].filter(w=>t.has(w)).length;const similarity=shared/Math.max(1,Math.max(wanted.size,t.size));if(similarity>score){best=item;score=similarity}}return score>=0.72?{item:best,score}:null}
-async function loadLeads(){await loadCommunityMatches();await refreshCommunityPublished(); $('leadstatus').textContent='Loading community leads…';try{const res=await fetch('data/deals.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('Community feed unavailable');{const payload=await res.json();leads=Array.isArray(payload)?payload:(Array.isArray(payload.deals)?payload.deals:[])}renderLeads()}catch(e){$('leadstatus').textContent=e.message}}
-function leadAsin(d){const explicit=String(d.asin||'').toUpperCase();if(/^[A-Z0-9]{10}$/.test(explicit))return explicit;try{const u=new URL(d.url||'');if(!['amazon.com','www.amazon.com','smile.amazon.com'].includes(u.hostname))return '';const parts=u.pathname.split('/').filter(Boolean);const pos=parts.indexOf('dp');const gp=parts.indexOf('gp');const candidate=pos>=0?parts[pos+1]:gp>=0&&parts[gp+1]==='product'?parts[gp+2]:'';return /^[A-Z0-9]{10}$/i.test(candidate||'')?candidate.toUpperCase():''}catch{return ''}}
+async function loadLeads(){await loadCommunityMatches();await refreshCommunityPublished(); $('leadstatus').textContent='Loading community leads…';try{const res=await fetch('data/deals.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('Community feed unavailable');{const payload=await res.json();leads=Array.isArray(payload)?payload:(Array.isArray(payload.deals)?payload.deals:[])}renderLeads();renderPostingQueue()}catch(e){$('leadstatus').textContent=e.message;renderPostingQueue()}}
+function leadAsin(d){const explicit=String(d.asin||'').toUpperCase();if(/^[A-Z0-9]{10}$/.test(explicit))return explicit;for(const raw of [d.productUrl,d.url]){try{const u=new URL(raw||'');if(!['amazon.com','www.amazon.com','smile.amazon.com'].includes(u.hostname))continue;const parts=u.pathname.split('/').filter(Boolean);const pos=parts.indexOf('dp');const gp=parts.indexOf('gp');let candidate=pos>=0?parts[pos+1]:'';if(!candidate&&gp>=0&&parts[gp+1]==='product')candidate=parts[gp+2]||'';if(!candidate&&gp>=0&&parts[gp+1]==='aw'&&parts[gp+2]==='d')candidate=parts[gp+3]||'';if(/^[A-Z0-9]{10}$/i.test(candidate||''))return candidate.toUpperCase()}catch{}}return ''}
 function leadAffiliateUrl(d){const asin=leadAsin(d);return asin?postingLink(asin):''}
 function leadSearchUrl(d){return amazonAffiliateUrl('https://www.amazon.com/s?k='+encodeURIComponent(String(d.title||'').slice(0,110)))}
 function communityKey(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).join(' ')}
@@ -953,8 +1019,8 @@ function renderLeads(){
  const q=$('leadfind').value.toLowerCase();
  const done=new Set([...verifiedCommunity,...cloudCommunity].map(d=>communityKey(d.title)));
  const completedAsins=new Set([...verifiedCommunity,...cloudCommunity].map(d=>d.asin).filter(Boolean));
- const filtered=leads.filter(d=>d.title&&d.title.toLowerCase().includes(q)&&!done.has(communityKey(d.title))&&!(leadAsin(d)&&completedAsins.has(leadAsin(d)))).slice(0,80);
- $('leadstatus').textContent=filtered.length+' leads to review · Published and passed items hidden';
+ const filtered=leads.filter(d=>d.title&&d.title.toLowerCase().includes(q)&&!done.has(communityKey(d.title))&&!(leadAsin(d)&&completedAsins.has(leadAsin(d)))&&!isCommunityPassed(communityLeadKey(d))).slice(0,80);
+ $('leadstatus').textContent=filtered.length+' leads to review · Published and passed items hidden · Also shown in Ready to Post';
  $('leaditems').innerHTML=filtered.map(d=>{
  const match=d.retailer==='Amazon'&&!leadAsin(d)?bestCommunityMatch(d):null;
  const asin=leadAsin(d);
@@ -973,7 +1039,7 @@ function renderLeads(){
 // Community lead photo fallback: ask the publisher Worker for the deal page's og:image, only for visible placeholders.
 const OG_ENDPOINT='https://daily-drops-publisher.alcorn224.workers.dev/api/og?url=';
 const ogImageCache=new Map();let ogActive=0;const ogQueue=[];let ogObserver=null;
-function ogLeadUrl(d){try{const u=new URL(String(d.url||''));return u.protocol==='https:'&&(u.hostname==='slickdeals.net'||u.hostname.endsWith('.slickdeals.net'))?u.href:''}catch{return ''}}
+function ogLeadUrl(d){try{const u=new URL(String(d.url||''));const h=u.hostname.toLowerCase().replace(/^www\./,'');const ok=['slickdeals.net','dealnews.com','hip2save.com','passionatepennypincher.com','bensbargains.com','techbargains.com','sales-aholic.com','heavenlysteals.com'];return u.protocol==='https:'&&ok.some(s=>h===s||h.endsWith('.'+s))?u.href:''}catch{return ''}}
 function ogFetchImage(url){if(ogImageCache.size>500)ogImageCache.clear();if(!ogImageCache.has(url))ogImageCache.set(url,new Promise(resolve=>{ogQueue.push(async()=>{try{const r=await fetch(OG_ENDPOINT+encodeURIComponent(url),{signal:AbortSignal.timeout(8000)});const j=r.ok?await r.json():{};const img=String(j.imageUrl||'');resolve(img.startsWith('https://')?img:'')}catch{resolve('')}finally{ogActive--;ogPump()}});ogPump()}));return ogImageCache.get(url)}
 function ogPump(){while(ogActive<4&&ogQueue.length){ogActive++;ogQueue.shift()()}}
 async function ogFill(box){const url=box.dataset.ogUrl;if(!url||box.dataset.ogDone)return;box.dataset.ogDone='1';const img=await ogFetchImage(url);if(!img||!box.isConnected)return;const el=document.createElement('img');el.alt='';el.loading='lazy';el.referrerPolicy='no-referrer';el.style.cssText='width:96px;height:96px;object-fit:contain;background:#fff;border-radius:9px;flex-shrink:0';el.onerror=()=>{if(el.isConnected)el.replaceWith(box)};el.src=img;box.replaceWith(el)}
@@ -986,8 +1052,11 @@ $('leaditems').addEventListener('click',async e=>{const btn=e.target.closest('[d
 $('leaditems').addEventListener('click',e=>{const btn=e.target.closest('[data-community-publish]');if(!btn)return;const card=btn.closest('[data-community-card]');const raw=card.querySelector('[data-community-link]').value.trim();const price=Number(card.querySelector('[data-community-price]').value);let asin='';try{const u=new URL(raw);const parts=u.pathname.split('/').filter(Boolean);const pos=parts.indexOf('dp');if(['amazon.com','www.amazon.com','smile.amazon.com'].includes(u.hostname)){if(pos>=0)asin=parts[pos+1]||'';else if(parts[0]==='gp'&&parts[1]==='product')asin=parts[2]||''}else if(u.hostname==='link.amazon'&&parts.length===1)asin=parts[0]||''}catch{asin=raw}asin=asin.toUpperCase();if(!/^[A-Z0-9]{10}$/.test(asin)||!(price>0)){alert('Enter a verified Amazon product link or ASIN and current price.');return}if(verifiedCommunity.some(d=>d.asin===asin)&&!confirm('This product is already published. Replace its verified price and refresh the listing?'))return;const title=card.dataset.communityTitle;const link=postingLink(asin);const payload=JSON.stringify({asin,title,price,url:link});const body=['DAILY_DROPS_COMMUNITY_JSON_START',payload,'DAILY_DROPS_COMMUNITY_JSON_END','','I verified the product and price before submitting.'].join(String.fromCharCode(10));const url='https://daily-drops-publisher.alcorn224.workers.dev/?asin='+encodeURIComponent(asin)+'&title='+encodeURIComponent(title)+'&price='+encodeURIComponent(price)+'&imageUrl='+encodeURIComponent(card.dataset.communityImage||'');window.open(url,'_blank','noopener,noreferrer')});
 $('leadfind').addEventListener('input',renderLeads);$('leadreload').addEventListener('click',loadLeads);
 // Refresh the remote feed automatically; re-rendering alone cannot fetch new scans.
+if($('postingFilter'))$('postingFilter').addEventListener('click',e=>{const btn=e.target.closest('[data-posting-view]');if(!btn)return;postingView=btn.dataset.postingView||'all';communityShown=40;renderPostingQueue()});
+if($('postingFind'))$('postingFind').addEventListener('input',()=>{communityShown=40;renderPostingQueue()});
 loadAmazon();
 loadCandidates();
+loadLeads();
 $('newOnly').addEventListener('change',render);
 $('showAllScanned').addEventListener('change',render);
 if(['deals','inbox','candidates','posting','watch','history','walmart','clearance','search','used','leads'].includes(requestedTab))selectTab(requestedTab);

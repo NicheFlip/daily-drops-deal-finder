@@ -80,6 +80,9 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('used prices are never new-item history lows',html)
         self.assertIn("'p_8:'+pct+'-99'",html)
         self.assertIn('special_offers:Clearance',html)
+        self.assertIn('function communityPostingItems()',html)
+        self.assertIn('Pass / Remove',html)
+        self.assertIn('data/deals.json',html)
 
     def test_public_shop_excludes_admin_controls(self):
         html,_=parse('shop.html')
