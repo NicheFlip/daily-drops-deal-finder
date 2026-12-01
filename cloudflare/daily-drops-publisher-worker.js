@@ -256,7 +256,7 @@ function cleanPosted(d){
  return {...who,title,price:Number.isFinite(price)&&price>0&&price<100000?Math.round(price*100)/100:null,couponCode:cleanCoupon(d.couponCode||d.coupon),note:String(d.note||'').replace(/\s+/g,' ').trim().slice(0,200),
   imageUrl:officialImage(d.imageUrl)||(d.imageConfirmed===true?communityImage(d.imageUrl):'')||communityImage(d.fbImage)||'',
   conditionLabel:CONDITIONS.includes(d.conditionLabel)?d.conditionLabel:null,prime:who.store==='Amazon'&&d.prime===true,caption:String(d.caption||'').replace(/#DailyDropsWithHeather\s*/gi,'').slice(0,3000),
-  source:d.source==='facebook'?'facebook':'dashboard',fbPostId:d.fbPostId?String(d.fbPostId).slice(0,80):null};
+  source:d.source==='facebook'?'facebook':'dashboard',fbPostId:d.fbPostId?String(d.fbPostId).slice(0,80):null,wasPrice:(()=>{const n=Number(d.wasPrice||d.listPrice||d.referencePrice||d.originalPrice);return Number.isFinite(n)&&n>0?Math.round(n*100)/100:null})()};
 }
 // Save one posted deal, then send it to Telegram once (claimed atomically so two taps can't double-send).
 async function recordPosted(env,raw,{sendTelegram=true,resend=false}={}){
@@ -333,37 +333,112 @@ async function syncFacebook(env,{fetchPosts}={}){
  }
  return {status:'ok',added,sent,firstRun};
 }
-const postedPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Posted deals · Daily Drops</title><style>body{font:16px system-ui;background:#faf8f5;color:#24201d;max-width:640px;margin:auto;padding:18px}h1{font-size:23px;margin:6px 0}section{background:#fff;border:1px solid #ddd7cf;border-radius:15px;padding:16px;margin:14px 0}label{display:block;margin:10px 0}input,select,textarea,button{box-sizing:border-box;font:inherit;padding:12px;border-radius:9px;width:100%;border:1px solid #b8afa5}textarea{min-height:160px}button{background:#5b2333;color:#fff;border:0;font-weight:700;margin:6px 0;min-height:50px}button.secondary{background:#f0e9e6;color:#33252b}.muted{color:#625c57;font-size:14px}.row{display:flex;gap:10px;align-items:center}.row img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eee;flex:0 0 84px}.ok{color:#12664a;font-weight:700}.warn{color:#9b3a31;font-weight:700}#editor,#list{display:none}.item{display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:8px 0}.item img{width:48px;height:48px;object-fit:contain}.item button{width:auto;min-height:38px;padding:6px 12px}.check{display:flex;gap:8px;align-items:center}.check input{width:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin:6px 0}</style>
-<h1>📣 Posted on Facebook</h1><p class="muted">Add a deal you posted (from the scanner or anywhere else) to the follower shop, and send it to your Telegram channel. Private page: your secret stays on this Cloudflare address.</p>
-<section id="login"><h2>Sign in</h2><label>Publishing secret<input id="secret" type="password" autocomplete="off"></label><button id="signin">Unlock</button></section>
-<section id="editor"><p id="integrations" class="muted"></p><div class="row"><img id="photo" alt=""><div><strong id="ptitle"></strong><div id="pmeta" class="muted"></div></div></div>
-<label>Product link (Amazon, Walmart or any store)<input id="link" type="url" autocomplete="off" placeholder="https://..."></label><label>Title<input id="title" maxlength="220"></label>
-<div class="two"><label>Price ($)<input id="price" type="number" min=".01" step=".01"></label><label>Coupon code<input id="coupon" maxlength="30" autocomplete="off" placeholder="optional"></label></div>
-<label>Photo link (optional)<input id="imageUrl" type="url" placeholder="https://..."></label><label>Short note (optional)<input id="note" maxlength="200" placeholder="e.g. Clip the 20% coupon on the page"></label>
+const postedPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Add a deal · Daily Drops</title><style>body{font:16px system-ui;background:#fcf9f5;color:#25212a;max-width:640px;margin:auto;padding:14px 14px 28px}h1{font-size:1.45rem;margin:4px 0}h2{font-size:1.05rem;margin:0 0 8px}section{background:#fff;border:1px solid #eadfe0;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(78,26,42,.05)}label{display:block;margin:10px 0 0;font-weight:650;font-size:.92rem}input,select,textarea,button{box-sizing:border-box;font:inherit;padding:12px;border-radius:10px;width:100%;border:1px solid #d9cfd0;margin-top:6px}textarea{min-height:96px}button{background:#820d31;color:#fff;border:0;font-weight:700;margin:8px 0 0;min-height:48px}button.secondary{background:#f8edf0;color:#620b27}.muted{color:#756a70;font-size:14px;font-weight:500}.row{display:flex;gap:10px;align-items:center;margin:0 0 8px}.row img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eadfe0;flex:0 0 72px}.ok{color:#12664a;font-weight:700}.warn{color:#9b3a31;font-weight:700}#editor,#list{display:none}.item{display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:8px 0}.item img{width:48px;height:48px;object-fit:contain}.item button{width:auto;min-height:40px;padding:6px 12px;margin:0}.check{display:flex;gap:8px;align-items:center;font-weight:650;margin:12px 0 4px}.check input{width:auto;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin-top:10px}.more{margin:12px 0 4px;border:1px solid #eadfe0;border-radius:12px;padding:2px 12px 10px;background:#fffdfc}.more>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center;color:#620b27}#previewRow.is-empty{display:none}#message{min-height:1.4em;margin:10px 0 0;padding:10px 12px;border-radius:10px}#message:empty{display:none;padding:0;border:0}#message.ok{background:#e7f6ee;border:1px solid #b7e0c8}#message.warn{background:#fdecea;border:1px solid #f0c2bc}.actions{display:grid;gap:8px;margin-top:8px}@media(max-width:420px){body{padding:10px 10px 24px}section{padding:14px;margin:10px 0}h1{font-size:1.3rem}}</style>
+<h1>Add a deal</h1>
+<p class="muted">Saves it to your shop. If Telegram is connected, it can send it there too.</p>
+<section id="login"><h2>Sign in</h2><label>Publishing secret<input id="secret" type="password" autocomplete="off"></label><button id="signin" type="button">Unlock</button></section>
+<section id="editor">
+<p id="integrations" class="muted"></p>
+<div class="row is-empty" id="previewRow"><img id="photo" alt=""><div><strong id="ptitle"></strong><div id="pmeta" class="muted"></div></div></div>
+<label>Product link<input id="link" type="url" inputmode="url" autocomplete="off" placeholder="Paste Amazon or Walmart link"></label>
+<label>Title<input id="title" maxlength="220" autocomplete="off" placeholder="Product name"></label>
+<div class="two"><label>Deal price ($)<input id="price" type="number" min=".01" step=".01" inputmode="decimal" placeholder="0.00"></label><label>Coupon code<input id="coupon" maxlength="30" autocomplete="off" placeholder="optional"></label></div>
+<details class="more" id="moreOpts"><summary>More options (optional)</summary>
+<label>Was price ($)<input id="wasPrice" type="number" min=".01" step=".01" inputmode="decimal" placeholder="optional"></label>
+<label>Photo link<input id="imageUrl" type="url" inputmode="url" placeholder="https://…"></label>
+<label>Short note<input id="note" maxlength="200" placeholder="e.g. Clip the 20% coupon on the page"></label>
 <label>Condition<select id="condition"><option value="">New</option><option>Used</option><option>Open Box</option><option>Warehouse</option><option>Renewed</option></select></label>
 <label class="check"><input id="prime" type="checkbox"> Sold by Amazon (Prime · free shipping)</label>
 <label>Caption for Telegram (same as your Facebook post)<textarea id="caption"></textarea></label>
+</details>
 <label class="check"><input id="sendTg" type="checkbox" checked> Also send to Telegram (only once per product)</label>
-<button id="save">✓ Add to shop<span id="tgWord"> &amp; send to Telegram</span></button><p id="message" role="status" class="ok"></p></section>
-<section id="list"><h2>Recently posted</h2><div id="items" class="muted">Loading…</div><button class="secondary" id="test">Send a Telegram test message</button><button class="secondary" id="logout">Sign out</button></section>
+<div class="actions"><button id="save" type="button">✓ Add to shop<span id="tgWord"> &amp; send to Telegram</span></button><button class="secondary" id="clear" type="button">Clear form</button></div>
+<p id="message" role="status" class="ok"></p>
+</section>
+<section id="list">
+<h2>Recently posted</h2>
+<div id="items" class="muted">Loading…</div>
+<button class="secondary" id="test" type="button">Send a Telegram test message</button>
+<button class="secondary" id="logout" type="button">Sign out</button>
+</section>
 <script>
 const el=id=>document.getElementById(id),params=new URLSearchParams(location.search);
-const asinParam=(params.get('asin')||'').toUpperCase();
-el('link').value=params.get('link')||(/^[A-Z0-9]{10}$/.test(asinParam)?'https://www.amazon.com/dp/'+asinParam:'');
-for(const id of ['title','price','coupon','imageUrl','note','caption'])if(params.has(id))el(id).value=params.get(id).slice(0,id==='caption'?3000:id==='imageUrl'?1800:300);
-if(params.get('condition'))el('condition').value=params.get('condition');el('prime').checked=params.get('prime')==='1';
+let currentAsin=(params.get('asin')||'').toUpperCase();
+el('link').value=params.get('link')||(/^[A-Z0-9]{10}$/.test(currentAsin)?'https://www.amazon.com/dp/'+currentAsin:'');
+for(const id of ['title','price','coupon','imageUrl','note','caption','wasPrice'])if(params.has(id))el(id).value=params.get(id).slice(0,id==='caption'?3000:id==='imageUrl'?1800:300);
+if(params.get('condition'))el('condition').value=params.get('condition');
+el('prime').checked=params.get('prime')==='1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function preview(){el('ptitle').textContent=el('title').value||'Product';el('pmeta').textContent=(el('price').value?'$'+Number(el('price').value).toFixed(2):'')+(el('coupon').value?' · code '+el('coupon').value.toUpperCase():'')+(el('condition').value?' · '+el('condition').value:'');const v=el('imageUrl').value.trim();if(/^https:/.test(v)){el('photo').src=v;el('photo').style.display=''}else el('photo').style.display='none'}
-for(const id of ['title','price','coupon','condition','imageUrl'])el(id).addEventListener('input',preview);preview();
+function preview(){
+el('ptitle').textContent=el('title').value||'Product';
+el('pmeta').textContent=(el('price').value?'$'+Number(el('price').value).toFixed(2):'')+(el('wasPrice').value?' · was $'+Number(el('wasPrice').value).toFixed(2):'')+(el('coupon').value?' · code '+el('coupon').value.toUpperCase():'')+(el('condition').value?' · '+el('condition').value:'');
+const v=el('imageUrl').value.trim();
+if(/^https:/.test(v)){el('photo').src=v;el('photo').style.display=''}else{el('photo').removeAttribute('src');el('photo').style.display='none'}
+el('previewRow').classList.toggle('is-empty',!el('title').value&&!el('price').value&&!/^https:/.test(v));
+}
+for(const id of ['title','price','coupon','condition','imageUrl','wasPrice'])el(id).addEventListener('input',preview);
+preview();
 el('sendTg').addEventListener('change',()=>el('tgWord').style.display=el('sendTg').checked?'':'none');
 const msg=(t,bad)=>{el('message').textContent=t;el('message').className=bad?'warn':'ok'};
-async function refresh(){const j=await (await fetch('/api/session',{credentials:'same-origin'})).json();el('login').style.display=j.authenticated?'none':'block';for(const id of ['editor','list'])el(id).style.display=j.authenticated?'block':'none';if(j.authenticated){el('integrations').innerHTML='Telegram: '+(j.telegram?'<span class=ok>connected</span>':'<span class=warn>not set up yet (shop still updates)</span>')+' · Facebook auto-sync: '+(j.facebookSync?'<span class=ok>on</span>':'off');loadList()}}
-async function loadList(){const j=await (await fetch('/api/posted',{cache:'no-store'})).json();el('items').innerHTML=(j.deals||[]).slice(0,25).map(d=>'<div class="item">'+(d.imageUrl?'<img src="'+esc(d.imageUrl)+'" alt="">':'')+'<div style="flex:1;min-width:0"><div>'+esc(String(d.title).slice(0,70))+'</div><div class="muted">'+esc(d.store||'')+(d.price?' · $'+Number(d.price).toFixed(2):'')+(d.couponCode?' · code '+esc(d.couponCode):'')+' · '+new Date(d.postedAt).toLocaleDateString()+(d.source==='facebook'?' · from Facebook':'')+(d.telegramStatus==='sent'?' · sent to Telegram':'')+'</div></div><button class="secondary" data-remove="'+esc(d.id)+'">Remove</button></div>').join('')||'Nothing posted yet.'}
-el('signin').onclick=async()=>{const secret=el('secret').value;el('secret').value='';const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({secret})});msg(r.ok?'Signed in.':'Sign-in failed.',!r.ok);await refresh()};
-el('save').onclick=async()=>{if(!/^https:\\/\\//.test(el('link').value.trim())||!el('title').value.trim()){msg('Add the product link (https://…) and a title.',true);return}el('save').disabled=true;try{const img=el('imageUrl').value.trim();const r=await fetch('/api/posted',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({asin:asinParam&&el('link').value.toUpperCase().includes(asinParam)?asinParam:null,link:el('link').value.trim(),title:el('title').value,price:Number(el('price').value)||null,couponCode:el('coupon').value,note:el('note').value,imageUrl:img,imageConfirmed:!!img,conditionLabel:el('condition').value||null,prime:el('prime').checked,caption:el('caption').value,sendTelegram:el('sendTg').checked})});const j=await r.json();if(!r.ok){msg(j.error||'Could not save.',true);return}const t=j.telegram?.status;msg('✓ Added to the follower shop.'+(t==='sent'?' ✓ Sent to Telegram.':t==='already_sent'?' (Already sent to Telegram before, not sent again.)':t==='not_configured'?' Telegram is not set up yet.':t==='failed'?' Telegram send failed: '+(j.telegram.error||''):''),t==='failed');loadList()}finally{el('save').disabled=false}};
-el('items').onclick=async e=>{const b=e.target.closest('[data-remove]');if(!b)return;await fetch('/api/posted',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.remove})});loadList()};
-el('test').onclick=async()=>{const r=await fetch('/api/telegram/test',{method:'POST'});const j=await r.json();msg(j.ok?'✓ Test message sent to Telegram.':'Telegram test failed: '+(j.error||'not set up'),!j.ok)};
-el('logout').onclick=async()=>{await fetch('/api/logout',{method:'POST'});await refresh()};refresh();
+function clearForm(){
+for(const id of ['link','title','price','coupon','imageUrl','note','caption','wasPrice'])el(id).value='';
+el('condition').value='';
+el('prime').checked=false;
+el('sendTg').checked=true;
+el('tgWord').style.display='';
+currentAsin='';
+preview();
+try{history.replaceState({},'',location.pathname)}catch{}
+}
+el('clear').onclick=()=>{clearForm();msg('Form cleared. Ready for your next deal.');el('link').focus()};
+async function refresh(){
+const j=await (await fetch('/api/session',{credentials:'same-origin'})).json();
+el('login').style.display=j.authenticated?'none':'block';
+for(const id of ['editor','list'])el(id).style.display=j.authenticated?'block':'none';
+if(j.authenticated){
+el('integrations').innerHTML='Telegram: '+(j.telegram?'<span class=ok>connected</span>':'<span class=warn>not set up yet (shop still updates)</span>')+' · Facebook auto-sync: '+(j.facebookSync?'<span class=ok>on</span>':'off');
+loadList()}
+}
+async function loadList(){
+const j=await (await fetch('/api/posted',{cache:'no-store'})).json();
+el('items').innerHTML=(j.deals||[]).slice(0,25).map(d=>'<div class="item">'+(d.imageUrl?'<img src="'+esc(d.imageUrl)+'" alt="">':'')+'<div style="flex:1;min-width:0"><div>'+esc(String(d.title).slice(0,70))+'</div><div class="muted">'+esc(d.store||'')+(d.price?' · $'+Number(d.price).toFixed(2):'')+(d.couponCode?' · code '+esc(d.couponCode):'')+' · '+new Date(d.postedAt).toLocaleDateString()+(d.source==='facebook'?' · from Facebook':'')+(d.telegramStatus==='sent'?' · sent to Telegram':'')+'</div></div><button class="secondary" data-remove="'+esc(d.id)+'">Remove</button></div>').join('')||'Nothing posted yet.'}
+el('signin').onclick=async()=>{
+const secret=el('secret').value;el('secret').value='';
+const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({secret})});
+msg(r.ok?'Signed in.':'Sign-in failed.',!r.ok);
+await refresh()
+};
+el('save').onclick=async()=>{
+if(!/^https:\\/\\//.test(el('link').value.trim())||!el('title').value.trim()){msg('Add the product link (https://…) and a title.',true);return}
+el('save').disabled=true;
+try{
+const img=el('imageUrl').value.trim();
+const r=await fetch('/api/posted',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({asin:currentAsin&&el('link').value.toUpperCase().includes(currentAsin)?currentAsin:null,link:el('link').value.trim(),title:el('title').value,price:Number(el('price').value)||null,wasPrice:Number(el('wasPrice').value)||null,couponCode:el('coupon').value,note:el('note').value,imageUrl:img,imageConfirmed:!!img,conditionLabel:el('condition').value||null,prime:el('prime').checked,caption:el('caption').value,sendTelegram:el('sendTg').checked})});
+const j=await r.json();
+if(!r.ok){msg(j.error||'Could not save.',true);return}
+const t=j.telegram?.status;
+clearForm();
+msg('✅ Added to the follower shop.'+(t==='sent'?' ✓ Sent to Telegram.':t==='already_sent'?' (Already sent to Telegram before, not sent again.)':t==='not_configured'?' Telegram is not set up yet.':t==='failed'?' Telegram send failed: '+(j.telegram.error||''):'')+' Ready for your next deal — form cleared!',t==='failed');
+el('link').focus();
+loadList()
+}finally{el('save').disabled=false}
+};
+el('items').onclick=async e=>{
+const b=e.target.closest('[data-remove]');
+if(!b)return;
+await fetch('/api/posted',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.remove})});
+loadList()
+};
+el('test').onclick=async()=>{
+const r=await fetch('/api/telegram/test',{method:'POST'});
+const j=await r.json();
+msg(j.ok?'✓ Test message sent to Telegram.':'Telegram test failed: '+(j.error||'not set up'),!j.ok)
+};
+el('logout').onclick=async()=>{
+await fetch('/api/logout',{method:'POST'});
+await refresh()
+};
+refresh();
 <\/script></html>`;
 export default {async scheduled(event,env,ctx){ctx.waitUntil(dispatchAmazonScan(env).catch(e=>console.error('Scan timer error',e)));ctx.waitUntil(syncFacebook(env).then(r=>{if(r.status!=='not_configured')console.log('Facebook sync',JSON.stringify(r))}).catch(e=>console.error('Facebook sync error',e&&e.name)))},
 async fetch(request,env,ctx){

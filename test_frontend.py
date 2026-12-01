@@ -91,4 +91,31 @@ class FrontendSmoke(unittest.TestCase):
         self.assertNotIn('data-judgment=',html)
         self.assertNotIn('postingResults',html)
 
+
+    def test_manual_deal_form_clears_after_submit(self):
+        html,el=parse('index.html')
+        for name in ('fbAdd','fbLink','fbTitle','fbPrice','fbWas','fbCoupon','fbNote','fbImage','fbGo','fbClear','fbMsg','fbFill'):
+            self.assertIn(name,el.ids)
+        self.assertIn('function clearFbForm(',html)
+        self.assertIn("for(const id of ['fbLink','fbTitle','fbPrice','fbWas','fbCoupon','fbNote','fbImage'])",html)
+        self.assertIn('Ready for your next deal — form cleared!',html)
+        self.assertIn('More options (optional)',html)
+        self.assertIn("id=\"fbClear\"",html)
+        # Successful open clears the form; validation and blocked pop-ups keep the details.
+        go=html[html.find("$('fbGo').addEventListener"):html.find("function postFacts")]
+        self.assertIn("Add the product link and a title first.",go)
+        self.assertLess(go.find("Add the product link and a title first."),go.find('clearFbForm()'))
+        self.assertIn('Allow pop-ups for this site',go)
+        self.assertLess(go.find('Allow pop-ups'),go.find('clearFbForm()'))
+        self.assertIn('window.open(u.href',go)
+        self.assertGreater(go.find('clearFbForm()'),go.find('window.open(u.href'))
+
+    def test_shop_stays_simple_for_followers(self):
+        html,el=parse('shop.html')
+        self.assertIn('search',el.ids)
+        self.assertIn('coupon-hint',html)
+        self.assertIn('Tap to copy code',html)
+        self.assertNotIn('function clearFbForm(',html)
+        self.assertNotIn('data-judgment=',html)
+
 if __name__=='__main__':unittest.main()

@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
 const src=readFileSync(new URL('./daily-drops-publisher-worker.js',import.meta.url),'utf8')
- +'\nexport const __t={buildTelegramCaption,recordPosted,listPosted,syncFacebook,postLinks,postCoupon,postTitle,amazonLink,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,WALMART_IMPACT,asinFromUrl,dealIdentity,dealHashtags};';
+ +'\nexport const __t={buildTelegramCaption,recordPosted,listPosted,syncFacebook,postLinks,postCoupon,postTitle,amazonLink,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,WALMART_IMPACT,asinFromUrl,dealIdentity,dealHashtags,postedPage,cleanPosted};';
 const file=join(mkdtempSync(join(tmpdir(),'ddw-')),'worker.mjs');writeFileSync(file,src);
 const mod=await import(file);const worker=mod.default,T=mod.__t;
 
@@ -162,4 +162,35 @@ test('Facebook sync: off without secrets; first run fills shop silently; later p
  const rows=await T.listPosted(e);const mug=rows.find(r=>r.asin==='B0SHORT001');assert.equal(mug.price,5.49);assert.equal(mug.url,'https://amzn.to/xyz');assert.equal(mug.source,'facebook');
  assert.deepEqual(T.postLinks('see https://www.amazon.com/dp/B0ABCDEF12. and https://facebook.com/x https://example.com'),['https://www.amazon.com/dp/B0ABCDEF12','https://example.com']);
  assert.equal(T.postCoupon('Use promo code: SPRING25 at checkout'),'SPRING25');assert.equal(T.postCoupon('no code here'),'');
+});
+
+test('posted page: compact add-a-deal form auto-clears after a successful save',()=>{
+ const page=T.postedPage;
+ assert.ok(page.includes('function clearForm()'));
+ assert.ok(page.includes("for(const id of ['link','title','price','coupon','imageUrl','note','caption','wasPrice'])el(id).value=''"));
+ assert.ok(page.includes("el('condition').value=''"));
+ assert.ok(page.includes("el('prime').checked=false"));
+ assert.ok(page.includes('Clear form'));
+ assert.ok(page.includes('More options (optional)'));
+ assert.ok(page.includes('Ready for your next deal — form cleared!'));
+ assert.ok(page.includes('Paste Amazon or Walmart link'));
+ const save=page.slice(page.indexOf("el('save').onclick"),page.indexOf("el('items').onclick"));
+ const failAt=save.indexOf("if(!r.ok)");
+ const clearAt=save.indexOf('clearForm()');
+ assert.ok(failAt>0&&clearAt>failAt);
+ assert.ok(save.slice(failAt,clearAt).includes('return'));
+ assert.ok(save.includes('wasPrice:Number(el(\'wasPrice\').value)||null'));
+ assert.ok(save.indexOf('Add the product link')<clearAt);
+});
+
+test('cleanPosted keeps a was-price for the Telegram template',()=>{
+ const d=T.cleanPosted({link:'https://www.amazon.com/dp/B0ABCDEF12',title:'Ninja Air Fryer',price:19.99,wasPrice:44.99,couponCode:'SAVE20'});
+ assert.equal(d.wasPrice,44.99);
+ assert.equal(d.price,19.99);
+ assert.equal(d.couponCode,'SAVE20');
+ const c=T.buildTelegramCaption(d);
+ assert.ok(c.includes('<s>$44.99</s>'));
+ assert.ok(c.includes('56% OFF — PRICE DROP'));
+ const plain=T.cleanPosted({link:'https://www.amazon.com/dp/B0ABCDEF12',title:'Mug',price:5});
+ assert.equal(plain.wasPrice,null);
 });

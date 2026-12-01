@@ -113,10 +113,24 @@ body{background:#fffdfb}header{padding:16px 14px 13px;background:#fffdfb}.brand{
 .share-find{min-height:38px;border:1px solid var(--line);background:#fff;color:var(--wine-dark);border-radius:999px;font-size:.8rem;font-weight:650;cursor:pointer}
 .share-find:hover{background:var(--soft)}
 @media(max-width:600px){.share-find{font-size:.74rem;min-height:36px}.prime-tag{font-size:.62rem}}
+
+/* GB-5: cleaner storefront, comfortable taps, no sideways scroll */
+header{padding:16px 16px 14px}
+.shop-search, .tools{max-width:100%}
+.tools input,.tools select{max-width:100%}
+.cta,.coupon,button,#savePreferences,#shareShop{min-height:44px}
+.coupon{margin-top:4px}
+.card .cta{font-size:.95rem}
+@media(max-width:600px){
+  .tools input[type=search],.tools input{min-width:0;flex:1 1 100%;width:100%}
+  .tools select{min-width:0;flex:1 1 100%;width:100%}
+  .cta{padding:12px 10px;font-size:.9rem}
+  main{overflow-x:hidden}
+}
 </style></head><body>
 <header><div class="wrap"><div class="brand">DAILY DROPS WITH HEATHER</div><p class="sub">Thoughtfully found. Easy to shop.</p></div></header>
-<main><p class="shop-promise">Thoughtfully found favorites, ready to shop.</p>
-<details class="install-details"><summary>Get the Daily Drops app</summary><section class="install-banner" aria-label="Install Daily Drops app"><div><strong>Take Daily Drops with you</strong><p>Save our shop to your home screen for easy access to new finds.</p></div><button type="button" id="installShopApp">Get the app</button><p id="installHelp" class="install-help" role="status" hidden></p></section></details><details class="preferences-panel"><summary style="cursor:pointer;font-weight:700;color:#70233e">Customize your shop</summary><p class="small">Choose your favorite categories. Your preferences stay on this device.</p><div id="preferences" class="tools"></div><div class="tools"><button id="savePreferences" type="button">Save my categories</button><button id="installApp" type="button" hidden>Install Daily Drops</button><button id="shareShop" type="button">Share shop</button></div><p id="prefsStatus" class="small" role="status"></p></details><div class="tools shop-search"><input id="search" type="search" placeholder="Search finds..." aria-label="Search products"><select id="category" aria-label="Filter category" hidden><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="newest" selected>Newest first</option><option value="quality">Best price signals</option><option value="price">Price: low to high</option><option value="discount">Reference discount: high to low</option></select><button id="refresh" type="button" hidden>Refresh</button></div>
+<main>
+<details class="install-details"><summary>Get the Daily Drops app</summary><section class="install-banner" aria-label="Install Daily Drops app"><div><strong>Take Daily Drops with you</strong><p>Save our shop to your home screen for easy access to new finds.</p></div><button type="button" id="installShopApp">Get the app</button><p id="installHelp" class="install-help" role="status" hidden></p></section></details><details class="preferences-panel"><summary style="cursor:pointer;font-weight:700;color:#70233e">Customize your shop</summary><p class="small">Choose your favorite categories. Your preferences stay on this device.</p><div id="preferences" class="tools"></div><div class="tools"><button id="savePreferences" type="button">Save my categories</button><button id="installApp" type="button" hidden>Install Daily Drops</button><button id="shareShop" type="button">Share shop</button></div><p id="prefsStatus" class="small" role="status"></p></details><div class="tools shop-search"><input id="search" type="search" placeholder="Search today’s finds…" aria-label="Search products"><select id="category" aria-label="Filter category" hidden><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="newest" selected>Newest first</option><option value="quality">Best deals</option><option value="price">Price: low to high</option><option value="discount">Biggest discount</option></select><button id="refresh" type="button" hidden>Refresh</button></div>
 <div id="shopCategories" class="shop-categories" aria-label="Shop categories"></div><section id="postedSection" hidden><h2>📣 Just posted on Facebook</h2><p class="small">Deals Heather shared on Daily Drops with Heather. Prices change fast, so check before you buy.</p><div id="postedResults" class="grid"></div></section><section id="featuredSection" hidden><h2>Heather’s featured finds</h2><p class="small">Products selected for sharing.</p><div id="featuredResults" class="grid"></div></section><div class="finds-heading"><h2>Today’s Top Finds</h2><p id="status" class="small" role="status">Loading recent finds...</p></div><div id="results" class="grid"></div>
 </main><footer><p class="disclosure"><strong>Affiliate disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Product links may earn a commission at no additional cost to you.</p><p class="small">Prices and reference comparisons come from Amazon API snapshots, not verified historical prices. Confirm the final price at checkout. Walmart product feeds are not connected yet.</p></footer>
 <script src="./affiliate-links.js"></script>
