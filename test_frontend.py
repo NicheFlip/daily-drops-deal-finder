@@ -83,6 +83,9 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('function communityPostingItems()',html)
         self.assertIn('Pass / Remove',html)
         self.assertIn('data/deals.json',html)
+        self.assertIn('Paste exact Amazon or Walmart link',html)
+        self.assertIn('function applyCardProductLink(',html)
+        self.assertIn('Save link',html)
 
     def test_public_shop_excludes_admin_controls(self):
         html,_=parse('shop.html')

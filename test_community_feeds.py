@@ -117,7 +117,7 @@ class AffiliateHelpers(unittest.TestCase):
         text = 'https://www.amazon.com/gp/product/B0G7YQGM2L/ref=ox?th=1'
         self.assertEqual(scan.extract_asin(text), 'B0G7YQGM2L')
         product = scan.extract_product_url(text)
-        self.assertIn('/gp/product/B0G7YQGM2L', product)
+        self.assertIn('/dp/B0G7YQGM2L', product)
         self.assertIn('tag=dealstoday0b3-20', product)
 
 
@@ -230,6 +230,93 @@ class FeedConfig(unittest.TestCase):
         self.assertEqual(scan.AFFILIATE_TAG, 'dealstoday0b3-20')
 
 
+
+class ExactProductLinkExtraction(unittest.TestCase):
+    def test_truncated_amazon_url_rebuilds_tagged_dp_link(self):
+        url = scan.extract_product_url('See https://www.amazon.com/TOSHIBA-Cl...B0GTWS2JNF today')
+        self.assertEqual(scan.extract_asin('https://www.amazon.com/TOSHIBA-Cl...B0GTWS2JNF'), 'B0GTWS2JNF')
+        self.assertIn('/dp/B0GTWS2JNF', url)
+        self.assertIn('tag=dealstoday0b3-20', url)
+        self.assertNotIn('...', url)
+        self.assertTrue(scan.is_exact_product_url(url))
+
+    def test_redirect_query_and_foreign_tag_are_replaced(self):
+        from urllib.parse import quote
+        wrapped = 'https://slickdeals.net/click?u2=' + quote(
+            'https://www.amazon.com/dp/B0ABCDEF12?tag=otherblog-20&ascsubtag=x&th=1', safe=''
+        )
+        url = scan.extract_product_url(wrapped)
+        self.assertIn('/dp/B0ABCDEF12', url)
+        self.assertIn('tag=dealstoday0b3-20', url)
+        self.assertNotIn('otherblog-20', url)
+        self.assertNotIn('ascsubtag', url)
+
+    def test_truncated_walmart_recovers_id_and_drops_broken_urls(self):
+        self.assertEqual(
+            scan.extract_product_url('https://www.walmart.com/ip/Goodye.../158600281'),
+            'https://www.walmart.com/ip/158600281',
+        )
+        self.assertEqual(scan.extract_product_url('https://www.walmart.com/ip/200658...54606F5157'), '')
+        lead = scan.apply_product_fields({'productUrl': 'https://www.walmart.com/ip/200658...54606F5157'})
+        self.assertFalse(lead.get('hasExactLink'))
+        self.assertNotIn('productUrl', lead)
+
+    def test_slickdeals_cta_asin_beats_comment_links(self):
+        html = (
+            '<a href="#" data-qa-ddp-seedeal-button data-store-slug="amazon" '
+            'data-aps-asin="B0GTWS2JNF">Get Deal at Amazon</a>'
+            '<a href="https://www.amazon.com/dp/B0F1DGM1TM" data-aps-asin="B0F1DGM1TM">comment</a>'
+        )
+        url, asin, short = scan.extract_from_deal_page(html)
+        self.assertEqual(asin, 'B0GTWS2JNF')
+        self.assertIn('/dp/B0GTWS2JNF', url)
+        self.assertIn('tag=dealstoday0b3-20', url)
+        self.assertEqual(short, '')
+
+    def test_page_with_two_products_is_not_guessed(self):
+        url, asin, short = scan.extract_from_deal_page(
+            'https://www.amazon.com/dp/B0AAAAAAA1 and https://www.amazon.com/dp/B0AAAAAAA2'
+        )
+        self.assertEqual((url, asin, short), ('', '', ''))
+
+    def test_resolver_uses_deal_pages_and_short_links(self):
+        html = (
+            '<a data-qa-ddp-seedeal-button data-store-slug="amazon" '
+            'data-aps-asin="B0GTWS2JNF">Get Deal</a>'
+        )
+        leads = [{'title': 'TV', 'url': 'https://slickdeals.net/f/1', 'retailer': 'Amazon'}]
+        scan.resolve_community_product_links(
+            leads, budget=20,
+            fetch_page=lambda url, timeout: (url, html.encode()),
+            resolve_short=lambda *a, **k: '',
+        )
+        self.assertTrue(leads[0]['hasExactLink'])
+        self.assertEqual(leads[0]['asin'], 'B0GTWS2JNF')
+        self.assertIn('tag=dealstoday0b3-20', leads[0]['productUrl'])
+
+        skipped = [{'title': 'X', 'url': 'https://example.com/nope'}]
+        scan.resolve_community_product_links(
+            skipped, budget=20,
+            fetch_page=lambda *a, **k: (_ for _ in ()).throw(RuntimeError('should not fetch')),
+            resolve_short=lambda *a, **k: '',
+        )
+        self.assertFalse(skipped[0].get('hasExactLink'))
+
+        short_leads = [{'title': 'PPP', 'url': 'https://www.passionatepennypincher.com/deal'}]
+        scan.resolve_community_product_links(
+            short_leads, budget=20,
+            fetch_page=lambda url, timeout: (url, b'one short https://amzn.to/40aAahu link'),
+            resolve_short=lambda url, timeout=None: 'https://www.amazon.com/dp/B0SHORT001?tag=dealstoday0b3-20',
+        )
+        self.assertEqual(short_leads[0]['asin'], 'B0SHORT001')
+        self.assertTrue(short_leads[0]['hasExactLink'])
+
+    def test_third_party_short_links_are_not_treated_as_exact(self):
+        self.assertEqual(scan.canonicalize_product_url('https://amzn.to/abcd'), '')
+        self.assertFalse(scan.is_exact_product_url('https://amzn.to/abcd'))
+        self.assertFalse(scan.is_exact_product_url('https://www.amazon.com/s?k=towels'))
+
+
 class ReadyToPostRouting(unittest.TestCase):
     def test_dashboard_auto_loads_community_into_ready_to_post(self):
         self.assertIn('function communityPostingItems()', INDEX)
@@ -244,6 +331,16 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn('communityDealLink', INDEX)
         self.assertIn('loadLeads()', INDEX)
         self.assertIn("kind==='community'", INDEX)
+
+        self.assertIn('Paste exact Amazon or Walmart link', INDEX)
+        self.assertIn('Save link', INDEX)
+        self.assertIn('Direct tagged link saved', INDEX)
+        self.assertIn('function applyCardProductLink(', INDEX)
+        self.assertIn('function isExactProductLink(', INDEX)
+        self.assertIn('data-post-exact-link', INDEX)
+        self.assertIn("data-post-action=\"savelink\"", INDEX)
+        self.assertIn('dailyDropsCommunityDraftsV1', INDEX)
+        self.assertIn('customLink', INDEX)
 
     def test_ready_to_post_hides_duplicates_and_has_sales_aholic_shortcut(self):
         self.assertIn('function identityKeys(', INDEX)

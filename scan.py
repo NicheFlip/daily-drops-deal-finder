@@ -1,5 +1,6 @@
 """Discover unverified deal leads from public RSS/Atom feeds. No retailer scraping."""
 import datetime
+import time
 import html
 import json
 import pathlib
@@ -8,7 +9,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
-from urllib.parse import parse_qs, quote, urlencode, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qs, quote, unquote, urlencode, urljoin, urlparse, urlunparse
 
 ROOT = pathlib.Path(__file__).parent
 AFFILIATE_TAG = 'dealstoday0b3-20'
@@ -19,6 +20,11 @@ FETCH_TIMEOUT = 12
 MAX_PER_FEED = 80
 MAX_LEADS = 400
 MAX_FEED_BYTES = 2_000_000
+RESOLVE_BUDGET_SECONDS = 90
+RESOLVE_TIMEOUT = 6
+MAX_RESOLVE_PAGES = 80
+MAX_SHORT_RESOLVES = 16
+MAX_REDIRECTS = 5
 BLOCKED = (
     'firearm', 'ammunition', 'gun safe', 'vape', 'nicotine', 'liquor', 'whiskey',
     'casino', 'sportsbook', 'lottery', 'pepper spray', 'switchblade',
@@ -26,15 +32,49 @@ BLOCKED = (
 AMAZON_HINTS = ('amazon', 'amzn.to', 'amzn.com')
 WALMART_HINTS = ('walmart',)
 GENERIC_HINTS = ('clearance', 'coupon', 'price mistake', 'price error', 'glitch')
-ASIN_PATH = re.compile(r'/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:[/?]|$)', re.I)
+ASIN_PATH = re.compile(r'/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?=[/?#\s"\'<>]|$)', re.I)
+TRUNCATED_AMAZON_ASIN = re.compile(
+    r'(?:amazon\.com|smile\.amazon\.com)/[^\s"\'<>]*?\.{2,}([A-Z0-9]{10})(?:[/?&#]|$)',
+    re.I,
+)
+SPACED_AMAZON_ASIN = re.compile(
+    r'amazon(?:[\s.]+com)?[\s/%]+(?:dp|gp(?:[\s/%]+product)?)[\s/%]+([A-Z0-9]{10})\b',
+    re.I,
+)
+APS_ASIN = re.compile(r'data-aps-asin=["\']([A-Z0-9]{10})["\']', re.I)
+JSON_ASIN = re.compile(r'["\']asin["\']\s*:\s*["\']([A-Z0-9]{10})["\']', re.I)
 PRODUCT_URL = re.compile(
     r'https?://(?:www\.|smile\.)?(?:amazon\.com|amzn\.to|a\.co|link\.amazon|walmart\.com|goto\.walmart\.com)/[^\s"\'<>]+',
     re.I,
 )
 WALMART_IP = re.compile(r'/ip/(?:[^/]+/)?(\d{5,})(?:[/?]|$)', re.I)
+GENERAL_URL = re.compile(r'https?://[^\s"\'<>]+', re.I)
+ENCODED_URL = re.compile(r'https?%3A%2F%2F[^\s"\'<>]+', re.I)
+SHORT_AMAZON_URL = re.compile(r'https?://(?:amzn\.to|a\.co|link\.amazon)/[^\s"\'<>]+', re.I)
+WALMART_ID = re.compile(
+    r'walmart\.com/ip/(?:[^ \s"\'<>/]+/)?(\d{7,12})(?:[/?&#]|$)',
+    re.I,
+)
+WALMART_TRUNC_ID = re.compile(
+    r'walmart\.com/ip/[^ \s"\'<>]*?(?:/|\.{2,})(\d{8,12})(?:[/?&#]|$)',
+    re.I,
+)
 PRICE_RE = re.compile(r'\$\s*(\d{1,4}(?:,\d{3})*(?:\.\d{1,2})?)')
 COUPON_RE = re.compile(r'(?:promo|coupon|use|w/)\s*code\s+([A-Z0-9][A-Z0-9_-]{1,29})', re.I)
 IMAGE_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.gif')
+AFFILIATE_DROP_PARAMS = {
+    'tag', 'ascsubtag', 'linkcode', 'camp', 'creative', 'creativeasin', 'assoc_handle',
+}
+REDIRECT_KEYS = {
+    'u', 'u1', 'u2', 'u4', 'url', 'dest', 'desturl', 'destination', 'redirect',
+    'target', 'out', 'to', 'goto', 'link', 'aff_redirect', 'q', 'murl',
+    'merchanturl', 'producturl', 'rurl', 'href',
+}
+DEAL_PAGE_HOSTS = (
+    'slickdeals.net', 'dealnews.com', 'hip2save.com',
+    'passionatepennypincher.com', 'bensbargains.com', 'techbargains.com',
+)
+SHORT_AMAZON_HOSTS = ('amzn.to', 'a.co', 'link.amazon')
 
 
 def local_tag(el):
@@ -66,6 +106,9 @@ def item_blob(item):
         href = el.attrib.get('href') or el.attrib.get('url') or ''
         if href:
             bits.append(href)
+        for key, value in el.attrib.items():
+            if value and key.lower() not in ('href', 'url'):
+                bits.append(str(value))
     return html.unescape(' '.join(bits))
 
 
@@ -87,7 +130,12 @@ def amazon_affiliate_url(value, asin_hint=''):
         if host in ('link.amazon', 'amzn.to', 'a.co'):
             return raw
         if u.scheme in ('http', 'https') and (host == 'amazon.com' or host.endswith('.amazon.com')):
-            query = [(k, v) for k, vs in parse_qs(u.query, keep_blank_values=True).items() if k != 'tag' for v in vs]
+            query = [
+                (k, v)
+                for k, vs in parse_qs(u.query, keep_blank_values=True).items()
+                if k.lower() not in AFFILIATE_DROP_PARAMS
+                for v in vs
+            ]
             query.append(('tag', AFFILIATE_TAG))
             return urlunparse(('https', u.netloc, u.path, u.params, urlencode(query), u.fragment))
     except Exception:
@@ -139,12 +187,24 @@ def affiliate_url(value, asin_hint=''):
     return raw
 
 
+def _is_truncated(url):
+    return '...' in str(url or '') or '…' in str(url or '')
+
+
 def extract_asin(value):
-    raw = str(value or '').strip().upper()
-    if re.fullmatch(r'[A-Z0-9]{10}', raw):
-        return raw
-    m = ASIN_PATH.search(str(value or ''))
-    return m.group(1).upper() if m else ''
+    raw = str(value or '').strip()
+    if re.fullmatch(r'[A-Z0-9]{10}', raw.upper()):
+        return raw.upper()
+    text = html.unescape(raw)
+    try:
+        text = unquote(text)
+    except Exception:
+        pass
+    for pattern in (ASIN_PATH, TRUNCATED_AMAZON_ASIN, APS_ASIN, JSON_ASIN, SPACED_AMAZON_ASIN):
+        m = pattern.search(text)
+        if m:
+            return m.group(1).upper()
+    return ''
 
 
 def extract_walmart_id(value):
@@ -224,34 +284,359 @@ def _clean_found_url(url):
     return url
 
 
-def extract_product_url(text, asin_hint=''):
-    found = PRODUCT_URL.findall(text or '')
-    ranked = []
-    for raw in found:
-        url = _clean_found_url(raw)
+def iter_expanded_urls(text):
+    """Yield raw and unwrapped http(s) URLs from RSS HTML, including redirect query params."""
+    raw = html.unescape(str(text or ''))
+    try:
+        decoded = unquote(raw)
+    except Exception:
+        decoded = raw
+    decoded = html.unescape(decoded)
+    seen = set()
+    for blob in (raw, decoded):
+        candidates = PRODUCT_URL.findall(blob) + GENERAL_URL.findall(blob) + [
+            unquote(m) for m in ENCODED_URL.findall(blob)
+        ]
+        for item in candidates:
+            url = _clean_found_url(item)
+            if not url.startswith('http') or url in seen:
+                continue
+            seen.add(url)
+            yield url
+            try:
+                query = parse_qs(urlparse(url).query, keep_blank_values=True)
+            except Exception:
+                continue
+            for key, values in query.items():
+                if key.lower() not in REDIRECT_KEYS:
+                    continue
+                for value in values:
+                    nested = html.unescape(unquote(unquote(value or ''))).strip()
+                    if nested.startswith('//'):
+                        nested = 'https:' + nested
+                    if nested.startswith('http'):
+                        nested = _clean_found_url(nested)
+                        if nested not in seen:
+                            seen.add(nested)
+                            yield nested
+
+
+def extract_short_amazon_urls(text):
+    found = []
+    seen = set()
+    for url in iter_expanded_urls(text):
         try:
-            u = urlparse(url)
+            host = (urlparse(url).hostname or '').lower()
         except Exception:
             continue
-        host = (u.hostname or '').lower().replace('www.', '')
-        path = (u.path or '').lower()
-        if host in ('amzn.to', 'a.co', 'link.amazon'):
-            ranked.append((2, url))
+        if host in SHORT_AMAZON_HOSTS and url not in seen and not _is_truncated(url):
+            seen.add(url)
+            found.append(url)
+    return found
+
+
+def canonicalize_product_url(url, asin_hint=''):
+    """Return a clean tagged Amazon / Walmart product URL, or '' if it is not exact."""
+    asin = extract_asin(asin_hint or '') or extract_asin(url or '')
+    raw = _clean_found_url(url)
+    if _is_truncated(raw):
+        if asin:
+            return amazon_affiliate_url('', asin)
+        wm = WALMART_TRUNC_ID.search(raw) or WALMART_ID.search(raw)
+        if wm:
+            return walmart_affiliate_url('https://www.walmart.com/ip/' + wm.group(1))
+        return ''
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        parsed = None
+    host = (parsed.hostname or '').lower() if parsed else ''
+    path = parsed.path if parsed else ''
+    if host in SHORT_AMAZON_HOSTS:
+        return ''
+    if parsed and parsed.scheme in ('http', 'https') and (host == 'amazon.com' or host.endswith('.amazon.com')):
+        if ASIN_PATH.search(path or ''):
+            found = extract_asin(raw) or asin
+            if found:
+                return amazon_affiliate_url('https://www.amazon.com/dp/' + found, found)
+        if asin:
+            return amazon_affiliate_url('', asin)
+        return ''
+    if parsed and parsed.scheme in ('http', 'https') and (host == 'goto.walmart.com' or host.endswith('.goto.walmart.com')):
+        return walmart_affiliate_url(raw)
+    if parsed and parsed.scheme in ('http', 'https') and (host == 'walmart.com' or host.endswith('.walmart.com')):
+        low = (path or '').lower()
+        if 'plus' in low or '/search' in low:
+            return ''
+        wm = WALMART_ID.search(raw) or WALMART_TRUNC_ID.search(raw)
+        if wm:
+            return walmart_affiliate_url('https://www.walmart.com/ip/' + wm.group(1))
+        if '/ip/' in low or '/wd/' in low:
+            clean = urlunparse(('https', 'www.walmart.com', path, '', '', ''))
+            return walmart_affiliate_url(clean)
+        return ''
+    if asin:
+        return amazon_affiliate_url('', asin)
+    return ''
+
+
+def is_exact_product_url(url):
+    raw = str(url or '').strip()
+    if not raw or _is_truncated(raw):
+        return False
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    host = (parsed.hostname or '').lower()
+    path = (parsed.path or '').lower()
+    if host == 'amazon.com' or host.endswith('.amazon.com'):
+        return bool(ASIN_PATH.search(path))
+    if host == 'goto.walmart.com' or host.endswith('.goto.walmart.com'):
+        return True
+    if host == 'walmart.com' or host.endswith('.walmart.com'):
+        return ('/ip/' in path or '/wd/' in path) and 'plus' not in path and '/search' not in path
+    return False
+
+
+def extract_product_url(text, asin_hint=''):
+    ranked = []
+    for url in iter_expanded_urls(text or ''):
+        cleaned = canonicalize_product_url(url, asin_hint)
+        if not cleaned:
             continue
-        if host.endswith('amazon.com') and ASIN_PATH.search(path):
-            ranked.append((0, amazon_affiliate_url(url, extract_asin(url) or asin_hint)))
+        try:
+            host = (urlparse(cleaned).hostname or '').lower().replace('www.', '')
+        except Exception:
             continue
-        if host.endswith('walmart.com') and ('/ip/' in path or '/wd/' in path) and 'plus' not in path:
-            ranked.append((1, walmart_affiliate_url(url)))
-            continue
-        if host == 'goto.walmart.com':
-            ranked.append((1, walmart_affiliate_url(url)))
+        if host.endswith('amazon.com') or host == 'amazon.com':
+            ranked.append((0, cleaned))
+        elif 'walmart.com' in host:
+            ranked.append((1, cleaned))
     if ranked:
         ranked.sort(key=lambda x: x[0])
         return ranked[0][1]
-    if asin_hint:
-        return amazon_affiliate_url('', asin_hint)
+    if extract_asin(text or '') or asin_hint:
+        found = extract_asin(asin_hint or '') or extract_asin(text or '')
+        if found:
+            return amazon_affiliate_url('', found)
     return ''
+
+
+def apply_product_fields(deal, product_url='', asin=''):
+    """Normalize productUrl / asin / hasExactLink on a lead. Drops truncated or search links."""
+    record = dict(deal)
+    asin = extract_asin(asin or record.get('asin') or '') or extract_asin(product_url or record.get('productUrl') or '')
+    url = canonicalize_product_url(product_url or record.get('productUrl') or '', asin)
+    if url and is_exact_product_url(url):
+        record['productUrl'] = url
+        record['hasExactLink'] = True
+        found = extract_asin(url) or asin
+        if found:
+            record['asin'] = found
+        return record
+    if asin:
+        record['asin'] = asin
+        record['productUrl'] = amazon_affiliate_url('', asin)
+        record['hasExactLink'] = True
+        return record
+    record.pop('productUrl', None)
+    record['hasExactLink'] = False
+    return record
+
+
+def _root_host(host):
+    host = (host or '').lower()
+    if host.startswith('www.'):
+        host = host[4:]
+    return host
+
+
+def is_allowed_deal_host(url):
+    try:
+        host = _root_host(urlparse(url).hostname)
+    except Exception:
+        return False
+    return host in DEAL_PAGE_HOSTS
+
+
+class LimitedRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, max_redirects=MAX_REDIRECTS):
+        super().__init__()
+        self.max_redirects = max_redirects
+        self.seen = 0
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self.seen += 1
+        if self.seen > self.max_redirects:
+            return None
+        if urlparse(newurl).scheme != 'https':
+            return None
+        return urllib.request.HTTPRedirectHandler.redirect_request(
+            self, req, fp, code, msg, headers, newurl
+        )
+
+
+def _open_https(url, user_agent, timeout, method='GET'):
+    if urlparse(url).scheme != 'https':
+        raise ValueError('Only HTTPS URLs are fetched')
+    req = urllib.request.Request(url, headers={'User-Agent': user_agent, 'Accept': 'text/html,application/xhtml+xml'}, method=method)
+    opener = urllib.request.build_opener(LimitedRedirect())
+    return opener.open(req, timeout=timeout)
+
+
+def fetch_page_bytes(url, user_agent, timeout=RESOLVE_TIMEOUT, max_bytes=800_000):
+    with _open_https(url, user_agent, timeout, method='GET') as response:
+        final = response.geturl()
+        data = response.read(max_bytes)
+        return final, data
+
+
+def resolve_short_amazon_url(url, timeout=RESOLVE_TIMEOUT, opener=None):
+    """Follow a third-party amzn.to / link.amazon / a.co short link and return a tagged product URL."""
+    raw = _clean_found_url(url)
+    try:
+        host = (urlparse(raw).hostname or '').lower()
+    except Exception:
+        return ''
+    if host not in SHORT_AMAZON_HOSTS or urlparse(raw).scheme != 'https':
+        return ''
+    fetch = opener or (lambda u, method='HEAD': _open_https(u, USER_AGENT, timeout, method=method))
+    final = ''
+    for method in ('HEAD', 'GET'):
+        try:
+            with fetch(raw, method) as response:
+                final = response.geturl() or ''
+                if method == 'GET':
+                    try:
+                        response.read(1)
+                    except Exception:
+                        pass
+            break
+        except Exception:
+            final = ''
+            continue
+    if not final:
+        return ''
+    return canonicalize_product_url(final)
+
+
+def extract_from_deal_page(html_text, page_url=''):
+    """Pull a single exact product URL from a deal-site page. Returns (url, asin, short_url)."""
+    text = html.unescape(str(html_text or ''))
+    # Prefer the official Slickdeals "Get Deal" CTA so comment links are ignored.
+    for match in re.finditer(r'<[^>]*data-qa-ddp-seedeal-button[^>]*>', text, re.I):
+        chunk = match.group(0)
+        asin = extract_asin(chunk)
+        slug = re.search(r'data-store-slug=["\']([^"\']+)["\']', chunk, re.I)
+        store = (slug.group(1).lower() if slug else '')
+        if asin and (not store or 'amazon' in store):
+            return amazon_affiliate_url('', asin), asin, ''
+        wm = WALMART_ID.search(chunk) or WALMART_TRUNC_ID.search(chunk)
+        if wm and (not store or 'walmart' in store):
+            url = walmart_affiliate_url('https://www.walmart.com/ip/' + wm.group(1))
+            return url, '', ''
+    # Attribute order can put the CTA flag after the ASIN on the same tag.
+    cta = re.search(
+        r'data-aps-asin=["\']([A-Z0-9]{10})["\'][^>]*data-qa-ddp-seedeal-button'
+        r'|data-qa-ddp-seedeal-button[^>]*data-aps-asin=["\']([A-Z0-9]{10})["\']',
+        text,
+        re.I,
+    )
+    if cta:
+        asin = (cta.group(1) or cta.group(2) or '').upper()
+        if asin:
+            return amazon_affiliate_url('', asin), asin, ''
+
+    asins = []
+    for pattern in (ASIN_PATH, APS_ASIN, TRUNCATED_AMAZON_ASIN):
+        for match in pattern.finditer(text):
+            value = match.group(1).upper()
+            if value not in asins:
+                asins.append(value)
+    walmart_ids = []
+    for pattern in (WALMART_ID, WALMART_TRUNC_ID):
+        for match in pattern.finditer(text):
+            if match.group(1) not in walmart_ids:
+                walmart_ids.append(match.group(1))
+    shorts = extract_short_amazon_urls(text)
+    # Only auto-pick when the page clearly points at one product.
+    if len(asins) == 1 and not walmart_ids:
+        return amazon_affiliate_url('', asins[0]), asins[0], ''
+    if len(walmart_ids) == 1 and not asins:
+        return walmart_affiliate_url('https://www.walmart.com/ip/' + walmart_ids[0]), '', ''
+    if not asins and not walmart_ids and len(shorts) == 1:
+        return '', '', shorts[0]
+    return '', '', ''
+
+
+def resolve_community_product_links(leads, budget=RESOLVE_BUDGET_SECONDS, fetch_page=None, resolve_short=None):
+    """Optional, time-budgeted lookup of exact product links on deal-site pages. Never raises."""
+    start = time.monotonic()
+    pages = 0
+    shorts = 0
+    resolved = 0
+    fetch_page = fetch_page or (
+        lambda url, timeout: fetch_page_bytes(url, USER_AGENT, timeout=timeout)
+    )
+    resolve_short = resolve_short or resolve_short_amazon_url
+    preferred_hosts = {
+        'slickdeals.net', 'bensbargains.com', 'techbargains.com',
+        'passionatepennypincher.com',
+    }
+
+    def resolve_order(deal):
+        host = ''
+        try:
+            host = _root_host(urlparse(str(deal.get('url') or '')).hostname)
+        except Exception:
+            host = ''
+        preferred = 0 if host in preferred_hosts else 1
+        return (preferred, str(deal.get('lastSeen') or ''),)
+
+    for deal in sorted(leads, key=resolve_order):
+        remaining = budget - (time.monotonic() - start)
+        if remaining <= 0.5:
+            break
+        current = apply_product_fields(deal)
+        if current.get('hasExactLink'):
+            deal.clear()
+            deal.update(current)
+            continue
+        page = str(deal.get('url') or '')
+        if not is_allowed_deal_host(page) or pages >= MAX_RESOLVE_PAGES:
+            deal.clear()
+            deal.update(current)
+            continue
+        try:
+            pages += 1
+            final, data = fetch_page(page, timeout=min(RESOLVE_TIMEOUT, max(2, remaining)))
+            if not is_allowed_deal_host(final):
+                deal.clear()
+                deal.update(current)
+                continue
+            body = data.decode('utf-8', 'replace') if isinstance(data, (bytes, bytearray)) else str(data)
+            url, asin, short = extract_from_deal_page(body, final)
+            if short and not url and shorts < MAX_SHORT_RESOLVES and (budget - (time.monotonic() - start)) > 1:
+                shorts += 1
+                try:
+                    url = resolve_short(short, timeout=min(RESOLVE_TIMEOUT, 4))
+                    asin = extract_asin(url)
+                except Exception:
+                    url = ''
+            updated = apply_product_fields(current, url, asin)
+            if updated.get('hasExactLink'):
+                resolved += 1
+            deal.clear()
+            deal.update(updated)
+        except Exception:
+            deal.clear()
+            deal.update(current)
+            continue
+    if pages or resolved:
+        print('Resolved exact product links from deal pages:', resolved, 'of', pages, 'looked up')
+    return leads
+
 
 
 def extract_price(*parts):
@@ -428,10 +813,7 @@ def parse_feed_items(data, feed_name, is_partner=False, now=None):
                 'verified': False,
                 'notes': 'Deal lead only. Verify retailer price and coupon terms.',
             }
-            if product_url:
-                lead['productUrl'] = product_url
-            if asin:
-                lead['asin'] = asin
+            lead = apply_product_fields(lead, product_url, asin)
             if price is not None:
                 lead['price'] = price
             if coupon:
@@ -466,6 +848,7 @@ def lead_keys(deal):
 
 def richness(deal):
     return (
+        6 if deal.get('hasExactLink') or is_exact_product_url(deal.get('productUrl') or '') else 0,
         4 if deal.get('productUrl') else 0,
         2 if deal.get('asin') else 0,
         1 if deal.get('price') else 0,
@@ -751,7 +1134,7 @@ def run_scan(root=None):
     root = pathlib.Path(root or ROOT)
     config = json.loads((root / 'feeds.json').read_text())
     out = root / 'data' / 'deals.json'
-    previous = json.loads(out.read_text()).get('deals', []) if out.exists() else []
+    previous = [apply_product_fields(d) for d in (json.loads(out.read_text()).get('deals', []) if out.exists() else [])]
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     site_names = {site['name'] for site in config.get('sites', [])}
     incoming = []
@@ -768,18 +1151,21 @@ def run_scan(root=None):
             _final, data = fetch_bytes(url, USER_AGENT, timeout=FETCH_TIMEOUT)
             leads = parse_feed_items(data, feed['name'], is_partner=feed['name'] in site_names, now=now)
             incoming.extend(leads)
-            print('Feed ok:', feed['name'], len(leads), 'kept')
+            print('Feed ok:', feed['name'], len(leads), 'kept', 'exact:', sum(1 for d in leads if d.get('hasExactLink')))
         except Exception as exc:
             print('Feed unavailable:', feed['name'], type(exc).__name__, str(exc)[:120])
-    merged = merge_leads(previous, incoming)
-    result = sorted(merged, key=lambda d: d.get('lastSeen') or '', reverse=True)[:MAX_LEADS]
+    merged = [apply_product_fields(d) for d in merge_leads(previous, incoming)]
+    merged = resolve_community_product_links(merged)
+    result = [apply_product_fields(d) for d in sorted(merged, key=lambda d: d.get('lastSeen') or '', reverse=True)[:MAX_LEADS]]
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({'updated': now, 'deals': result}, indent=2) + '\n')
+    exact = sum(1 for d in result if d.get('hasExactLink'))
     print(
         'Saved', len(result), 'unverified deal leads; with source photos:',
         sum(bool(d.get('imageUrl')) for d in result),
         'without photos:', sum(not d.get('imageUrl') for d in result),
         'with product links:', sum(bool(d.get('productUrl') or d.get('asin')) for d in result),
+        'with exact tagged product links:', exact,
     )
     return result
 
