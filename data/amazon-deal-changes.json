@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-01T19:41:15.204723+00:00",
-  "changes": [
-    {
-      "asin": "B00F1U0YB4",
-      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
-      "previousObservedPrice": 7.61,
-      "currentObservedPrice": 5.08,
-      "dropPercent": 33.2,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-01T19:41:15.204723+00:00",
-      "url": "https://www.amazon.com/dp/B00F1U0YB4",
-      "seller": "Skyline Merchants LLC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-01T20:11:14.759605+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
