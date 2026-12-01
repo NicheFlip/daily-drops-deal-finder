@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-01T13:11:14.398288+00:00",
+  "updated": "2026-12-01T13:41:14.859696+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09HR7L313",
+      "title": "Samsung HAF-QIN-2P/EXP Genuine Refrigerator Water Filter, Reduces 99% of Harmful Contaminants for Clean, Clear Drinking Water, 6-Month Life, Easy Install, Pack of 2",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B09HR7L313",
+      "imageUrl": "https://m.media-amazon.com/images/I/4157fevJS4L._SL160_.jpg",
+      "price": 51.52,
+      "referencePrice": 89.99,
+      "discountPercent": 43,
+      "dealScore": 3,
+      "everydayEssential": true,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 53.09,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-01T13:41:14.859696+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0G1GXWY7C",
       "title": "NOBIS Portable Charger 10000mAh 25W Power Bank with Built-in Cable | Fast Charging Battery Pack, Built-in Type-C Cable, USB-C In/Out, USB-A Output, LED Display, Compatible Phone 17",
