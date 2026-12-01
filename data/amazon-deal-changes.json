@@ -1,36 +1,5 @@
 {
-  "updated": "2026-12-01T22:11:14.288385+00:00",
-  "changes": [
-    {
-      "asin": "B00F1U0YB4",
-      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
-      "previousObservedPrice": 7.61,
-      "currentObservedPrice": 5.29,
-      "dropPercent": 30.5,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-01T22:11:14.288385+00:00",
-      "url": "https://www.amazon.com/dp/B00F1U0YB4",
-      "seller": "SAT KARTAR MART",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B000S5S1AI",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
-      "previousObservedPrice": 2.11,
-      "currentObservedPrice": 2.09,
-      "dropPercent": 0.9,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-01T22:11:14.288385+00:00",
-      "url": "https://www.amazon.com/dp/B000S5S1AI",
-      "seller": "SAT KARTAR MART",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-01T22:41:22.477527+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
