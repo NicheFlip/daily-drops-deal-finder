@@ -110,6 +110,30 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('window.open(u.href',go)
         self.assertGreater(go.find('clearFbForm()'),go.find('window.open(u.href'))
 
+
+    def test_deal_button_stays_on_deals_page(self):
+        html,el=parse('index.html')
+        self.assertIn('dealToast',el.ids)
+        self.assertIn('dealToastUndo',el.ids)
+        self.assertIn('dealToastView',el.ids)
+        self.assertIn('function showMovedToast(',html)
+        self.assertIn('function isClearedFromReview(',html)
+        self.assertIn('Moved to Ready to Post',html)
+        save=html[html.find('function saveJudgment('):html.find('function handleJudgmentClick(')]
+        self.assertIn("choice==='deal'",save)
+        self.assertIn('showMovedToast',save)
+        self.assertNotIn("selectTab('posting')",save)
+        self.assertIn('window.scrollTo(0,y)',save)
+        # Picked deals leave the Deals (and Used) review lists.
+        render=html[html.find('function render()'):html.find('function renderWalmartProducts(')]
+        self.assertIn('!isClearedFromReview(d.asin)',render)
+        used=html[html.find('function renderUsed()'):html.find("function usedLinks(")]
+        self.assertIn('!isClearedFromReview(d.asin)',used)
+        # Opening Ready to Post is opt-in from the toast, not automatic.
+        self.assertIn("$('dealToastView').addEventListener",html)
+        view=html[html.find("$('dealToastView').addEventListener"):html.find("$('dealToastView').addEventListener")+220]
+        self.assertIn("selectTab('posting')",view)
+
     def test_shop_stays_simple_for_followers(self):
         html,el=parse('shop.html')
         self.assertIn('search',el.ids)

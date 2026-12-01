@@ -221,6 +221,15 @@ header .brand span{color:inherit;font-style:italic}
 .post-buttons .btn,.fb-add .btn,.post-mini .btn,.post-mini a{min-height:44px}
 nav button{padding:10px 12px}
 @media(max-width:700px){header{padding:12px 14px 10px}.brand{font-size:1.35rem}nav button{min-height:44px}.post-buttons{grid-template-columns:1fr!important}}
+
+/* Stay on Deals after ✓ Deal: unobtrusive confirmation toast */
+.deal-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120%);z-index:80;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:min(92vw,460px);background:#172d53;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 10px 30px #0004;font-size:.9rem;font-weight:650;transition:transform .22s ease}
+.deal-toast.show{transform:translateX(-50%) translateY(0)}
+.deal-toast[hidden]{display:none}
+.deal-toast .deal-toast-msg{flex:1 1 140px}
+.deal-toast button{border:0;border-radius:9px;padding:8px 12px;min-height:40px;font-weight:800;cursor:pointer;background:#fff;color:#172d53}
+.deal-toast .deal-toast-view{background:transparent;color:#fff;border:1px solid #ffffff88;font-weight:700}
+@media(max-width:700px){.deal-toast{bottom:12px;width:calc(100vw - 24px);max-width:none}}
 </style></head>
 <body><header><div class="wrap"><div class="brand">Daily Drops <span>with Heather</span></div><p class="sub">Your deal workspace</p></div></header>
 <main>
@@ -345,6 +354,7 @@ nav button{padding:10px 12px}
 </section>
 <footer>Independent affiliate research tool. Not affiliated with or endorsed by Amazon. Availability, eligibility, and prices may change. Use approved affiliate links when publishing posts.</footer>
 </main>
+<div id="dealToast" class="deal-toast" hidden role="status" aria-live="polite"><span class="deal-toast-msg" id="dealToastMsg">Moved to Ready to Post</span><button type="button" id="dealToastUndo">Undo</button><button type="button" class="deal-toast-view" id="dealToastView">View</button></div>
 <div id="detailOverlay" class="detail-backdrop" hidden><section class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-head"><span class="pill">PRODUCT INTELLIGENCE</span><button type="button" id="closeDetail">Close ✕</button></div><div id="detailBody"></div></section></div>
 <script src="./affiliate-links.js"></script>
 <script>
@@ -363,13 +373,15 @@ $('copyShopLink').addEventListener('click',async()=>{try{await navigator.clipboa
 async function updateScanHealth(){const el=$('scanHealth');if(!el)return;try{const res=await fetch('./data/amazon-scan-health.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('not published');const h=await res.json();const age=(Date.now()-Date.parse(h.lastScanAt))/60000;const ok=h.status==='healthy'&&Number.isFinite(age)&&age<110;el.textContent=ok?'✓ Scanner verified · '+h.scannedProducts+' products · '+h.requestsCompleted+' API searches':'Scanner needs attention · '+(h.issues||[]).join('; ')+' · See GitHub Actions';el.style.color=ok?'#12664a':'#9b3a31'}catch{el.textContent='Scanner health check not yet published';}}updateScanHealth();
 const JUDGMENT_KEY='dailyDropsDealJudgmentsV1';
 function isRejectedDeal(asin){const choice=readJudgments()[String(asin||'')]?.choice;return choice==='pass'||choice==='no-deal'}
+function isPickedDeal(asin){return readJudgments()[String(asin||'')]?.choice==='deal'}
+function isClearedFromReview(asin){return isRejectedDeal(asin)||isPickedDeal(asin)}
 function readJudgments(){try{const obj=JSON.parse(localStorage.getItem(JUDGMENT_KEY)||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{}}catch{return {}}}
 function saveJudgment(asin,choice,reason){
  if(!/^[A-Z0-9]{10}$/.test(asin)||!['deal','no-deal','pass','clear'].includes(choice))return;
  const all=readJudgments();
  if(choice==='clear')delete all[asin];
  else all[asin]={...all[asin],choice,reason:reason||({deal:'Worth sharing', 'no-deal':'Inflated reference price',pass:'Not a fit for my page'}[choice]),updatedAt:new Date().toISOString(),product:choice==='deal'?(findDealForQueue(asin)||all[asin]?.product||null):all[asin]?.product};
- try{localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all));if(data)render();renderPostingQueue();if(historyRows.length)renderHistory();if(inboxEvents.length)renderInbox();if(!$('detailOverlay').hidden){const index=detailIndex.findIndex(d=>d.asin===asin);if(index>=0)showDetail(index)}if(choice==='pass'||choice==='no-deal'){if(!$('detailOverlay').hidden)closeDetail()}if(choice==='deal'){if(!$('detailOverlay').hidden)closeDetail();selectTab('posting')}}
+ try{const y=window.scrollY||0;localStorage.setItem(JUDGMENT_KEY,JSON.stringify(all));if(data)render();if(usedLoaded)renderUsed();renderPostingQueue();if(historyRows.length)renderHistory();if(inboxEvents.length)renderInbox();if(!$('detailOverlay').hidden){const index=detailIndex.findIndex(d=>d.asin===asin);if(index>=0)showDetail(index)}if(choice==='pass'||choice==='no-deal'){if(!$('detailOverlay').hidden)closeDetail()}if(choice==='deal'){if(!$('detailOverlay').hidden)closeDetail();showMovedToast(asin)}window.scrollTo(0,y)}
  catch{alert('Could not save decision. Check browser storage settings.')}
 }
 function handleJudgmentClick(e){
@@ -377,6 +389,11 @@ function handleJudgmentClick(e){
  const card=btn.closest('[data-review-card]');const reason=card?.querySelector('[data-review-reason]')?.value;
  saveJudgment(btn.dataset.asin,btn.dataset.judgment,btn.dataset.judgment==='clear'?null:(reason==='Inflated reference price'&&btn.dataset.judgment!=='no-deal'?null:reason));
 }
+let dealToastTimer=null,dealToastAsin='';
+function hideMovedToast(){const t=$('dealToast');if(!t)return;t.classList.remove('show');clearTimeout(dealToastTimer);dealToastTimer=setTimeout(()=>{t.hidden=true},220)}
+function showMovedToast(asin){const t=$('dealToast'),msg=$('dealToastMsg');if(!t||!msg)return;dealToastAsin=asin||'';msg.textContent='Moved to Ready to Post';t.hidden=false;requestAnimationFrame(()=>t.classList.add('show'));clearTimeout(dealToastTimer);dealToastTimer=setTimeout(hideMovedToast,5000)}
+$('dealToastUndo').addEventListener('click',()=>{const asin=dealToastAsin;hideMovedToast();if(asin)saveJudgment(asin,'clear')});
+$('dealToastView').addEventListener('click',()=>{hideMovedToast();selectTab('posting')});
 for(const id of ['historyResults','products','inboxResults','candidateResults','detailBody','scanDropsResults'])$(id).addEventListener('click',handleJudgmentClick);
 $('exportJudgments').addEventListener('click',()=>{
  const data=JSON.stringify({format:'daily-drops-judgments-v1',exportedAt:new Date().toISOString(),judgments:readJudgments()},null,2);
@@ -687,7 +704,7 @@ async function loadHistory(){
 function historyTimeline(f){const pts=f.pts.slice(-6);return '<ol class="price-timeline">'+pts.map(p=>'<li><span>'+esc(new Date(p[0]).toLocaleDateString([], {month:'short',day:'numeric'}))+'</span><strong>'+cash(p[1])+'</strong></li>').join('')+'</ol>'}
 function renderHistory(){
  const q=$('historyFind').value.toLowerCase().trim();
- const rows=historyRows.filter(d=>!isRejectedDeal(d.asin)&&(!q||String(d.title||'').toLowerCase().includes(q)||String(d.asin).toLowerCase().includes(q)));
+ const rows=historyRows.filter(d=>!isClearedFromReview(d.asin)&&(!q||String(d.title||'').toLowerCase().includes(q)||String(d.asin).toLowerCase().includes(q)));
  const changed=rows.filter(d=>d.f.prev).length;
  $('historyStatus').textContent=rows.length+' tracked products · '+changed+' with a recorded price change · tracking began Nov 12, 2026';
  $('historyResults').innerHTML=rows.slice(0,150).map(d=>{const f=d.f;const prev=f.prev?'<p class="small">Previous price: <strong>'+cash(f.prev[1])+'</strong> ('+esc(date(f.prev[0]))+') → now <strong>'+cash(f.cur)+'</strong></p>':'<p class="small muted">No price change recorded yet ('+esc(f.checks)+' checks at '+cash(f.cur)+').</p>';return '<article class="card product">'+imageMarkup(d)+'<h3>'+esc(d.title)+'</h3><p class="small muted">Latest '+cash(f.cur)+' · Low <strong>'+cash(f.low)+'</strong> · High '+cash(f.high)+'</p>'+prev+historyTimeline(f)+'<p class="small muted">First seen '+esc(date(f.first))+' · last checked '+esc(date(f.lastChecked))+' · '+esc(f.checks)+' checks · '+esc(f.pts.length-1)+' price '+(f.pts.length===2?'change':'changes')+'</p>'+judgmentButtons(d)+'<a href="'+esc(affiliateUrl(d.url,d.asin))+'" target="_blank" rel="noopener noreferrer">Check current Amazon price ↗</a></article>'}).join('')||'<div class="empty">No tracked products match your search.</div>';
@@ -730,7 +747,7 @@ $('homeDealJudge').addEventListener('click',()=>selectTab('history'));
 function renderInbox(){
  const filter=$('inboxFilter').value;
  const q=$('inboxSearch').value.trim().toLowerCase();
- const seenInbox=new Set();const rows=inboxEvents.slice().sort((a,b)=>Date.parse(b.checkedAt||0)-Date.parse(a.checkedAt||0)).filter(d=>{const t='t:'+String(d.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,120),pg=productGroup(d);if(seenInbox.has(t)||seenInbox.has(pg))return false;seenInbox.add(t);seenInbox.add(pg);return true}).filter(d=>!isRejectedDeal(d.asin)&&(!q||String(d.title||'').toLowerCase().includes(q))&&(filter==='all'||(filter==='drop'&&d.reason==='Observed price drop')||(filter==='new'&&d.reason==='First observation')));
+ const seenInbox=new Set();const rows=inboxEvents.slice().sort((a,b)=>Date.parse(b.checkedAt||0)-Date.parse(a.checkedAt||0)).filter(d=>{const t='t:'+String(d.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,120),pg=productGroup(d);if(seenInbox.has(t)||seenInbox.has(pg))return false;seenInbox.add(t);seenInbox.add(pg);return true}).filter(d=>!isClearedFromReview(d.asin)&&(!q||String(d.title||'').toLowerCase().includes(q))&&(filter==='all'||(filter==='drop'&&d.reason==='Observed price drop')||(filter==='new'&&d.reason==='First observation')));
  $('inboxStatus').textContent=rows.length+' saved finds · newest first';
  $('inboxResults').innerHTML=rows.map(d=>compactCard(d,'inbox')).join('')||'<div class="empty">No saved discoveries match this filter.</div>';
 }
@@ -750,7 +767,7 @@ const response=await fetch('data/amazon-candidates.json?ts='+Date.now(),{cache:'
 if(!response.ok)throw Error('Candidate feed not published yet');
 const payload=await response.json();candidatesLoaded=true;
 const now=Date.now(),all=Array.isArray(payload.candidates)?payload.candidates:[];
-const items=dedupeProducts(all.filter(d=>shipVisible(d)&&!isRejectedDeal(d.asin)&&validUrl(d.url)&&Number.isFinite(Number(d.price))&&Number(d.price)>0));candidateAsins=new Set(items.map(d=>String(d.asin)));if(data)render();
+const items=dedupeProducts(all.filter(d=>shipVisible(d)&&!isClearedFromReview(d.asin)&&validUrl(d.url)&&Number.isFinite(Number(d.price))&&Number(d.price)>0));candidateAsins=new Set(items.map(d=>String(d.asin)));if(data)render();
 $('candidateStatus').textContent=items.length+' saved candidates from latest scan · last scan '+date(payload.updated)+' · unchanged offers suppressed';
 $('candidateResults').innerHTML=items.map(d=>compactCard(d,'candidate')).join('')||'<div class="empty">No new candidates in the latest scan.</div>';
 }catch(e){$('candidateStatus').textContent=e.message;$('candidateResults').innerHTML='<div class="empty">The next successful scanner and website publish will generate this feed.</div>'}
@@ -794,7 +811,7 @@ document.querySelector('.quicknav').addEventListener('click',e=>{const qb=e.targ
 let allScannedProducts=[];let allScannedFeedError='';let allScannedFeedUpdated='';
 let scanDropRows=[];
 function renderScanDrops(){
- const visible=scanDropRows.filter(d=>!isRejectedDeal(d.asin));
+ const visible=scanDropRows.filter(d=>!isClearedFromReview(d.asin));
  $('scanDrops').hidden=!visible.length;
  $('scanDropsStatus').textContent=visible.length+' API-observed price drops · compare with previous recorded price · verify at checkout';
  $('scanDropsResults').innerHTML=visible.slice(0,12).map(d=>'<article class="card product"><h3>'+esc(d.title||d.asin)+'</h3><p class="small muted">Previously observed <s>'+cash(d.previousObservedPrice)+'</s> → <strong>'+cash(d.currentObservedPrice)+'</strong></p><p class="deal">'+esc(d.dropPercent)+'% observed drop'+(d.newObservedLow?' · NEW RECORDED LOW':'')+'</p><p class="small muted">Observed '+esc(date(d.checkedAt))+'</p><a href="'+esc(affiliateUrl(d.url,d.asin))+'" target="_blank" rel="sponsored noopener noreferrer">Verify on Amazon</a><div class="scan-review"><button type="button" data-judgment="pass" data-asin="'+esc(d.asin)+'">Pass</button></div></article>').join('');
@@ -860,10 +877,10 @@ function quickBadges(e){
 function quickPool(latest,publishedCloud,cloudHidden){
  const byProduct=new Map(),now=Date.now();
  for(const d of [...allScannedProducts,...latest,...verifiedCommunity,...publishedCloud]){if(!d||!validUrl(d.url)||!(Number(d.price)>0))continue;const t=Date.parse(d.checkedAt||0);if(!(now-t<QUICK_FRESH_MS))continue;const key=String(d.asin||d.url);const prev=byProduct.get(key);if(!prev||t>Date.parse(prev.checkedAt||0)||(t===Date.parse(prev.checkedAt||0)&&d.dealScore!=null))byProduct.set(key,d)}
- return dedupeProducts([...byProduct.values()]).filter(d=>!isRejectedDeal(d.asin)&&!cloudHidden.has(d.asin)).map(d=>{const e=quickEvidence(d);return {d,e,s:quickStrength(e,d)}});
+ return dedupeProducts([...byProduct.values()]).filter(d=>!isClearedFromReview(d.asin)&&!cloudHidden.has(d.asin)).map(d=>{const e=quickEvidence(d);return {d,e,s:quickStrength(e,d)}});
 }
 function quickCommonFilter(d){const q=$('find').value.trim().toLowerCase(),cat=$('category').value;return (!$('newOnly').checked||candidateAsins.has(String(d.asin)))&&(!q||String(d.title||'').toLowerCase().includes(q))&&(!cat||d.category===cat)&&(!$('deep').checked||Number(d.discountPercent)>=70||Number(d.savingsVsNewPercent)>=70)&&(!$('essentials').checked||essentialsTerms.test(String(d.title||'')+' '+String(d.keyword||'')))}
-function quickUsedRows(){const q=$('find').value.trim().toLowerCase(),cat=$('category').value;return usedOffers.filter(d=>!isRejectedDeal(d.asin)&&(!q||String(d.title||'').toLowerCase().includes(q))&&(!cat||d.category===cat)&&(!$('deep').checked||Number(d.savingsVsNewPercent)>=70)).sort((a,b)=>(Number(b.savingsVsNewPercent)||-1)-(Number(a.savingsVsNewPercent)||-1)||Number(a.price)-Number(b.price))}
+function quickUsedRows(){const q=$('find').value.trim().toLowerCase(),cat=$('category').value;return usedOffers.filter(d=>!isClearedFromReview(d.asin)&&(!q||String(d.title||'').toLowerCase().includes(q))&&(!cat||d.category===cat)&&(!$('deep').checked||Number(d.savingsVsNewPercent)>=70)).sort((a,b)=>(Number(b.savingsVsNewPercent)||-1)-(Number(a.savingsVsNewPercent)||-1)||Number(a.price)-Number(b.price))}
 function copyButtons(d){const asin=String(d.asin||'');if(!/^[A-Z0-9]{10}$/.test(asin))return '';copyLookup.set(asin,d);return '<div class="copy-row"><button type="button" class="btn copy-btn" data-copy-post="'+esc(asin)+'">📋 Copy post</button><button type="button" class="btn secondary copy-btn" data-copy-link="'+esc(asin)+'">🔗 Copy link</button><span class="copy-status" role="status"></span></div>'}
 function usedCard(d){
  const img=d.imageUrl?'<img class="scan-photo" src="'+esc(d.imageUrl)+'" alt="'+esc(d.title)+'" loading="lazy" referrerpolicy="no-referrer">':'';
@@ -901,7 +918,7 @@ function renderQuick(latest,publishedCloud,cloudHidden){
 function render(){
  if(!data)return;
  renderScanDrops();
- const now=Date.now(),latest=Array.isArray(data.deals)?data.deals:[];const publishedCloud=cloudCommunity.filter(d=>d.status==='published');const cloudHidden=new Set(cloudCommunity.filter(d=>d.status!=='published').map(d=>d.asin));const freshDrops=$('sort').value==='fresh'&&!$('showAllScanned').checked&&trackedHistory?allScannedProducts.filter(d=>freshInfo(d).kind==='drop'):[];const combined=$('showAllScanned').checked?[...allScannedProducts,...latest,...inboxEvents,...verifiedCommunity,...publishedCloud]:[...latest,...freshDrops,...inboxEvents,...verifiedCommunity,...publishedCloud];const byProduct=new Map();for(const d of combined){if(!d||!validUrl(d.url)||!Number.isFinite(Number(d.price))||Number(d.price)<=0)continue;const key=String(d.asin||d.url);const prev=byProduct.get(key);if(!prev||Date.parse(d.checkedAt||0)>Date.parse(prev.checkedAt||0))byProduct.set(key,d)}const all=dedupeProducts([...byProduct.values()]).filter(d=>!isRejectedDeal(d.asin)&&!cloudHidden.has(d.asin));
+ const now=Date.now(),latest=Array.isArray(data.deals)?data.deals:[];const publishedCloud=cloudCommunity.filter(d=>d.status==='published');const cloudHidden=new Set(cloudCommunity.filter(d=>d.status!=='published').map(d=>d.asin));const freshDrops=$('sort').value==='fresh'&&!$('showAllScanned').checked&&trackedHistory?allScannedProducts.filter(d=>freshInfo(d).kind==='drop'):[];const combined=$('showAllScanned').checked?[...allScannedProducts,...latest,...inboxEvents,...verifiedCommunity,...publishedCloud]:[...latest,...freshDrops,...inboxEvents,...verifiedCommunity,...publishedCloud];const byProduct=new Map();for(const d of combined){if(!d||!validUrl(d.url)||!Number.isFinite(Number(d.price))||Number(d.price)<=0)continue;const key=String(d.asin||d.url);const prev=byProduct.get(key);if(!prev||Date.parse(d.checkedAt||0)>Date.parse(prev.checkedAt||0))byProduct.set(key,d)}const all=dedupeProducts([...byProduct.values()]).filter(d=>!isClearedFromReview(d.asin)&&!cloudHidden.has(d.asin));
  if(quickMode&&QUICK[quickMode]){$('count').textContent=all.length;$('scanned').textContent=data.scannedProducts??'—';$('updated').textContent=date(data.updated);renderQuick(latest,publishedCloud,cloudHidden);return}
  const q=$('find').value.trim().toLowerCase(),cat=$('category').value,deep=$('deep').checked,essentialOnly=$('essentials').checked;
  const filtered=all.filter(d=>(!$('newOnly').checked||candidateAsins.has(String(d.asin)))&&(!q||String(d.title||'').toLowerCase().includes(q))&&(!cat||d.category===cat)&&(!deep||Number(d.discountPercent)>=70)&&(!essentialOnly||essentialsTerms.test(String(d.title||'')+' '+String(d.keyword||''))));
@@ -1016,7 +1033,7 @@ async function loadUsed(){
 function renderUsed(){
   const mode=$('usedSort').value;const usedSeen=new Set();
   const savings=d=>Number(d.savingsVsNewPercent)||-1;
-  const items=usedOffers.filter(d=>!isRejectedDeal(d.asin)&&!usedSeen.has(d.asin)&&usedSeen.add(d.asin)).sort((a,b)=>mode==='fresh'?(freshRank(freshInfo(b))-freshRank(freshInfo(a)))||((watchReason(b)?1:0)-(watchReason(a)?1:0))||(scanTime(b)-scanTime(a))||(shipsFree(b)-shipsFree(a))||savings(b)-savings(a):mode==='savings'?(shipsFree(b)-shipsFree(a))||savings(b)-savings(a)||Number(a.price)-Number(b.price):mode==='low'?Number(a.price)-Number(b.price):(scanTime(b)-scanTime(a))||(firstSeenTime(b)-firstSeenTime(a))||(shipsFree(b)-shipsFree(a))||savings(b)-savings(a));
+  const items=usedOffers.filter(d=>!isClearedFromReview(d.asin)&&!usedSeen.has(d.asin)&&usedSeen.add(d.asin)).sort((a,b)=>mode==='fresh'?(freshRank(freshInfo(b))-freshRank(freshInfo(a)))||((watchReason(b)?1:0)-(watchReason(a)?1:0))||(scanTime(b)-scanTime(a))||(shipsFree(b)-shipsFree(a))||savings(b)-savings(a):mode==='savings'?(shipsFree(b)-shipsFree(a))||savings(b)-savings(a)||Number(a.price)-Number(b.price):mode==='low'?Number(a.price)-Number(b.price):(scanTime(b)-scanTime(a))||(firstSeenTime(b)-firstSeenTime(a))||(shipsFree(b)-shipsFree(a))||savings(b)-savings(a));
   $('usedcount').textContent=items.length;$('usedsavers').textContent=items.filter(d=>Number(d.savingsVsNewPercent)>=30).length;
   $('usedstatus').textContent=items.length?items.length+' offers · updated '+date(usedOffersUpdated)+' · '+(mode==='fresh'?(fs=>fs.drop+' dropped · '+fs.fresh+' new in the latest scan, shown first')(freshSummary(items)):mode==='savings'?'biggest savings vs. new first':mode==='low'?'lowest price first':'newest scanned first (newly appeared offers on top)'):'No used or Warehouse offers in the latest scans. Check back after the next scan.';
   $('usedresults').innerHTML=items.slice(0,120).map(usedCard).join('')||'<div class="empty" style="grid-column:1/-1">No offers right now.</div>';
