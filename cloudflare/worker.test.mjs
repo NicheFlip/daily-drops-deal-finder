@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
 const src=readFileSync(new URL('./daily-drops-publisher-worker.js',import.meta.url),'utf8')
- +'\nexport const __t={buildTelegramCaption,recordPosted,listPosted,syncFacebook,postLinks,postCoupon,postTitle,amazonLink,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,WALMART_IMPACT,asinFromUrl,dealIdentity,dealHashtags,postedPage,cleanPosted};';
+ +'\nexport const __t={buildTelegramCaption,recordPosted,listPosted,syncFacebook,postLinks,postCoupon,postTitle,amazonLink,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,WALMART_IMPACT,asinFromUrl,dealIdentity,dealHashtags,postedPage,cleanPosted,findExistingPosted,walmartIdFromUrl,identityUrl,titlePriceKey};';
 const file=join(mkdtempSync(join(tmpdir(),'ddw-')),'worker.mjs');writeFileSync(file,src);
 const mod=await import(file);const worker=mod.default,T=mod.__t;
 
@@ -193,4 +193,40 @@ test('cleanPosted keeps a was-price for the Telegram template',()=>{
  assert.ok(c.includes('56% OFF — PRICE DROP'));
  const plain=T.cleanPosted({link:'https://www.amazon.com/dp/B0ABCDEF12',title:'Mug',price:5});
  assert.equal(plain.wasPrice,null);
+});
+
+test('same product is not posted twice by ASIN, Walmart ID, URL, or title+price', async () => {
+  const log=[];globalThis.fetch=fakeFetch(log);const e=env(TG);
+
+  const first=await T.recordPosted(e,{asin:'B0DEDUP001',title:'Ninja Air Fryer 4 Quart Black',price:19.99});
+  assert.equal(first.telegram.status,'sent');
+  assert.equal(first.alreadyPosted,false);
+
+  const sameAsinDiffUrl=await T.recordPosted(e,{link:'https://www.amazon.com/Ninja-Air/dp/B0DEDUP001/ref=sr_1?th=1',title:'Ninja Air Fryer 4 Quart Black',price:19.99});
+  assert.equal(sameAsinDiffUrl.id,'B0DEDUP001');
+  assert.equal(sameAsinDiffUrl.alreadyPosted,true);
+  assert.equal(sameAsinDiffUrl.telegram.status,'already_sent');
+
+  const wm1=await T.recordPosted(e,{link:'https://www.walmart.com/ip/Kids-Bike/7654321?athcpid=1',title:'Huffy 20-Inch Kids Bike Blue',price:99});
+  assert.equal(wm1.alreadyPosted,false);
+  assert.equal(wm1.telegram.status,'sent');
+  const wm2=await T.recordPosted(e,{link:'https://www.walmart.com/ip/7654321',title:'Huffy 20-Inch Kids Bike Blue',price:99});
+  assert.equal(wm2.id,wm1.id);
+  assert.equal(wm2.alreadyPosted,true);
+  assert.equal(wm2.telegram.status,'already_sent');
+
+  const titled=await T.recordPosted(e,{link:'https://slickdeals.net/f/cozy-throw-blanket-1',title:'Cozy Knit Throw Blanket Queen Gray',price:14.5});
+  assert.equal(titled.alreadyPosted,false);
+  const titledAgain=await T.recordPosted(e,{link:'https://hip2save.com/2026/cozy-knit-throw-blanket/',title:'Cozy Knit Throw Blanket Queen Gray',price:14.50});
+  assert.equal(titledAgain.id,titled.id);
+  assert.equal(titledAgain.alreadyPosted,true);
+  assert.equal(titledAgain.telegram.status,'already_sent');
+
+  const listed=await T.listPosted(e,20);
+  const ids=listed.map(x=>x.id);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.equal(ids.filter(id=>id==='B0DEDUP001').length,1);
+  const tgSends=log.filter(x=>/sendMessage|sendPhoto/.test(String(x.url)));
+  assert.equal(tgSends.length,3);
+  assert.ok(String(T.postedPage).includes('already in the follower shop'));
 });

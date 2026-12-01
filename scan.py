@@ -4,6 +4,7 @@ import html
 import json
 import pathlib
 import re
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -30,6 +31,7 @@ PRODUCT_URL = re.compile(
     r'https?://(?:www\.|smile\.)?(?:amazon\.com|amzn\.to|a\.co|link\.amazon|walmart\.com|goto\.walmart\.com)/[^\s"\'<>]+',
     re.I,
 )
+WALMART_IP = re.compile(r'/ip/(?:[^/]+/)?(\d{5,})(?:[/?]|$)', re.I)
 PRICE_RE = re.compile(r'\$\s*(\d{1,4}(?:,\d{3})*(?:\.\d{1,2})?)')
 COUPON_RE = re.compile(r'(?:promo|coupon|use|w/)\s*code\s+([A-Z0-9][A-Z0-9_-]{1,29})', re.I)
 IMAGE_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.gif')
@@ -143,6 +145,75 @@ def extract_asin(value):
         return raw
     m = ASIN_PATH.search(str(value or ''))
     return m.group(1).upper() if m else ''
+
+
+def extract_walmart_id(value):
+    raw = str(value or '').strip()
+    if re.fullmatch(r'\d{5,}', raw):
+        return raw
+    try:
+        u = urlparse(raw)
+        host = (u.hostname or '').lower()
+        if host == 'goto.walmart.com' or host.endswith('.goto.walmart.com'):
+            inner = (parse_qs(u.query).get('u') or [''])[0]
+            if inner:
+                return extract_walmart_id(inner)
+        m = WALMART_IP.search(u.path or '')
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    m = WALMART_IP.search(raw)
+    return m.group(1) if m else ''
+
+
+def identity_url(value):
+    """Canonical product URL used only for dedupe (no query, tags, or trailing slash)."""
+    raw = str(value or '').strip()
+    if not raw:
+        return ''
+    asin = extract_asin(raw)
+    if asin:
+        return 'https://www.amazon.com/dp/' + asin
+    wm = extract_walmart_id(raw)
+    if wm:
+        return 'https://www.walmart.com/ip/' + wm
+    try:
+        u = urlparse(normalize_https(raw))
+        host = (u.hostname or '').lower()
+        if u.scheme not in ('http', 'https') or not host:
+            return ''
+        if host.startswith('www.'):
+            host = host[4:]
+        path = u.path or ''
+        # Search/category pages are not product identity (query holds the real target).
+        if host == 'amazon.com' or host.endswith('.amazon.com'):
+            if not ASIN_PATH.search(path):
+                return ''
+        if 'walmart.com' in host and not WALMART_IP.search(path):
+            return ''
+        path = re.sub(r'/ref=.*', '', path)
+        path = re.sub(r'/+$', '', path) or '/'
+        return 'https://' + host + path.lower()
+    except Exception:
+        return raw.split('?')[0].rstrip('/').lower()
+
+
+def normalized_title(value):
+    return re.sub(r'[^a-z0-9]+', ' ', str(value or '').lower()).strip()
+
+
+def title_price_key(deal):
+    title = normalized_title((deal or {}).get('title'))
+    if len(title) < 12:
+        return ''
+    try:
+        n = float((deal or {}).get('price'))
+    except (TypeError, ValueError):
+        return ''
+    if not (n > 0):
+        return ''
+    return 'tp:' + title[:160] + ':' + str(int(round(n * 100)))
 
 
 def _clean_found_url(url):
@@ -372,21 +443,24 @@ def parse_feed_items(data, feed_name, is_partner=False, now=None):
 
 
 def lead_keys(deal):
+    """Identity keys: ASIN, Walmart item ID, canonical product URL, then title+price."""
     keys = []
-    asin = extract_asin(deal.get('asin') or deal.get('productUrl') or '')
+    deal = deal or {}
+    asin = extract_asin(deal.get('asin') or deal.get('productUrl') or deal.get('url') or '')
     if asin:
         keys.append('asin:' + asin)
-    product = str(deal.get('productUrl') or '')
-    if product:
-        try:
-            u = urlparse(product)
-            path = re.sub(r'/ref=.*', '', u.path or '')
-            keys.append('product:' + (u.hostname or '').lower() + path.lower())
-        except Exception:
-            keys.append('product:' + product)
-    url = str(deal.get('url') or '')
-    if url:
-        keys.append('url:' + url.split('?')[0])
+    wm = extract_walmart_id(deal.get('walmartId') or deal.get('itemId') or deal.get('productUrl') or deal.get('url') or '')
+    if wm:
+        keys.append('wm:' + wm)
+    for raw in (deal.get('productUrl'), deal.get('url')):
+        ident = identity_url(raw)
+        if ident:
+            key = 'product:' + ident
+            if key not in keys:
+                keys.append(key)
+    tp = title_price_key(deal)
+    if tp and tp not in keys:
+        keys.append(tp)
     return keys
 
 
@@ -401,7 +475,7 @@ def richness(deal):
 
 
 def merge_leads(previous, incoming):
-    """Dedupe by ASIN, product URL, then feed item URL. Keep the richer record."""
+    """Dedupe by ASIN, Walmart ID, canonical URL, then title+price. Keep the richer record."""
     by_key = {}
     order = []
 
@@ -468,14 +542,199 @@ class FeedLinks(HTMLParser):
                 self.links.append(a['href'])
 
 
-def fetch_bytes(url, user_agent, timeout=FETCH_TIMEOUT):
+def is_challenge_page(data, status=None):
+    """True when a response is a Vercel/Cloudflare bot wall, not a real deals page or feed."""
+    if isinstance(data, (bytes, bytearray)):
+        text = data[:20000].decode('utf-8', 'replace')
+    else:
+        text = str(data or '')[:20000]
+    head = text.lower()
+    if 'vercel security checkpoint' in head:
+        return True
+    if 'cdn-cgi/challenge' in head or 'cf-browser-verification' in head:
+        return True
+    if 'just a moment' in head and 'cloudflare' in head:
+        return True
+    if status in (401, 403, 429, 503) and any(
+        marker in head for marker in (
+            'vercel security checkpoint',
+            'enable javascript to continue',
+            'attention required',
+            'failed to verify your browser',
+        )
+    ):
+        return True
+    return False
+
+
+def fetch_response(url, user_agent, timeout=FETCH_TIMEOUT):
+    """HTTPS GET that returns (final_url, body, status) even for 403/429 challenge pages."""
     if urlparse(url).scheme != 'https':
         raise ValueError('Only HTTPS feeds are fetched')
-    req = urllib.request.Request(url, headers={'User-Agent': user_agent})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        final = response.geturl()
-        data = response.read(MAX_FEED_BYTES)
-        return final, data
+    req = urllib.request.Request(
+        url,
+        headers={
+            'User-Agent': user_agent,
+            'Accept': 'text/html,application/xhtml+xml,application/xml,application/rss+xml,application/json;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.9',
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            status = int(getattr(response, 'status', 200) or 200)
+            return response.geturl(), response.read(MAX_FEED_BYTES), status
+    except urllib.error.HTTPError as exc:
+        body = b''
+        try:
+            body = exc.read(MAX_FEED_BYTES)
+        except Exception:
+            pass
+        return str(exc.geturl() or url), body, int(exc.code)
+
+
+def fetch_bytes(url, user_agent, timeout=FETCH_TIMEOUT):
+    final, data, status = fetch_response(url, user_agent, timeout=timeout)
+    if is_challenge_page(data, status=status) or status >= 400:
+        raise OSError(f'HTTP {status} from {urlparse(url).hostname}')
+    return final, data
+
+
+class _AnchorCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.anchors = []
+        self._href = None
+        self._parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'a' and attrs.get('href'):
+            self._flush()
+            self._href = attrs.get('href')
+            self._parts = []
+
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self._flush()
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._parts.append(data)
+
+    def _flush(self):
+        if self._href:
+            self.anchors.append((self._href, ' '.join(self._parts)))
+        self._href = None
+        self._parts = []
+
+
+def parse_html_product_leads(data, source, page_url='', now=None):
+    """Collect publicly listed Amazon/Walmart product links from a 200 OK deals page."""
+    if is_challenge_page(data):
+        return []
+    html_text = data.decode('utf-8', 'replace') if isinstance(data, (bytes, bytearray)) else str(data or '')
+    now = now or datetime.datetime.now(datetime.timezone.utc).isoformat()
+    parser = _AnchorCollector()
+    try:
+        parser.feed(html_text)
+        parser._flush()
+    except Exception:
+        pass
+    candidates = []
+    for href, label in parser.anchors:
+        abs_url = urljoin(page_url or '', href)
+        product = extract_product_url(abs_url, extract_asin(abs_url))
+        if product:
+            title = re.sub(r'\s+', ' ', html.unescape(label or '')).strip()
+            candidates.append((product, title, extract_price(label, title)))
+    for raw in PRODUCT_URL.findall(html_text):
+        product = extract_product_url(raw)
+        if product:
+            candidates.append((product, '', extract_price(raw)))
+    leads = []
+    seen = set()
+    for product, title, price in candidates:
+        ident = identity_url(product) or product
+        if ident in seen:
+            continue
+        retailer = classify_retailer((title or '') + ' ' + product, product)
+        if retailer not in ('Amazon', 'Walmart'):
+            continue
+        asin = extract_asin(product)
+        wm = extract_walmart_id(product)
+        if not title:
+            title = ('Amazon deal ' + asin) if asin else (('Walmart item ' + wm) if wm else '')
+        title = title[:200]
+        if len(title) < 8:
+            continue
+        seen.add(ident)
+        lead = {
+            'title': title,
+            'url': page_url or product,
+            'productUrl': product,
+            'source': source,
+            'retailer': retailer,
+            'firstSeen': now,
+            'lastSeen': now,
+            'imageUrl': '',
+            'verified': False,
+            'notes': 'Deal lead only. Verify retailer price and coupon terms.',
+        }
+        if asin:
+            lead['asin'] = asin
+        if price is not None:
+            lead['price'] = price
+        leads.append(lead)
+        if len(leads) >= MAX_PER_FEED:
+            break
+    return leads
+
+
+def read_partner_site(site, now=None):
+    """One HTTPS fetch of a partner deals page. Never bypasses bot protection."""
+    name = site.get('name') or 'site'
+    url = site.get('url') or ''
+    if urlparse(url).scheme != 'https':
+        return [], []
+    try:
+        final, data, status = fetch_response(
+            url, 'DailyDropsResearch/1.0 (public RSS discovery)', timeout=10
+        )
+    except Exception as exc:
+        print('Site feed discovery unavailable:', name, type(exc).__name__)
+        return [], []
+    if is_challenge_page(data, status=status) or status >= 400:
+        print(
+            'Site blocks automated fetches:',
+            name,
+            'HTTP',
+            status,
+            'bot protection — open',
+            url,
+            'to paste deals into Ready to Post',
+        )
+        return [], []
+    if urlparse(final).hostname != urlparse(url).hostname:
+        return [], []
+    page = data.decode('utf-8', 'replace')
+    parser = FeedLinks()
+    try:
+        parser.feed(page)
+    except Exception:
+        pass
+    feeds = []
+    for href in parser.links[:3]:
+        feed_url = urljoin(final, href)
+        if urlparse(feed_url).scheme == 'https' and urlparse(feed_url).hostname == urlparse(url).hostname:
+            feeds.append({'name': name, 'url': feed_url})
+    html_leads = []
+    if not feeds:
+        html_leads = parse_html_product_leads(data, name, final, now=now)
+        if html_leads:
+            print('Site HTML leads:', name, len(html_leads), 'kept')
+        else:
+            print('No public RSS advertised:', name)
+    return feeds, html_leads
 
 
 def discover_public_feeds(config):
@@ -483,24 +742,8 @@ def discover_public_feeds(config):
     # Do not crawl product pages or bypass access restrictions.
     found = []
     for site in config.get('sites', []):
-        try:
-            url = site['url']
-            if urlparse(url).scheme != 'https':
-                continue
-            final, data = fetch_bytes(url, 'DailyDropsResearch/1.0 (public RSS discovery)', timeout=10)
-            if urlparse(final).hostname != urlparse(url).hostname:
-                continue
-            page = data.decode('utf-8', 'replace')
-            parser = FeedLinks()
-            parser.feed(page)
-            for href in parser.links[:3]:
-                feed_url = urljoin(final, href)
-                if urlparse(feed_url).scheme == 'https' and urlparse(feed_url).hostname == urlparse(url).hostname:
-                    found.append({'name': site['name'], 'url': feed_url})
-            if not parser.links:
-                print('No public RSS advertised:', site['name'])
-        except Exception as exc:
-            print('Site feed discovery unavailable:', site['name'], type(exc).__name__)
+        feeds, _leads = read_partner_site(site)
+        found.extend(feeds)
     return found
 
 
@@ -512,7 +755,12 @@ def run_scan(root=None):
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     site_names = {site['name'] for site in config.get('sites', [])}
     incoming = []
-    for feed in list(config.get('feeds', [])) + discover_public_feeds(config):
+    extra_feeds = []
+    for site in config.get('sites', []):
+        feeds, html_leads = read_partner_site(site, now=now)
+        extra_feeds.extend(feeds)
+        incoming.extend(html_leads)
+    for feed in list(config.get('feeds', [])) + extra_feeds:
         url = feed.get('url', '')
         if urlparse(url).scheme != 'https':
             continue

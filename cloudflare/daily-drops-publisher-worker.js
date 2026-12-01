@@ -181,6 +181,30 @@ function dealIdentity(rawLink,asinHint){
  const store=dealStore({url:target.href})||host;
  return {id:'u:'+th+target.pathname.replace(/\/+$/,'').toLowerCase().slice(0,200),asin:null,store,url:u.href};
 }
+function walmartIdFromUrl(value){try{const u=new URL(String(value||''));let target=u;const host=u.hostname.toLowerCase();const inner=u.searchParams.get('u');if((host==='goto.walmart.com'||host.endsWith('.goto.walmart.com'))&&inner){try{target=new URL(inner)}catch{}}const m=target.pathname.match(/\/ip\/(?:[^/]+\/)?(\d{5,})/);return m?m[1]:''}catch{return String(value||'').match(/^\d{5,}$/)?.[0]||''}}
+function identityUrl(value){const asin=asinFromUrl(value);if(asin)return 'https://www.amazon.com/dp/'+asin;const wm=walmartIdFromUrl(value);if(wm)return 'https://www.walmart.com/ip/'+wm;const u=safeHttps(value);if(!u)return '';const host=u.hostname.toLowerCase().replace(/^www\./,'');const path=u.pathname||'';if(/(^|\.)amazon\.com$/.test(host)&&!/\/(?:dp|gp\/product|gp\/aw\/d)\//i.test(path))return '';if(/(^|\.)walmart\.com$/.test(host)&&!/\/ip\//i.test(path))return '';return 'https://'+host+(path.replace(/\/ref=.*$/,'').replace(/\/+$/,'')||'/').toLowerCase()}
+function titlePriceKey(d){const title=String(d&&d.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();const n=Number(d&&d.price);if(title.length<12||!Number.isFinite(n)||n<=0)return '';return 'tp:'+title.slice(0,160)+':'+Math.round(n*100)}
+async function findExistingPosted(env,d){
+ if(!d)return null;
+ const byId=await env.DB.prepare('SELECT * FROM shop_posts WHERE id=?').bind(d.id).first();
+ if(byId)return byId;
+ if(d.asin){const byAsin=await env.DB.prepare('SELECT * FROM shop_posts WHERE asin=? ORDER BY posted_at DESC LIMIT 1').bind(d.asin).first();if(byAsin)return byAsin}
+ const wm=walmartIdFromUrl(d.url||'');
+ if(wm){
+  const byWm=await env.DB.prepare("SELECT * FROM shop_posts WHERE id=? OR (store='Walmart' AND url LIKE ?) ORDER BY posted_at DESC LIMIT 8").bind('wm:'+wm,'%/'+wm+'%').all();
+  const hit=(byWm.results||[]).find(r=>r.id==='wm:'+wm||walmartIdFromUrl(r.url)===wm);
+  if(hit)return hit;
+ }
+ const ident=identityUrl(d.url||'');
+ const tp=titlePriceKey(d);
+ if(!ident&&!tp)return null;
+ const recent=await env.DB.prepare('SELECT * FROM shop_posts ORDER BY posted_at DESC LIMIT 400').all();
+ for(const r of (recent.results||[])){
+  if(ident&&identityUrl(r.url)===ident)return r;
+  if(tp&&titlePriceKey({title:r.title,price:r.price})===tp)return r;
+ }
+ return null;
+}
 const htmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const DISCLOSE=d=>dealStore(d)==='Amazon'?AMAZON_DISCLOSURE:'I may earn a commission from links in this post.';
 function moneyText(n){n=Number(n);return Number.isFinite(n)&&n>0?'$'+(Math.round(n*100)/100).toFixed(2):''}
@@ -262,9 +286,11 @@ function cleanPosted(d){
 async function recordPosted(env,raw,{sendTelegram=true,resend=false}={}){
  await ensurePostedTables(env);
  const d=cleanPosted(raw);if(!d)return {error:'Add a valid https product link and a title'};
+ const existing=await findExistingPosted(env,d);
+ if(existing){d.id=existing.id;if(existing.asin&&!d.asin)d.asin=existing.asin}
  if(!d.imageUrl&&d.asin)d.imageUrl=await findProductImage(d.asin,env).catch(()=>'')||'';
  const now=new Date().toISOString();
- await env.DB.prepare("INSERT INTO shop_posts (id,asin,store,url,title,price,coupon,note,image_url,condition_label,prime,caption,source,fb_post_id,posted_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET url=excluded.url,title=excluded.title,price=COALESCE(excluded.price,shop_posts.price),coupon=COALESCE(NULLIF(excluded.coupon,''),shop_posts.coupon),note=COALESCE(NULLIF(excluded.note,''),shop_posts.note),image_url=COALESCE(NULLIF(excluded.image_url,''),shop_posts.image_url),condition_label=excluded.condition_label,prime=excluded.prime,caption=excluded.caption,fb_post_id=COALESCE(excluded.fb_post_id,shop_posts.fb_post_id),posted_at=excluded.posted_at,updated_at=excluded.updated_at")
+ await env.DB.prepare("INSERT INTO shop_posts (id,asin,store,url,title,price,coupon,note,image_url,condition_label,prime,caption,source,fb_post_id,posted_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET url=excluded.url,title=excluded.title,asin=COALESCE(shop_posts.asin,excluded.asin),price=COALESCE(excluded.price,shop_posts.price),coupon=COALESCE(NULLIF(excluded.coupon,''),shop_posts.coupon),note=COALESCE(NULLIF(excluded.note,''),shop_posts.note),image_url=COALESCE(NULLIF(excluded.image_url,''),shop_posts.image_url),condition_label=excluded.condition_label,prime=excluded.prime,caption=excluded.caption,fb_post_id=COALESCE(excluded.fb_post_id,shop_posts.fb_post_id),posted_at=COALESCE(shop_posts.posted_at,excluded.posted_at),updated_at=excluded.updated_at")
   .bind(d.id,d.asin,d.store,d.url,d.title,d.price,d.couponCode,d.note,d.imageUrl||null,d.conditionLabel,d.prime?1:0,d.caption,d.source,d.fbPostId,now,now).run();
  let telegram={status:'skipped'};
  if(sendTelegram){
@@ -278,7 +304,7 @@ async function recordPosted(env,raw,{sendTelegram=true,resend=false}={}){
    }
   }
  }
- return {ok:true,id:d.id,asin:d.asin,store:d.store,imageFound:!!d.imageUrl,telegram};
+ return {ok:true,id:d.id,asin:d.asin,store:d.store,imageFound:!!d.imageUrl,alreadyPosted:!!existing,telegram};
 }
 async function listPosted(env,limit=60){
  await ensurePostedTables(env);
@@ -418,7 +444,7 @@ const j=await r.json();
 if(!r.ok){msg(j.error||'Could not save.',true);return}
 const t=j.telegram?.status;
 clearForm();
-msg('✅ Added to the follower shop.'+(t==='sent'?' ✓ Sent to Telegram.':t==='already_sent'?' (Already sent to Telegram before, not sent again.)':t==='not_configured'?' Telegram is not set up yet.':t==='failed'?' Telegram send failed: '+(j.telegram.error||''):'')+' Ready for your next deal — form cleared!',t==='failed');
+msg((j.alreadyPosted?'This deal is already in the follower shop — not added again.':'✅ Added to the follower shop.')+(t==='sent'?' ✓ Sent to Telegram.':t==='already_sent'?' Telegram was already sent earlier, not sent again.':t==='not_configured'?' Telegram is not set up yet.':t==='failed'?' Telegram send failed: '+(j.telegram.error||''):'')+' Ready for your next deal — form cleared!',t==='failed');
 el('link').focus();
 loadList()
 }finally{el('save').disabled=false}

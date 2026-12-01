@@ -245,6 +245,18 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn('loadLeads()', INDEX)
         self.assertIn("kind==='community'", INDEX)
 
+    def test_ready_to_post_hides_duplicates_and_has_sales_aholic_shortcut(self):
+        self.assertIn('function identityKeys(', INDEX)
+        self.assertIn('function scannerOrPostedKeys(', INDEX)
+        self.assertIn('function matchPosted(', INDEX)
+        self.assertIn('keys.some(k=>taken.has(k))', INDEX)
+        self.assertIn('Open Sales-Aholic Deals', INDEX)
+        self.assertIn('id="salesAholicShortcut"', INDEX)
+        self.assertIn('https://sales-aholic.com/deals', INDEX)
+        # Paste-and-submit product link box on Ready to Post cards stays available.
+        self.assertIn('data-post-link', INDEX)
+        self.assertIn('Use a different affiliate link', INDEX)
+
     def test_community_cards_show_source_and_unverified_warning(self):
         self.assertIn('post-source', INDEX)
         self.assertIn('Unverified community lead', INDEX)
@@ -269,6 +281,88 @@ class ReadyToPostRouting(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/amazon-scan.yml').read_text(encoding='utf-8')
         self.assertIn("cron: '11,41 * * * *'", workflow)
         self.assertIn('AMAZON_SCAN_REQUEST_BUDGET', workflow)
+
+
+class CrossSourceDedupe(unittest.TestCase):
+    def test_keys_cover_asin_walmart_url_and_title_price(self):
+        asin_a = {'title': 'Ninja Air Fryer 4 Quart', 'asin': 'B0G7YQGM2L', 'price': 34.99,
+                  'url': 'https://slickdeals.net/f/ninja-1', 'source': 'Slickdeals Frontpage'}
+        asin_b = {'title': 'Ninja Air Fryer 4qt', 'productUrl': 'https://www.amazon.com/dp/B0G7YQGM2L?tag=other-20',
+                  'price': 32.00, 'url': 'https://www.techbargains.com/ninja', 'source': 'TechBargains'}
+        merged = scan.merge_leads([asin_a], [asin_b])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(scan.extract_asin(merged[0].get('asin') or merged[0].get('productUrl')), 'B0G7YQGM2L')
+
+        wm_a = {'title': 'Huffy 20-Inch Kids Bike', 'url': 'https://slickdeals.net/f/bike',
+                'productUrl': 'https://www.walmart.com/ip/Huffy-Kids-Bike/123456789?athcpid=x',
+                'price': 99, 'source': 'Slickdeals Walmart', 'retailer': 'Walmart'}
+        wm_b = {'title': 'Huffy Kids Bike 20 inch', 'url': 'https://hip2save.com/huffy',
+                'productUrl': 'https://www.walmart.com/ip/123456789',
+                'price': 89, 'source': 'Hip2Save', 'retailer': 'Walmart'}
+        self.assertIn('wm:123456789', scan.lead_keys(wm_a))
+        self.assertEqual(len(scan.merge_leads([wm_a], [wm_b])), 1)
+
+        titled_a = {'title': 'Cozy Knit Throw Blanket Queen Gray', 'price': 14.50,
+                    'url': 'https://slickdeals.net/f/throw-1', 'source': 'Slickdeals Frontpage', 'retailer': 'Amazon'}
+        titled_b = {'title': 'Cozy knit throw blanket  queen   gray!!', 'price': 14.5,
+                    'url': 'https://hip2save.com/2026/throw', 'source': 'Hip2Save', 'retailer': 'Amazon'}
+        self.assertEqual(scan.title_price_key(titled_a), scan.title_price_key(titled_b))
+        self.assertEqual(len(scan.merge_leads([titled_a], [titled_b])), 1)
+
+        different_price = dict(titled_b)
+        different_price['price'] = 22
+        self.assertEqual(len(scan.merge_leads([titled_a], [different_price])), 2)
+
+    def test_search_urls_are_not_treated_as_the_same_product(self):
+        a = {'title': 'Kitchen deal one extra words', 'price': 10,
+             'url': 'https://www.amazon.com/s?k=kitchen+towels', 'retailer': 'Amazon'}
+        b = {'title': 'Other kitchen find extra words', 'price': 11,
+             'url': 'https://www.amazon.com/s?k=mixing+bowls', 'retailer': 'Amazon'}
+        self.assertFalse(set(scan.lead_keys(a)) & set(scan.lead_keys(b)))
+        self.assertEqual(len(scan.merge_leads([a], [b])), 2)
+
+
+class SalesAholicFallback(unittest.TestCase):
+    def test_challenge_page_is_detected_and_not_parsed(self):
+        challenge = b"""<!DOCTYPE html><html><head><title>Vercel Security Checkpoint</title></head>
+        <body>Enable JavaScript to continue</body></html>"""
+        self.assertTrue(scan.is_challenge_page(challenge, status=429))
+        self.assertEqual(scan.parse_html_product_leads(challenge, 'Sales-Aholic', 'https://sales-aholic.com/deals'), [])
+        self.assertFalse(scan.is_challenge_page(b'<html><title>Today\'s deals</title><body>hello</body></html>', status=200))
+
+    def test_html_deals_page_extracts_tagged_amazon_and_walmart_links(self):
+        html = """<!doctype html><html><body>
+        <a href="https://www.amazon.com/Ninja-Air-Fryer/dp/B0TESTASI1?tag=someone-20">Ninja Air Fryer 4 Quart Black</a>
+        <a href="https://www.walmart.com/ip/Huffy-Kids-Bike/555556666?athcpid=1">Huffy 20-Inch Kids Bike $99.00</a>
+        <a href="https://www.target.com/p/towels">Target towels we should skip</a>
+        </body></html>"""
+        leads = scan.parse_html_product_leads(html.encode(), 'Sales-Aholic', 'https://sales-aholic.com/deals', now='2026-11-30T00:00:00+00:00')
+        retailers = sorted(d['retailer'] for d in leads)
+        self.assertEqual(retailers, ['Amazon', 'Walmart'])
+        amazon = next(d for d in leads if d['retailer'] == 'Amazon')
+        self.assertEqual(amazon['asin'], 'B0TESTASI1')
+        self.assertIn('tag=dealstoday0b3-20', amazon['productUrl'])
+        self.assertNotIn('someone-20', amazon['productUrl'])
+        walmart = next(d for d in leads if d['retailer'] == 'Walmart')
+        self.assertIn('/ip/', walmart['productUrl'])
+        self.assertIn('555556666', walmart['productUrl'])
+        self.assertEqual(walmart['price'], 99.0)
+
+    def test_blocked_site_is_skipped_without_inventing_leads(self):
+        calls = []
+        def fake_fetch(url, user_agent, timeout=10):
+            calls.append(url)
+            body = b'<!DOCTYPE html><html><head><title>Vercel Security Checkpoint</title></head><body>Enable JavaScript to continue</body></html>'
+            return url, body, 429
+        original = scan.fetch_response
+        scan.fetch_response = fake_fetch
+        try:
+            feeds, leads = scan.read_partner_site({'name': 'Sales-Aholic', 'url': 'https://sales-aholic.com/deals'})
+        finally:
+            scan.fetch_response = original
+        self.assertEqual(feeds, [])
+        self.assertEqual(leads, [])
+        self.assertEqual(calls, ['https://sales-aholic.com/deals'])
 
 
 if __name__ == '__main__':
