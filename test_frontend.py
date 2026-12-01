@@ -148,4 +148,38 @@ class FrontendSmoke(unittest.TestCase):
         self.assertNotIn('function clearFbForm(',html)
         self.assertNotIn('data-judgment=',html)
 
+    def test_leads_tab_paste_link_syncs_with_ready_to_post(self):
+        html,el=parse('index.html')
+        self.assertIn('leaditems',el.ids)
+        self.assertIn('function productLinkBoxHtml(',html)
+        self.assertIn('function syncSavedProductLinkViews(',html)
+        self.assertIn('function applyCardProductLink(',html)
+        render=html[html.find('function renderLeads('):html.find('// Community lead photo fallback')]
+        self.assertIn('productLinkBoxHtml(',render)
+        self.assertIn('data-post-kind="community"',render)
+        self.assertIn('data-post-key=',render)
+        self.assertIn('communityDealLink(',render)
+        self.assertIn('hasExactPostLink(',render)
+        self.assertIn('readCommunityDraft(',render)
+        self.assertIn('data-lead-open',render)
+        apply=html[html.find('function applyCardProductLink('):html.find('function communityDealLink(')]
+        self.assertIn('syncSavedProductLinkViews()',apply)
+        self.assertNotIn("selectTab('posting')",apply)
+        self.assertIn('window.scrollTo(0,y)',apply)
+        sync=html[html.find('function syncSavedProductLinkViews('):html.find('function applyCardProductLink(')]
+        self.assertIn('renderPostingQueue()',sync)
+        self.assertIn('renderLeads()',sync)
+        # Saving from Leads must not wipe an existing Ready to Post caption.
+        self.assertIn('else if(draft.customCaption)patch.customCaption=replaceCaptionLink(draft.customCaption,tagged)',html)
+        self.assertIn("$('leaditems').addEventListener('click',e=>{const btn=e.target.closest('[data-post-action]')",html)
+        self.assertIn("action==='savelink'",html[html.find("$('leaditems').addEventListener('click',e=>{const btn=e.target.closest('[data-post-action]')"):])
+        self.assertIn("$('leaditems').addEventListener('keydown'",html)
+        self.assertIn("$('leaditems').addEventListener('change'",html)
+        # Ready to Post paste box remains in place.
+        self.assertIn("$('postingResults').addEventListener('click'",html)
+        self.assertIn("data-post-action=\"savelink\"",html)
+        shop,_=parse('shop.html')
+        self.assertNotIn('function applyCardProductLink(',shop)
+        self.assertNotIn('function renderLeads(',shop)
+
 if __name__=='__main__':unittest.main()

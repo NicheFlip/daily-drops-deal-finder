@@ -344,6 +344,18 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn("data-post-action=\"savelink\"", INDEX)
         self.assertIn('dailyDropsCommunityDraftsV1', INDEX)
         self.assertIn('customLink', INDEX)
+        self.assertIn('function syncSavedProductLinkViews(', INDEX)
+        self.assertIn('function renderLeads(', INDEX)
+        render=INDEX[INDEX.find('function renderLeads('):INDEX.find('// Community lead photo fallback')]
+        self.assertIn('productLinkBoxHtml(', render)
+        self.assertIn('data-post-kind="community"', render)
+        self.assertIn('data-post-key=', render)
+        self.assertIn('communityLeadKey(', render)
+        sync=INDEX[INDEX.find('function syncSavedProductLinkViews('):INDEX.find('function applyCardProductLink(')]
+        self.assertIn('renderPostingQueue()', sync)
+        self.assertIn('renderLeads()', sync)
+        apply=INDEX[INDEX.find('function applyCardProductLink('):INDEX.find('function communityDealLink(')]
+        self.assertNotIn("selectTab('posting')", apply)
 
     def test_ready_to_post_hides_duplicates_and_has_sales_aholic_shortcut(self):
         self.assertIn('function identityKeys(', INDEX)
