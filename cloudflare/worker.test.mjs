@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
 const src=readFileSync(new URL('./daily-drops-publisher-worker.js',import.meta.url),'utf8')
- +'\nexport const __t={buildTelegramCaption,recordPosted,listPosted,syncFacebook,postLinks,postCoupon,postTitle,amazonLink,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,WALMART_IMPACT,asinFromUrl,dealIdentity,dealHashtags,postedPage,cleanPosted,findExistingPosted,walmartIdFromUrl,identityUrl,titlePriceKey};';
+ +'\nexport const __t={buildTelegramCaption,recordPosted,listPosted,syncFacebook,postLinks,postCoupon,postTitle,amazonLink,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,WALMART_IMPACT,asinFromUrl,dealIdentity,dealHashtags,postedPage,cleanPosted,findExistingPosted,walmartIdFromUrl,identityUrl,titlePriceKey,dispatchGithubWorkflow,dispatchAmazonScan,dispatchCommunityScan,shouldDispatchCommunityScan};';
 const file=join(mkdtempSync(join(tmpdir(),'ddw-')),'worker.mjs');writeFileSync(file,src);
 const mod=await import(file);const worker=mod.default,T=mod.__t;
 
@@ -229,4 +229,70 @@ test('same product is not posted twice by ASIN, Walmart ID, URL, or title+price'
   const tgSends=log.filter(x=>/sendMessage|sendPhoto/.test(String(x.url)));
   assert.equal(tgSends.length,3);
   assert.ok(String(T.postedPage).includes('already in the follower shop'));
+});
+
+function githubFetch(log, {busy={}}={}){
+ return async(url,opt={})=>{
+  url=String(url);
+  log.push({url,method:opt.method||'GET',body:opt.body?JSON.parse(opt.body):null});
+  if(url.includes('/actions/workflows/')&&url.includes('/runs?')){
+   const name=(url.match(/workflows\/([^/]+)\/runs/)||[])[1];
+   const status=(url.match(/status=([^&]+)/)||[])[1];
+   const count=(busy[name]||[]).includes(status)?1:0;
+   return new Response(JSON.stringify({total_count:count}),{status:200});
+  }
+  if(url.includes('/dispatches')&&(opt.method||'GET')==='POST')return new Response(null,{status:204});
+  return new Response('{}',{status:404});
+ };
+}
+
+test('community leads dispatch only on the :11 hourly tick; Amazon still runs at :11 and :41', async()=>{
+ assert.equal(T.shouldDispatchCommunityScan({scheduledTime:Date.UTC(2026,11,1,14,11,0)}),true);
+ assert.equal(T.shouldDispatchCommunityScan({scheduledTime:Date.UTC(2026,11,1,14,41,0)}),false);
+ assert.equal(T.shouldDispatchCommunityScan({scheduledTime:'2026-12-01T08:11:00.000Z'}),true);
+ assert.equal(T.shouldDispatchCommunityScan({scheduledTime:'2026-12-01T08:41:00.000Z'}),false);
+ assert.equal(T.shouldDispatchCommunityScan({}),false);
+ assert.equal(T.shouldDispatchCommunityScan(null),false);
+
+ const log=[];const waits=[];globalThis.fetch=githubFetch(log);
+ const ctx={waitUntil(p){waits.push(p)}};
+ const e=env({GH_DISPATCH_TOKEN:'tok'});
+
+ await worker.scheduled({scheduledTime:Date.UTC(2026,11,1,14,11,7)},e,ctx);
+ await Promise.all(waits);
+ const posts11=log.filter(x=>x.method==='POST'&&x.url.includes('/dispatches'));
+ assert.equal(posts11.filter(x=>x.url.includes('/workflows/amazon-scan.yml/')).length,1);
+ assert.equal(posts11.filter(x=>x.url.includes('/workflows/scan.yml/')).length,1);
+ assert.deepEqual(posts11[0].body,{ref:'main'});
+
+ log.length=0;waits.length=0;
+ await worker.scheduled({scheduledTime:Date.UTC(2026,11,1,14,41,7)},e,ctx);
+ await Promise.all(waits);
+ const posts41=log.filter(x=>x.method==='POST'&&x.url.includes('/dispatches'));
+ assert.equal(posts41.filter(x=>x.url.includes('/workflows/amazon-scan.yml/')).length,1);
+ assert.equal(posts41.filter(x=>x.url.includes('/workflows/scan.yml/')).length,0);
+});
+
+test('community and Amazon dispatches skip independently when a matching run is already queued', async()=>{
+ const log=[];globalThis.fetch=githubFetch(log,{busy:{'scan.yml':['in_progress']}});
+ await T.dispatchAmazonScan(env({GH_DISPATCH_TOKEN:'tok'}));
+ await T.dispatchCommunityScan(env({GH_DISPATCH_TOKEN:'tok'}));
+ const posts=log.filter(x=>x.method==='POST'&&x.url.includes('/dispatches'));
+ assert.equal(posts.filter(x=>x.url.includes('/workflows/amazon-scan.yml/')).length,1);
+ assert.equal(posts.filter(x=>x.url.includes('/workflows/scan.yml/')).length,0);
+
+ log.length=0;
+ globalThis.fetch=githubFetch(log,{busy:{'amazon-scan.yml':['queued']}});
+ await T.dispatchAmazonScan(env({GH_DISPATCH_TOKEN:'tok'}));
+ await T.dispatchCommunityScan(env({GH_DISPATCH_TOKEN:'tok'}));
+ const posts2=log.filter(x=>x.method==='POST'&&x.url.includes('/dispatches'));
+ assert.equal(posts2.filter(x=>x.url.includes('/workflows/amazon-scan.yml/')).length,0);
+ assert.equal(posts2.filter(x=>x.url.includes('/workflows/scan.yml/')).length,1);
+});
+
+test('scan timers stay idle when GH_DISPATCH_TOKEN is missing', async()=>{
+ const log=[];globalThis.fetch=githubFetch(log);
+ await T.dispatchAmazonScan(env());
+ await T.dispatchCommunityScan(env());
+ assert.equal(log.length,0);
 });

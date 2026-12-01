@@ -127,12 +127,21 @@ async function ogLookup(request,u,ctx){
  if(cache&&ctx?.waitUntil)ctx.waitUntil(cache.put(cacheKey,res.clone()).catch(()=>{}));
  return res;
 }
-async function dispatchAmazonScan(env){
- const t=env.GH_DISPATCH_TOKEN;if(!t){console.log('Scan timer skipped: GH_DISPATCH_TOKEN not set');return}
+async function dispatchGithubWorkflow(env,workflow,label){
+ const t=env.GH_DISPATCH_TOKEN;if(!t){console.log(label+' skipped: GH_DISPATCH_TOKEN not set');return}
  const api='https://api.github.com/repos/NicheFlip/daily-drops-deal-finder/actions',h={authorization:'Bearer '+t,accept:'application/vnd.github+json','user-agent':'daily-drops-scan-timer','x-github-api-version':'2022-11-28'};
- for(const st of ['in_progress','queued']){const r=await fetch(api+'/workflows/amazon-scan.yml/runs?per_page=1&status='+st,{headers:h,signal:AbortSignal.timeout(10000)});if(r.ok&&((await r.json()).total_count||0)>0){console.log('Scan timer skipped: a scan is already '+st);return}}
- const r=await fetch(api+'/workflows/amazon-scan.yml/dispatches',{method:'POST',headers:{...h,'content-type':'application/json'},body:JSON.stringify({ref:'main'}),signal:AbortSignal.timeout(10000)});
- console.log(r.status===204?'Scan timer started amazon-scan.yml':'Scan timer dispatch failed: HTTP '+r.status);
+ for(const st of ['in_progress','queued']){const r=await fetch(api+'/workflows/'+workflow+'/runs?per_page=1&status='+st,{headers:h,signal:AbortSignal.timeout(10000)});if(r.ok&&((await r.json()).total_count||0)>0){console.log(label+' skipped: a scan is already '+st);return}}
+ const r=await fetch(api+'/workflows/'+workflow+'/dispatches',{method:'POST',headers:{...h,'content-type':'application/json'},body:JSON.stringify({ref:'main'}),signal:AbortSignal.timeout(10000)});
+ console.log(r.status===204?label+' started '+workflow:label+' dispatch failed: HTTP '+r.status);
+}
+async function dispatchAmazonScan(env){return dispatchGithubWorkflow(env,'amazon-scan.yml','Scan timer')}
+// Community leads: dispatch only on the :11 UTC tick so they refresh every hour
+// without overlapping the :41 Amazon-only scan, and without adding a third cron.
+async function dispatchCommunityScan(env){return dispatchGithubWorkflow(env,'scan.yml','Community leads timer')}
+function shouldDispatchCommunityScan(event){
+ const raw=event&&event.scheduledTime;
+ const d=new Date(typeof raw==='number'?raw:String(raw||''));
+ return Number.isFinite(d.getTime())&&d.getUTCMinutes()===11;
 }
 // ---- Posted deals: follower shop "Just posted on Facebook" + Telegram -------------------------
 // Any store: Amazon links keep tag=dealstoday0b3-20, Walmart/Impact and other store links pass through.
@@ -472,7 +481,7 @@ await refresh()
 };
 refresh();
 <\/script></html>`;
-export default {async scheduled(event,env,ctx){ctx.waitUntil(dispatchAmazonScan(env).catch(e=>console.error('Scan timer error',e)));ctx.waitUntil(syncFacebook(env).then(r=>{if(r.status!=='not_configured')console.log('Facebook sync',JSON.stringify(r))}).catch(e=>console.error('Facebook sync error',e&&e.name)))},
+export default {async scheduled(event,env,ctx){ctx.waitUntil(dispatchAmazonScan(env).catch(e=>console.error('Scan timer error',e)));if(shouldDispatchCommunityScan(event))ctx.waitUntil(dispatchCommunityScan(env).catch(e=>console.error('Community leads timer error',e)));ctx.waitUntil(syncFacebook(env).then(r=>{if(r.status!=='not_configured')console.log('Facebook sync',JSON.stringify(r))}).catch(e=>console.error('Facebook sync error',e&&e.name)))},
 async fetch(request,env,ctx){
  try{
   const u=new URL(request.url),path=u.pathname;

@@ -162,6 +162,7 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('hasExactPostLink(',render)
         self.assertIn('readCommunityDraft(',render)
         self.assertIn('data-lead-open',render)
+        self.assertIn("Last updated '+date(leadsUpdated)",html)
         apply=html[html.find('function applyCardProductLink('):html.find('function communityDealLink(')]
         self.assertIn('syncSavedProductLinkViews()',apply)
         self.assertNotIn("selectTab('posting')",apply)

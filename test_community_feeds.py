@@ -394,6 +394,34 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn("cron: '11,41 * * * *'", workflow)
         self.assertIn('AMAZON_SCAN_REQUEST_BUDGET', workflow)
 
+    def test_community_leads_scan_hourly_and_show_last_updated(self):
+        workflow = (ROOT / '.github/workflows/scan.yml').read_text(encoding='utf-8')
+        self.assertIn("cron: '17 * * * *'", workflow)
+        self.assertIn('workflow_dispatch:', workflow)
+        self.assertIn('group: community-leads-scan', workflow)
+        self.assertIn('cancel-in-progress: false', workflow)
+        self.assertIn('python scan.py', workflow)
+        self.assertIn('Refresh community deal leads', workflow)
+        self.assertIn('ref: main', workflow)
+        worker = (ROOT / 'cloudflare/daily-drops-publisher-worker.js').read_text(encoding='utf-8')
+        self.assertIn("dispatchGithubWorkflow(env,'scan.yml','Community leads timer')", worker)
+        self.assertIn('function shouldDispatchCommunityScan(', worker)
+        self.assertIn('d.getUTCMinutes()===11', worker)
+        self.assertIn('if(shouldDispatchCommunityScan(event))', worker)
+        # Amazon 30-minute timer stays on the existing :11/:41 Worker cron.
+        deploy = (ROOT / '.github/workflows/deploy-cloudflare-publisher.yml').read_text(encoding='utf-8')
+        self.assertIn('"11,41 * * * *"', deploy)
+        amazon = (ROOT / '.github/workflows/amazon-scan.yml').read_text(encoding='utf-8')
+        self.assertIn("cron: '11,41 * * * *'", amazon)
+        self.assertIn('AMAZON_SCAN_REQUEST_BUDGET', amazon)
+        publish = (ROOT / '.github/workflows/publish-site.yml').read_text(encoding='utf-8')
+        self.assertIn('Hourly deal lead scan', publish)
+        self.assertIn('leadsUpdated', INDEX)
+        self.assertIn("Last updated '+date(leadsUpdated)", INDEX)
+        load = INDEX[INDEX.find('async function loadLeads('):INDEX.find('function leadAsin(')]
+        self.assertIn("payload.updated", load)
+
+
 
 class CrossSourceDedupe(unittest.TestCase):
     def test_keys_cover_asin_walmart_url_and_title_price(self):

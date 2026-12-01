@@ -13,7 +13,7 @@ on:
       - '.github/workflows/publish-site.yml'
   workflow_dispatch:
   workflow_run:
-    workflows: ['Amazon automated deal research', 'Impact deal research scanner', 'Walmart research scanner']
+    workflows: ['Amazon automated deal research', 'Impact deal research scanner', 'Walmart research scanner', 'Hourly deal lead scan']
     types: [completed]
 permissions:
   contents: read
