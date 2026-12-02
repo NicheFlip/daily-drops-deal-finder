@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-02T12:41:13.997442+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-02T13:11:14.801644+00:00",
+  "candidates": [
+    {
+      "asin": "B008AXURAW",
+      "title": "Fossil Men's Watch, Grant Quartz Chronograph Watch",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B008AXURAW",
+      "imageUrl": "https://m.media-amazon.com/images/I/41o31kUYVML._SL160_.jpg",
+      "price": 107.1,
+      "referencePrice": 180.0,
+      "discountPercent": 41,
+      "dealScore": 1,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 108.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T13:11:14.801644+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
