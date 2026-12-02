@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-02T09:11:14.897804+00:00",
-  "changes": [
-    {
-      "asin": "B0HL8NDK3X",
-      "title": "Outdoor Bluetooth Speaker, IPX7 Waterproof, 90W Peak, 32H, Matte black | Floating Design, deep bass, TWS stereo, portable handle, rugged build for pool days, beach trips, kayaking,",
-      "previousObservedPrice": 138.99,
-      "currentObservedPrice": 99.99,
-      "dropPercent": 28.1,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-02T09:11:14.897804+00:00",
-      "url": "https://www.amazon.com/dp/B0HL8NDK3X",
-      "seller": "HOUL ZALLEE",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-02T09:41:14.888109+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
