@@ -1,20 +1,50 @@
 {
-  "updated": "2026-12-02T01:41:13.550659+00:00",
+  "updated": "2026-12-02T02:11:16.815578+00:00",
   "changes": [
     {
-      "asin": "B00SNPCSUY",
-      "title": "CeraVe Night Cream, Facial Moisturizer with Peptides & Niacinamide, 1.7oz | Anti-aging Face Cream, Skin Care with Hyaluronic Acid, Face & Neck Cream for Men & Women, Daily Face Moi",
-      "previousObservedPrice": 15.39,
-      "currentObservedPrice": 13.27,
-      "dropPercent": 13.8,
+      "asin": "B07NXRRM1J",
+      "title": "Amazon Saver House Blend Medium Roast Coffee Pods 100 CT (Previously Happy Belly)",
+      "previousObservedPrice": 30.98,
+      "currentObservedPrice": 18.23,
+      "dropPercent": 41.2,
       "newObservedLow": true,
-      "checkedAt": "2026-12-02T01:41:13.550659+00:00",
-      "url": "https://www.amazon.com/dp/B00SNPCSUY",
+      "checkedAt": "2026-12-02T02:11:16.815578+00:00",
+      "url": "https://www.amazon.com/dp/B07NXRRM1J",
+      "seller": "Amazon Resale",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
+    {
+      "asin": "B002OED6I8",
+      "title": "KidKraft Annabelle Wooden Dollhouse with Elevator, Balcony and 17 Accessories, Gift for Ages 3+",
+      "previousObservedPrice": 109.99,
+      "currentObservedPrice": 79.99,
+      "dropPercent": 27.3,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-02T02:11:16.815578+00:00",
+      "url": "https://www.amazon.com/dp/B002OED6I8",
       "seller": "Amazon.com",
       "soldByAmazon": true,
       "isPrime": true,
       "freeShipping": true,
       "shippingStatus": "amazon"
+    },
+    {
+      "asin": "B0HGYCQHVB",
+      "title": "Jasion RetroVolt Electric Bike, 70-Mile Range, 2000W Peak, Fat Tire | 48V 15Ah Removable Battery, 30MPH E bike, 5 Riding Modes, 7-Speed, Full Suspension, IPX6, for Commuters, Beach",
+      "previousObservedPrice": 569.99,
+      "currentObservedPrice": 539.99,
+      "dropPercent": 5.3,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T02:11:16.815578+00:00",
+      "url": "https://www.amazon.com/dp/B0HGYCQHVB",
+      "seller": "Jasion Ebike",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
