@@ -214,12 +214,16 @@ class FeedConfig(unittest.TestCase):
         names = [f['name'] for f in FEEDS['feeds']]
         for name in (
             'Slickdeals Frontpage', 'Slickdeals Popular', 'Slickdeals Amazon', 'Slickdeals Walmart',
-            'DealNews', 'DealNews Amazon', 'Hip2Save', 'Passionate Penny Pincher',
+            'Hip2Save', 'Passionate Penny Pincher',
             "Ben's Bargains", 'TechBargains',
         ):
             self.assertIn(name, names)
+        self.assertNotIn('DealNews', names)
+        self.assertNotIn('DealNews Amazon', names)
         for feed in FEEDS['feeds']:
             self.assertTrue(feed['url'].startswith('https://'))
+            self.assertNotIn('dealnews.com', feed['url'].lower())
+            self.assertNotIn('dealnews', feed['name'].lower())
         site_names = [s['name'] for s in FEEDS['sites']]
         self.assertIn('Sales-Aholic', site_names)
         self.assertIn('Heavenly Steals', site_names)
@@ -318,9 +322,18 @@ class ExactProductLinkExtraction(unittest.TestCase):
 
 
 class ReadyToPostRouting(unittest.TestCase):
-    def test_dashboard_auto_loads_community_into_ready_to_post(self):
+    def test_dashboard_only_promotes_saved_community_leads_to_ready_to_post(self):
         self.assertIn('function communityPostingItems()', INDEX)
-        self.assertIn("retailer!=='Amazon'&&retailer!=='Walmart'", INDEX)
+        posting = INDEX[INDEX.find('function communityPostingItems()'):INDEX.find('function renderPostingQueue()')]
+        self.assertIn('readCommunityDraft(key)', posting)
+        self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue", posting)
+        self.assertNotIn('Community finds appear here automatically', INDEX)
+        self.assertNotIn('land here automatically', INDEX)
+        self.assertNotIn('already in this list', INDEX)
+        self.assertNotIn('They also appear automatically in Ready to Post', INDEX)
+        self.assertIn('you saved a product link for on the Leads tab', INDEX)
+        self.assertIn('Link saved — added to Ready to Post', INDEX)
+        self.assertIn('Saved & sent to Ready to Post', INDEX)
         self.assertIn('function passCommunityLead(', INDEX)
         self.assertIn('data/deals.json', INDEX)
         self.assertIn('data-post-kind="\'+esc(kind)+\'"', INDEX)
@@ -373,8 +386,9 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn('post-source', INDEX)
         self.assertIn('Unverified community lead', INDEX)
         self.assertIn('Spotted on ', INDEX)
-        # New sources appear as operator shortcuts too.
-        self.assertIn('https://www.dealnews.com/', INDEX)
+        # Active sources appear as operator shortcuts; DealNews is retired.
+        self.assertNotIn('https://www.dealnews.com/', INDEX)
+        self.assertNotIn('dealnews.com', INDEX.lower())
         self.assertIn('https://hip2save.com/', INDEX)
         self.assertIn('https://www.bensbargains.com/', INDEX)
         self.assertIn('https://www.techbargains.com/', INDEX)
@@ -420,6 +434,72 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn("Last updated '+date(leadsUpdated)", INDEX)
         load = INDEX[INDEX.find('async function loadLeads('):INDEX.find('function leadAsin(')]
         self.assertIn("payload.updated", load)
+
+
+    def test_dealnews_is_removed_from_feeds_and_existing_leads(self):
+        names = [f['name'] for f in FEEDS['feeds']]
+        self.assertNotIn('DealNews', names)
+        self.assertNotIn('DealNews Amazon', names)
+        self.assertTrue(scan.is_blocked_community_lead({
+            'title': 'Canon EOS Rebel T7',
+            'source': 'DealNews',
+            'url': 'https://www.dealnews.com/products/Canon-Inc/Canon-EOS-Rebel-T7-DSLR-Camera-w-2-Lenses/81247.html',
+        }))
+        self.assertTrue(scan.is_blocked_community_lead({
+            'title': 'Amazon gadget',
+            'source': 'DealNews Amazon',
+            'url': 'https://www.dealnews.com/c168/Amazon/gadget.html',
+        }))
+        self.assertTrue(scan.is_blocked_community_feed({
+            'name': 'DealNews', 'url': 'https://www.dealnews.com/?rss=1'
+        }))
+        self.assertFalse(scan.is_blocked_community_lead({
+            'title': 'Ninja Air Fryer',
+            'source': 'TechBargains',
+            'url': 'https://www.techbargains.com/ninja',
+            'productUrl': 'https://www.amazon.com/dp/B0G7YQGM2L?tag=dealstoday0b3-20',
+        }))
+        previous = [{
+            'title': 'Canon EOS Rebel T7 DSLR Camera w 2 Lenses',
+            'source': 'DealNews',
+            'url': 'https://www.dealnews.com/products/Canon-Inc/Canon-EOS-Rebel-T7-DSLR-Camera-w-2-Lenses/81247.html',
+            'retailer': 'Amazon',
+            'price': 399,
+        }]
+        incoming = scan.parse_feed_items(TECH_XML.encode(), 'TechBargains')
+        merged = scan.merge_leads(previous, incoming)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]['source'], 'TechBargains')
+        self.assertFalse(any(scan.is_blocked_community_lead(d) for d in merged))
+        # Live published leads must already be free of DealNews.
+        payload = json.loads((ROOT / 'data' / 'deals.json').read_text())
+        deals = payload.get('deals') or []
+        self.assertTrue(deals)
+        self.assertEqual([d for d in deals if scan.is_blocked_community_lead(d)], [])
+        blob = json.dumps(payload).lower()
+        self.assertNotIn('dealnews.com', blob)
+        self.assertNotIn('"dealnews"', blob)
+
+    def test_leads_tab_save_is_the_ready_to_post_handoff(self):
+        apply = INDEX[INDEX.find('function applyCardProductLink('):INDEX.find('function communityDealLink(')]
+        self.assertIn("fromLeads=!!card.closest('#panel-leads,#leaditems')", apply)
+        self.assertIn('Link saved — added to Ready to Post', apply)
+        self.assertIn('Saved & sent to Ready to Post', apply)
+        self.assertIn('showMovedToast(', apply)
+        self.assertNotIn("selectTab('posting')", apply)
+        self.assertIn('onUndo', apply)
+        self.assertIn('delete drafts[key].customLink', apply)
+        render = INDEX[INDEX.find('function renderLeads('):INDEX.find('// Community lead photo fallback')]
+        self.assertIn('leadsTab:true', render)
+        self.assertIn('exact:!!savedLink', render)
+        self.assertIn('Paste an exact product link and tap Save link to add it to Ready to Post', render)
+        self.assertIn('function productLinkBoxHtml(', INDEX)
+        box = INDEX[INDEX.find('function productLinkBoxHtml('):INDEX.find('function syncSavedProductLinkViews(')]
+        self.assertIn('Saved & sent to Ready to Post', box)
+        self.assertIn('Saving a link adds this deal to Ready to Post', box)
+        self.assertIn('wmt.co', box)
+        self.assertIn('a.co', box)
+
 
 
 

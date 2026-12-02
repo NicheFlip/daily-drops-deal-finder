@@ -17,14 +17,6 @@
       "url": "https://slickdeals.net/newsearch.php?q=walmart&rss=1&searcharea=deals"
     },
     {
-      "name": "DealNews",
-      "url": "https://www.dealnews.com/?rss=1"
-    },
-    {
-      "name": "DealNews Amazon",
-      "url": "https://www.dealnews.com/c168/Amazon/?rss=1"
-    },
-    {
       "name": "Hip2Save",
       "url": "https://hip2save.com/feed/"
     },

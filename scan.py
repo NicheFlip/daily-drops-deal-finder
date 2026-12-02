@@ -71,9 +71,11 @@ REDIRECT_KEYS = {
     'merchanturl', 'producturl', 'rurl', 'href',
 }
 DEAL_PAGE_HOSTS = (
-    'slickdeals.net', 'dealnews.com', 'hip2save.com',
+    'slickdeals.net', 'hip2save.com',
     'passionatepennypincher.com', 'bensbargains.com', 'techbargains.com',
 )
+BLOCKED_COMMUNITY_SOURCES = frozenset({'DealNews', 'DealNews Amazon'})
+BLOCKED_COMMUNITY_HOSTS = ('dealnews.com',)
 SHORT_AMAZON_HOSTS = ('amzn.to', 'a.co', 'link.amazon')
 
 
@@ -857,12 +859,45 @@ def richness(deal):
     )
 
 
+
+def _community_host(url):
+    try:
+        host = (urlparse(str(url or '')).hostname or '').lower()
+    except Exception:
+        return ''
+    return host[4:] if host.startswith('www.') else host
+
+
+def is_blocked_community_lead(deal):
+    """Drop DealNews and any other retired community sources."""
+    deal = deal or {}
+    source = str(deal.get('source') or '').strip()
+    if source in BLOCKED_COMMUNITY_SOURCES or source.startswith('DealNews'):
+        return True
+    for raw in (deal.get('url'), deal.get('productUrl'), deal.get('link')):
+        host = _community_host(raw)
+        if any(host == blocked or host.endswith('.' + blocked) for blocked in BLOCKED_COMMUNITY_HOSTS):
+            return True
+    return False
+
+
+def is_blocked_community_feed(feed):
+    feed = feed or {}
+    name = str(feed.get('name') or '').strip()
+    if name in BLOCKED_COMMUNITY_SOURCES or name.startswith('DealNews'):
+        return True
+    host = _community_host(feed.get('url'))
+    return any(host == blocked or host.endswith('.' + blocked) for blocked in BLOCKED_COMMUNITY_HOSTS)
+
+
 def merge_leads(previous, incoming):
     """Dedupe by ASIN, Walmart ID, canonical URL, then title+price. Keep the richer record."""
     by_key = {}
     order = []
 
     def add(deal):
+        if is_blocked_community_lead(deal):
+            return
         keys = lead_keys(deal) or ['url:' + str(deal.get('url') or deal.get('title'))]
         existing = None
         existing_key = None
@@ -1134,7 +1169,11 @@ def run_scan(root=None):
     root = pathlib.Path(root or ROOT)
     config = json.loads((root / 'feeds.json').read_text())
     out = root / 'data' / 'deals.json'
-    previous = [apply_product_fields(d) for d in (json.loads(out.read_text()).get('deals', []) if out.exists() else [])]
+    previous = [
+        apply_product_fields(d)
+        for d in (json.loads(out.read_text()).get('deals', []) if out.exists() else [])
+        if not is_blocked_community_lead(d)
+    ]
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     site_names = {site['name'] for site in config.get('sites', [])}
     incoming = []
@@ -1145,6 +1184,9 @@ def run_scan(root=None):
         incoming.extend(html_leads)
     for feed in list(config.get('feeds', [])) + extra_feeds:
         url = feed.get('url', '')
+        if is_blocked_community_feed(feed):
+            print('Feed skipped (removed source):', feed.get('name'))
+            continue
         if urlparse(url).scheme != 'https':
             continue
         try:
@@ -1156,7 +1198,11 @@ def run_scan(root=None):
             print('Feed unavailable:', feed['name'], type(exc).__name__, str(exc)[:120])
     merged = [apply_product_fields(d) for d in merge_leads(previous, incoming)]
     merged = resolve_community_product_links(merged)
-    result = [apply_product_fields(d) for d in sorted(merged, key=lambda d: d.get('lastSeen') or '', reverse=True)[:MAX_LEADS]]
+    result = [
+        apply_product_fields(d)
+        for d in sorted(merged, key=lambda d: d.get('lastSeen') or '', reverse=True)
+        if not is_blocked_community_lead(d)
+    ][:MAX_LEADS]
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({'updated': now, 'deals': result}, indent=2) + '\n')
     exact = sum(1 for d in result if d.get('hasExactLink'))
