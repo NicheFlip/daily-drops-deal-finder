@@ -1,5 +1,36 @@
 {
-  "updated": "2026-12-02T20:41:17.789466+00:00",
-  "changes": [],
+  "updated": "2026-12-02T21:11:16.027918+00:00",
+  "changes": [
+    {
+      "asin": "B000S5S1AI",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
+      "previousObservedPrice": 5.29,
+      "currentObservedPrice": 2.11,
+      "dropPercent": 60.1,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T21:11:16.027918+00:00",
+      "url": "https://www.amazon.com/dp/B000S5S1AI",
+      "seller": "SICOL PLUS\u00ae",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00T7PDB3C",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
+      "previousObservedPrice": 4.99,
+      "currentObservedPrice": 2.11,
+      "dropPercent": 57.7,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T21:11:16.027918+00:00",
+      "url": "https://www.amazon.com/dp/B00T7PDB3C",
+      "seller": "SICOL PLUS\u00ae",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
