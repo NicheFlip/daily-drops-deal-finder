@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-02T10:41:16.883308+00:00",
-  "candidates": [
-    {
-      "asin": "B01MR34D28",
-      "title": "RockDove Men's Original Two-Tone Memory Foam Slipper, 11-12, Dark Grey/Blue | Slip-on, Indoor/Outdoor, Non-Slip, Machine Washable, Lightweight, Skin-Friendly, Gift-Ready",
-      "category": "Fashion",
-      "url": "https://www.amazon.com/dp/B01MR34D28",
-      "imageUrl": "https://m.media-amazon.com/images/I/516z1N7fwRL._SL160_.jpg",
-      "price": 15.99,
-      "referencePrice": 35.0,
-      "discountPercent": 54,
-      "dealScore": 14,
-      "everydayEssential": false,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 16.99,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-02T10:41:16.883308+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "Simple Bare Necessities",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-02T11:11:15.948609+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
