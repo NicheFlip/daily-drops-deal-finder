@@ -190,4 +190,61 @@ class FrontendSmoke(unittest.TestCase):
         self.assertNotIn('function applyCardProductLink(',shop)
         self.assertNotIn('function renderLeads(',shop)
 
+    def test_post_everywhere_and_compact_cards(self):
+        html,el=parse('index.html')
+        card=html[html.find('function postingCardHtml('):html.find('function renderPostingQueue(')]
+        self.assertIn('data-post-action="everywhere"',card)
+        self.assertIn('Post everywhere',card)
+        for action in ('caption','posted','remove','comment'):
+            self.assertIn('data-post-action="'+action+'"',card)
+        self.assertIn('post-actions2',card)
+        self.assertIn('data-posted-slot',card)
+        self.assertIn('✓ Posted',html)
+        handler=html[html.find("if(btn.dataset.postAction==='everywhere')"):html.find("if(btn.dataset.postAction==='posted')")]
+        self.assertIn('copyText(',handler)            # copies the caption
+        self.assertIn('window.open(',handler)         # opens the private confirm page
+        self.assertIn('postedPageUrl(',handler)
+        self.assertIn('setLocallyPosted(kind,key,true)',handler)
+        self.assertIn('Caption copied & shop page opened — paste to Facebook!',handler)
+        self.assertNotIn('api.telegram.org',html)
+        box=html[html.find('function productLinkBoxHtml('):html.find('function syncSavedProductLinkViews(')]
+        self.assertIn("'Direct link'",box);self.assertIn('Saved & sent to Ready to Post',box)            # compact badge when a direct link exists
+        self.assertIn('data-post-action="changelink"',box)
+        self.assertIn('Paste exact Amazon or Walmart link',box)  # full box only when needed
+
+    def test_ready_to_post_coupon_tap_to_copy(self):
+        html,_=parse('index.html')
+        self.assertIn('function couponCopyHtml(',html)
+        self.assertIn('✂ Tap to copy code',html)
+        self.assertIn('data-post-action="copycoupon"',html)
+        self.assertIn("data-coupon-slot",html)
+        self.assertIn("postAction==='copycoupon'",html)
+        shop,_=parse('shop.html')
+        self.assertIn('✂ Tap to copy code',shop)
+        self.assertIn('Copy blocked',shop)
+
+    def test_new_last_hour_and_watch_first_on_deals_and_leads(self):
+        html,el=parse('index.html')
+        for name in ('newHourDeals','newHourLeads'):
+            self.assertIn(name,el.ids)
+        self.assertIn('New (last hour)',html)
+        self.assertIn('function isNewLastHour(',html)
+        self.assertIn("'firstSeenAt'",html);self.assertIn("'firstSeen'",html)
+        render=html[html.find('function render(){'):html.find('$(\'sort\').addEventListener')]
+        self.assertIn('isNewLastHour(d,nowMs)',render)
+        self.assertIn('watchFirst(filtered,watchReason)',render)
+        self.assertIn('data-new-hour-off',render)
+        self.assertIn('Nothing new in the last hour',render)
+        leads=html[html.find('function renderLeads('):html.find('// Community lead photo fallback')]
+        self.assertIn('isNewLastHour(d,nowMs)',leads)
+        self.assertIn('watchFirst(',leads)
+        self.assertIn('leadWatchReason',leads)
+        self.assertIn('👁 Watched',leads)
+        self.assertIn('Nothing new in the last hour',leads)
+        self.assertIn('data-new-hour-off',leads)
+        # earlier rules stay: leads only reach Ready to Post after a link is saved; DealNews stays out
+        posting=html[html.find('function communityPostingItems()'):html.find('function renderPostingQueue()')]
+        self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
+        self.assertNotIn('dealnews.com',html)
+
 if __name__=='__main__':unittest.main()
