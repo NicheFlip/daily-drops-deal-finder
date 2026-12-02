@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-02T14:11:14.848074+00:00",
+  "updated": "2026-12-02T14:41:15.009518+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0FRCVSYLF",
+      "title": "Nike Everyday Plus Ankle (6 Pairs), Multi-Color, Large",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0FRCVSYLF",
+      "imageUrl": "https://m.media-amazon.com/images/I/31PADuQgFPL._SL160_.jpg",
+      "price": 18.0,
+      "referencePrice": 30.0,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T14:41:15.009518+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HFW1LW7B",
       "title": "Air Purifiers for Home Large Room, 2 HEPA Filters Included, Covers Up to 2,390 Sq Ft in 1 Hour, Washable Pre-Filter, Auto & Sleep Mode, Air Cleaner for Pet Hair, Dust, Smoke, Odor,",
