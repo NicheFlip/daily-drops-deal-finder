@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-02T05:41:14.900237+00:00",
+  "updated": "2026-12-02T06:11:14.377059+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0DPGMK5SJ",
+      "title": "Nike Men's Club Full-Zip Fleece Hoodie, Dark Grey Heather/Light Smoke Grey/White, Large",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0DPGMK5SJ",
+      "imageUrl": "https://m.media-amazon.com/images/I/415NugOGmbL._SL160_.jpg",
+      "price": 45.0,
+      "referencePrice": 75.0,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T06:11:14.377059+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B092LL4FXX",
       "title": "Freeman 14 Piece Love To Mask Variety Pack, Face Masks | Clear and hydrate skin, skin care kit with clay mask for face, self care kit, bonus headband and skin buffer",
