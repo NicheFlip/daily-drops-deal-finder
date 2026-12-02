@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-02T07:11:13.882779+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-02T07:41:14.577403+00:00",
+  "candidates": [
+    {
+      "asin": "B07BKLHKD9",
+      "title": "Samsonite Freeform Hardside Carry-On Luggage with Spinner Wheels - Hardshell Suitcase - TSA, Airline-Approved - Expandable Hard Shell, Smooth Rolling Wheels for Lightweight Travel ",
+      "category": "Luggage",
+      "url": "https://www.amazon.com/dp/B07BKLHKD9",
+      "imageUrl": "https://m.media-amazon.com/images/I/41sibUsELkL._SL160_.jpg",
+      "price": 123.5,
+      "referencePrice": 219.99,
+      "discountPercent": 44,
+      "dealScore": 4,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 124.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T07:41:14.577403+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "bagdUp",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
