@@ -1,36 +1,5 @@
 {
-  "updated": "2026-12-02T21:41:16.336103+00:00",
-  "changes": [
-    {
-      "asin": "B07MFMWFYL",
-      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Rain Water Scent, 33 Fl Oz Bottle | Hand Soaps, Liquid Hand Soaps, Hand Soap Refills, Scented Hand Soaps, Meyer's 11216 Hand Soap Refill, L",
-      "previousObservedPrice": 8.78,
-      "currentObservedPrice": 5.08,
-      "dropPercent": 42.1,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-02T21:41:16.336103+00:00",
-      "url": "https://www.amazon.com/dp/B07MFMWFYL",
-      "seller": "Skyline Merchants LLC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B0CN7RT73S",
-      "title": "ARM & HAMMER Plus TheraBreath Toothpaste, Icy Mint, 5.5 oz, 2-Pack | Whitening, Anticavity Fluoride, Toothpaste For Bad Breath",
-      "previousObservedPrice": 6.75,
-      "currentObservedPrice": 4.09,
-      "dropPercent": 39.4,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-02T21:41:16.336103+00:00",
-      "url": "https://www.amazon.com/dp/B0CN7RT73S",
-      "seller": "Skyline Merchants LLC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-02T22:11:14.565029+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
