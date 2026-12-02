@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-02T15:41:15.385590+00:00",
+  "updated": "2026-12-02T16:11:19.008859+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0G5BMPN6K",
+      "title": "HEYDUDE Men's Bradley II Classic Boot, Chocolate Torte/Multi Size 13 | Elastic Laces With Lace Keeper, Removable Foam Insole, Plaid Inner Lining, Durable Rubber Traction Outsole, E",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0G5BMPN6K",
+      "imageUrl": "https://m.media-amazon.com/images/I/31i3JdBy2vL._SL160_.jpg",
+      "price": 56.99,
+      "referencePrice": 94.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T16:11:19.008859+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Hey Dude Official",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0F9B48Q1B",
       "title": "Instant Pot 4Qt VORTEX 6-in-1 Mini Air Fryer, Custom Program Options, Air Fry, Broil, Roast, Dehydrate, Bake, Reheat, Rosewater, 4 Quarts",
