@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-02T08:11:14.930393+00:00",
-  "candidates": [
-    {
-      "asin": "B0B7JGC67R",
-      "title": "Lifewit 80L Large Laundry Baskets, Laundry Hampers Bags, 2 Pack, Grey | Freestanding, Waterproof, Collapsible Clothes Hamper with Reinforced Handles for Dorm, Laundry Room, Bedroom",
-      "category": "HomeAndKitchen",
-      "url": "https://www.amazon.com/dp/B0B7JGC67R",
-      "imageUrl": "https://m.media-amazon.com/images/I/51ArGXhiuCL._SL160_.jpg",
-      "price": 11.98,
-      "referencePrice": 19.99,
-      "discountPercent": 40,
-      "dealScore": 30,
-      "everydayEssential": true,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 11.99,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-02T08:11:14.930393+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "Lifewit Home US",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-02T08:41:33.741229+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
