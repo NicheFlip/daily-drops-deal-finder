@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-02T01:11:14.989519+00:00",
-  "changes": [],
+  "updated": "2026-12-02T01:41:13.550659+00:00",
+  "changes": [
+    {
+      "asin": "B00SNPCSUY",
+      "title": "CeraVe Night Cream, Facial Moisturizer with Peptides & Niacinamide, 1.7oz | Anti-aging Face Cream, Skin Care with Hyaluronic Acid, Face & Neck Cream for Men & Women, Daily Face Moi",
+      "previousObservedPrice": 15.39,
+      "currentObservedPrice": 13.27,
+      "dropPercent": 13.8,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-02T01:41:13.550659+00:00",
+      "url": "https://www.amazon.com/dp/B00SNPCSUY",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
