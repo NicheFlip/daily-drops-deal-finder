@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-02T04:41:14.860708+00:00",
+  "updated": "2026-12-02T05:11:13.210541+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0F134DWPL",
+      "title": "Nike Men's Uplift SC Shoes, Anthracite/Black-Black, 11.5",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0F134DWPL",
+      "imageUrl": "https://m.media-amazon.com/images/I/21dQtalg69L._SL160_.jpg",
+      "price": 42.0,
+      "referencePrice": 70.0,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T05:11:13.210541+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0B2NV9T3P",
       "title": "Merach Exercise Bike, Magnetic Stationary Bike with 15.6\"HD Screen, Low Noise Indoor Cycling Bike with 300lbs Weight Capacity, Comfortable Bike Seat, Tablet Mount and Fitness Cours",
