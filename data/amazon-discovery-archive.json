@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-02T18:11:17.748610+00:00",
+  "updated": "2026-12-02T18:25:21.887018+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09CV3QGF2",
+      "title": "iRobot Authentic Replacement Parts - Replenishment Kit for Roomba e, i, and j Series and Roomba Combo i5 and j5 Series, Not Compatible with Combo j7+ or Combo j9+",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B09CV3QGF2",
+      "imageUrl": "https://m.media-amazon.com/images/I/31VQqEzbeJL._SL160_.jpg",
+      "price": 34.99,
+      "referencePrice": 66.99,
+      "discountPercent": 48,
+      "dealScore": 8,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T18:25:21.887018+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B09XCSQD5N",
       "title": "Under Armour Men's Charged Assert 10 Shoes, (001) Black/Black/White, 9.5",
