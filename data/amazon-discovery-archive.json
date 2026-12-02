@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-02T09:41:14.888109+00:00",
+  "updated": "2026-12-02T10:11:14.567928+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B07G98K53J",
+      "title": "CS CELERSPORT Cushion No Show Tab Athletic Running Socks for Men and Women (6 Pairs),Small, White",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B07G98K53J",
+      "imageUrl": "https://m.media-amazon.com/images/I/41OXSLOaW8L._SL160_.jpg",
+      "price": 14.99,
+      "referencePrice": 24.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-02T10:11:14.567928+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "CelerSport",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0CHJKQD1V",
       "title": "LN LENQIN Mens Watches Stainless Steel Waterproof Watch for Men | Analog Quartz Watch for Men with Date Luminous Fashion Mens Wrist watch",
