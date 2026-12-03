@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-03T08:11:19.536784+00:00",
-  "changes": [],
+  "updated": "2026-12-03T08:41:13.514885+00:00",
+  "changes": [
+    {
+      "asin": "B0BN79JWGF",
+      "title": "SCODI Men's Flannel Shirt Jacket Fleece Sherpa Lined Plaid Zip Up Hoodies | Machine Wash, 4 Pockets, Big and Tall, Vintage, Classic, Stylish, Casual, Heavyweight Sweatshirt, Winter",
+      "previousObservedPrice": 45.99,
+      "currentObservedPrice": 39.98,
+      "dropPercent": 13.1,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-03T08:41:13.514885+00:00",
+      "url": "https://www.amazon.com/dp/B0BN79JWGF",
+      "seller": "weiweier",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
