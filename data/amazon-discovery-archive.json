@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T17:11:20.021349+00:00",
+  "updated": "2026-12-03T17:41:14.785628+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0G42T799B",
+      "title": "Mattel Disney Descendants: Wicked Wonderland Fashion Doll & Accessory, Princess Chloe Charming, Daughter of Cinderella with Movie-Inspired Clothing",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0G42T799B",
+      "imageUrl": "https://m.media-amazon.com/images/I/41hdbC9Cf5L._SL160_.jpg",
+      "price": 13.19,
+      "referencePrice": 26.99,
+      "discountPercent": 51,
+      "dealScore": 11,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T17:41:14.785628+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B00261ZYB6",
       "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Geranium Scent, 33 Fl Oz Bottle",
