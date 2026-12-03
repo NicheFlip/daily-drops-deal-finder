@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-03T09:11:21.415257+00:00",
-  "changes": [
-    {
-      "asin": "B0F3DQZ193",
-      "title": "Yankee Candle Christmas Cookie Scented Candle, 22oz Large Jar | Up to 150 Hour Burn Time, Room Filling Fragrance, Long-Lasting Scent, Premium Plant Wax Blend, Consistent Burn, Gift",
-      "previousObservedPrice": 14.99,
-      "currentObservedPrice": 14.0,
-      "dropPercent": 6.6,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-03T09:11:21.415257+00:00",
-      "url": "https://www.amazon.com/dp/B0F3DQZ193",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-03T09:41:14.983008+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
