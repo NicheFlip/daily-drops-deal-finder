@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T00:11:14.147531+00:00",
+  "updated": "2026-12-03T00:41:14.480304+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0G3QVJFJN",
+      "title": "Philips Sonicare 6700 Rechargeable Electric Toothbrush, 3 Brush Head | 1000% More Plaque Removal\u00b9, Visual Pressure Sensor, 9 Brush Settings, App Connected, 21-Day Battery, Travel C",
+      "category": "HealthPersonalCare",
+      "url": "https://www.amazon.com/dp/B0G3QVJFJN",
+      "imageUrl": "https://m.media-amazon.com/images/I/41IouGR6H+L._SL160_.jpg",
+      "price": 89.96,
+      "referencePrice": 169.99,
+      "discountPercent": 47,
+      "dealScore": 7,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T00:41:14.480304+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HQRMJ1GK",
       "title": "Remote Control Car, 360\u00b0 Double-Sided Stunt RC Car, Christmas Gift for Kids | All-Terrain RC Car, One-Click Demo, LED Lights, 2 Rechargeable Batteries, Up to 50 Min Playtime, Solid",
