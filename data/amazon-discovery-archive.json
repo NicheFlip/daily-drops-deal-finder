@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T07:41:14.510241+00:00",
+  "updated": "2026-12-03T08:11:19.536784+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B07R5S96P2",
+      "title": "Lint Rollers for Pet Hair, White, Sticky Remover for Couch, Clothes, Furniture and Carpet, Dog and Cat Fur Remover, Animal Fuzz, 5 Large Sticky Rollers",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B07R5S96P2",
+      "imageUrl": "https://m.media-amazon.com/images/I/51fCdtD6zkL._SL160_.jpg",
+      "price": 8.49,
+      "referencePrice": 15.99,
+      "discountPercent": 47,
+      "dealScore": 7,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T08:11:19.536784+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Polardo",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0DQ18BGRG",
       "title": "LILLYDOO Large Baby Wipes, 99% Water, Unscented, 4 Packs x 72 (288 Wipes) | Plastic-Free, Compostable, Plant-Based, Non-Toxic, Hypoallergenic, Sensitive & Clean, Gentle, Vegan, Ecz",
