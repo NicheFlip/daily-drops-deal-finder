@@ -1,5 +1,66 @@
 {
-  "updated": "2026-12-03T14:11:15.415804+00:00",
-  "changes": [],
+  "updated": "2026-12-03T14:41:15.264406+00:00",
+  "changes": [
+    {
+      "asin": "B07MG5YJLT",
+      "title": "Mrs. Meyer's Clean Day, Hand Soap, Rain Water Scent, 12.5 Fl Oz",
+      "previousObservedPrice": 4.25,
+      "currentObservedPrice": 1.5,
+      "dropPercent": 64.7,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T14:41:15.264406+00:00",
+      "url": "https://www.amazon.com/dp/B07MG5YJLT",
+      "seller": "BR_Med",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B01N1N6FMZ",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Hand Soap, Lavender, 12.5 fl oz, 3 Pack | Moisturizing Liquid Hand Soap, Softens and Cleans Hands, Cruelty Free, Made with Essential Oils, Olive Oil, ",
+      "previousObservedPrice": 12.75,
+      "currentObservedPrice": 8.1,
+      "dropPercent": 36.5,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T14:41:15.264406+00:00",
+      "url": "https://www.amazon.com/dp/B01N1N6FMZ",
+      "seller": "BR_Med",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00NU9MJYS",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Hand Soap, Lemon Verbena, 12.5 fl oz, 3 Pack | Moisturizing Liquid Hand Soap, Softens and Cleans Hands, Cruelty Free, Made with Essential Oils, Olive ",
+      "previousObservedPrice": 14.28,
+      "currentObservedPrice": 10.2,
+      "dropPercent": 28.6,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T14:41:15.264406+00:00",
+      "url": "https://www.amazon.com/dp/B00NU9MJYS",
+      "seller": "BR_Med",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B072LVG9NM",
+      "title": "Scotch-Brite Scrub Dots Non-Scratch Scrub Sponge, Rinses Clean, for Washing Dishes and Cleaning Kitchen, 3 Scrub Sponges",
+      "previousObservedPrice": 3.86,
+      "currentObservedPrice": 3.59,
+      "dropPercent": 7.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T14:41:15.264406+00:00",
+      "url": "https://www.amazon.com/dp/B072LVG9NM",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
