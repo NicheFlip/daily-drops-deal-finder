@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T02:11:13.951551+00:00",
+  "updated": "2026-12-03T02:41:15.035884+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B07MFMWFYL",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Rain Water Scent, 33 Fl Oz Bottle | Hand Soaps, Liquid Hand Soaps, Hand Soap Refills, Scented Hand Soaps, Meyer's 11216 Hand Soap Refill, L",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B07MFMWFYL",
+      "imageUrl": "https://m.media-amazon.com/images/I/41rcYW2pVYL._SL160_.jpg",
+      "price": 4.8,
+      "referencePrice": 10.49,
+      "discountPercent": 54,
+      "dealScore": 84,
+      "everydayEssential": true,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 5.08,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-03T02:41:15.035884+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "BR_Med",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B097F4QKVY",
       "title": "Crock-Pot Programmable Slow Cooker, Stainless Steel, Locking Lid, 7-Quart | MyTime Technology Adjusts Cooking, Cook & Carry Locking Lid, 7-Quart Feeds 9+",
