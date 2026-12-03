@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T03:11:13.532190+00:00",
+  "updated": "2026-12-03T03:41:14.906037+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0FZN33DYB",
+      "title": "Maxx Action Chrome Rescue Vehicles - 3 Pack Vehicles - Ages 3+ | Chrome Finish, Police Car, Fire Truck and Helicopter, Lights & Sounds Vehicles, Moving Pieces, Pull-Back Friction M",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0FZN33DYB",
+      "imageUrl": "https://m.media-amazon.com/images/I/518sTk0fHBL._SL160_.jpg",
+      "price": 7.97,
+      "referencePrice": 13.29,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T03:41:14.906037+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B07MFMWFYL",
       "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Rain Water Scent, 33 Fl Oz Bottle | Hand Soaps, Liquid Hand Soaps, Hand Soap Refills, Scented Hand Soaps, Meyer's 11216 Hand Soap Refill, L",
