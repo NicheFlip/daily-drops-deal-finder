@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-03T07:11:15.163494+00:00",
-  "changes": [],
+  "updated": "2026-12-03T07:41:14.510241+00:00",
+  "changes": [
+    {
+      "asin": "B0HDY7KXG4",
+      "title": "Robot Vacuum and Mop, Strong Suction, App Control, Pet Hair, Self-Charging | For Pet Owners, Apartments and Busy Families, with Slim Under-furniture Cleaning and Scheduled Cleaning",
+      "previousObservedPrice": 499.99,
+      "currentObservedPrice": 109.99,
+      "dropPercent": 78.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-03T07:41:14.510241+00:00",
+      "url": "https://www.amazon.com/dp/B0HDY7KXG4",
+      "seller": "Tchenxmian",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
