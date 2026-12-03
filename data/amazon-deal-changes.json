@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-03T01:41:16.271539+00:00",
-  "changes": [],
+  "updated": "2026-12-03T02:11:13.951551+00:00",
+  "changes": [
+    {
+      "asin": "B075SFCG15",
+      "title": "Franklin Sports Pop Rocket Baseball Hitting Training Aid | Automatic Pitches Every 7 Seconds, Includes 5 Baseballs + Bat, Builds Hand-Eye Coordination, For First-Time Players",
+      "previousObservedPrice": 37.99,
+      "currentObservedPrice": 26.38,
+      "dropPercent": 30.6,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-03T02:11:13.951551+00:00",
+      "url": "https://www.amazon.com/dp/B075SFCG15",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }

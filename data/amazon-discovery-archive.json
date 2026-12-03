@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T01:41:16.271539+00:00",
+  "updated": "2026-12-03T02:11:13.951551+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B097F4QKVY",
+      "title": "Crock-Pot Programmable Slow Cooker, Stainless Steel, Locking Lid, 7-Quart | MyTime Technology Adjusts Cooking, Cook & Carry Locking Lid, 7-Quart Feeds 9+",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B097F4QKVY",
+      "imageUrl": "https://m.media-amazon.com/images/I/41P6OTX4B7L._SL160_.jpg",
+      "price": 59.99,
+      "referencePrice": 109.99,
+      "discountPercent": 45,
+      "dealScore": 5,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T02:11:13.951551+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0FVLWZTFV",
       "title": "Aluminum Foil Sheets, 200 Count Pre Cut Tinfoil, 12\" x 10.5\" Inch Pre Cut Foil Sheets for Food, Hot Dog or Sandwich Wrap, Food Storage, Baking, Catering, Restaurant, Kitchen Use",
