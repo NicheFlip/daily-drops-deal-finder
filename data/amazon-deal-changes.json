@@ -1,36 +1,5 @@
 {
-  "updated": "2026-12-02T23:41:15.344644+00:00",
-  "changes": [
-    {
-      "asin": "B00T7PDB3C",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
-      "previousObservedPrice": 4.99,
-      "currentObservedPrice": 2.11,
-      "dropPercent": 57.7,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-02T23:41:15.344644+00:00",
-      "url": "https://www.amazon.com/dp/B00T7PDB3C",
-      "seller": "SICOL PLUS\u00ae",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B0D7DY6VP2",
-      "title": "Peet's Coffee Ground Coffee Dark Roast, French Roast, 28 Ounces",
-      "previousObservedPrice": 15.47,
-      "currentObservedPrice": 11.6,
-      "dropPercent": 25.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-02T23:41:15.344644+00:00",
-      "url": "https://www.amazon.com/dp/B0D7DY6VP2",
-      "seller": "Amazon Resale",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-03T00:11:14.147531+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
