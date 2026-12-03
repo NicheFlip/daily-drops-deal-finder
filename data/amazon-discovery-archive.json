@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T06:11:15.377554+00:00",
+  "updated": "2026-12-03T06:41:15.289019+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0H46VSPF2",
+      "title": "Philips Sonicare 4100 Rechargeable Electric Toothbrush, 1 Brush Head, Pink | 700% More Plaque Removal, 3 Brush Settings, 14-Day Battery, 2-Minute Guided Timer, Wall Adaptor Not Inc",
+      "category": "HealthPersonalCare",
+      "url": "https://www.amazon.com/dp/B0H46VSPF2",
+      "imageUrl": "https://m.media-amazon.com/images/I/4137zCPVSEL._SL160_.jpg",
+      "price": 29.96,
+      "referencePrice": 49.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T06:41:15.289019+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HJ6XQN94",
       "title": "Classic Sonic Collection - Nintendo Switch",
