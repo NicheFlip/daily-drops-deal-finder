@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-03T14:41:15.264406+00:00",
+  "updated": "2026-12-03T15:11:15.012786+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0FJ9YL548",
+      "title": "Ninja\u00ae HyperHeat\u2122 9-in-1 Pressure Cooker, 6.5-qt, Blue Macaron, PC201 | Cooks 2X faster, Sear, Saut\u00e9, Slow Cook, Steam & Sous Vide, 1200W, PFAS-free pot, removable SimpliServe\u2122 pot",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0FJ9YL548",
+      "imageUrl": "https://m.media-amazon.com/images/I/41A+jmH+iRL._SL160_.jpg",
+      "price": 70.0,
+      "referencePrice": 169.99,
+      "discountPercent": 59,
+      "dealScore": 19,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 99.98,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-03T15:11:15.012786+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0BZXQJS6Z",
       "title": "Under Armour Men's Charged Surge 4, 001 Black, 10.5",
