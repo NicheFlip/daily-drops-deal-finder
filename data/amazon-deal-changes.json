@@ -1,35 +1,20 @@
 {
-  "updated": "2026-12-03T20:00:38.954877+00:00",
+  "updated": "2026-12-03T20:41:14.665665+00:00",
   "changes": [
     {
-      "asin": "B00T7PDB3C",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
-      "previousObservedPrice": 4.99,
-      "currentObservedPrice": 2.11,
-      "dropPercent": 57.7,
+      "asin": "B072LVG9NM",
+      "title": "Scotch-Brite Scrub Dots Non-Scratch Scrub Sponge, Rinses Clean, for Washing Dishes and Cleaning Kitchen, 3 Scrub Sponges",
+      "previousObservedPrice": 3.86,
+      "currentObservedPrice": 3.59,
+      "dropPercent": 7.0,
       "newObservedLow": false,
-      "checkedAt": "2026-12-03T20:00:38.954877+00:00",
-      "url": "https://www.amazon.com/dp/B00T7PDB3C",
-      "seller": "SICOL PLUS\u00ae",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B00261ZYB6",
-      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Geranium Scent, 33 Fl Oz Bottle",
-      "previousObservedPrice": 7.61,
-      "currentObservedPrice": 5.09,
-      "dropPercent": 33.1,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-03T20:00:38.954877+00:00",
-      "url": "https://www.amazon.com/dp/B00261ZYB6",
-      "seller": "Skyline Merchants LLC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
+      "checkedAt": "2026-12-03T20:41:14.665665+00:00",
+      "url": "https://www.amazon.com/dp/B072LVG9NM",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
