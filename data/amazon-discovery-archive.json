@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T01:41:13.023562+00:00",
+  "updated": "2026-12-04T02:11:14.928185+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0D6RRQCYT",
+      "title": "Niorasen Merino Wool Socks for Men & Women, Thermal Winter Crew Warm Socks | seamless toe and cushioned comfort, ideal for cold weather, work boots, hiking and holiday stocking stu",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0D6RRQCYT",
+      "imageUrl": "https://m.media-amazon.com/images/I/51THp3c9lwL._SL160_.jpg",
+      "price": 11.99,
+      "referencePrice": 24.99,
+      "discountPercent": 52,
+      "dealScore": 12,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T02:11:14.928185+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Niorasen Direct",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0H2H7SWJZ",
       "title": "CAROTE 42pcs Ceramic Cookware Set, Detachable Handle Pots and Pans, Green | Bakeware & Knife Set, Non Stick, Non-Toxic, PFAS Free, Induction Compatible, Dishwasher & Oven Safe, for",
