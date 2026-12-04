@@ -1,51 +1,5 @@
 {
-  "updated": "2026-12-04T02:11:14.928185+00:00",
-  "changes": [
-    {
-      "asin": "B0BL41SSK3",
-      "title": "Hefty 8 Gallon Medium Trash Bags, White, Fabuloso Lavender Scent, 26ct | Drawstring Closure, 8G Medium White Trash Bags for Bathrooms, Bedrooms, Home Offices, Scented, Continuous O",
-      "previousObservedPrice": 5.75,
-      "currentObservedPrice": 2.97,
-      "dropPercent": 48.3,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T02:11:14.928185+00:00",
-      "url": "https://www.amazon.com/dp/B0BL41SSK3",
-      "seller": "goodiessgalore",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B01MRI9H1G",
-      "title": "Hefty Blue Trash Bags, Blue, 13 Gallon, 60 Count | 13G Kitchen Trash Bags, Drawstring Closure, Puncture-Resistant, Use in Kitchen, Laundry Rooms, or for Storage",
-      "previousObservedPrice": 9.52,
-      "currentObservedPrice": 6.97,
-      "dropPercent": 26.8,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T02:11:14.928185+00:00",
-      "url": "https://www.amazon.com/dp/B01MRI9H1G",
-      "seller": "goodiessgalore",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B00262227E",
-      "title": "Mrs. Meyer's Clean Day, Hand Soap Refill, Lavender Scent, 33 Fl Oz",
-      "previousObservedPrice": 8.79,
-      "currentObservedPrice": 8.69,
-      "dropPercent": 1.1,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T02:11:14.928185+00:00",
-      "url": "https://www.amazon.com/dp/B00262227E",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-04T02:41:13.493014+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
