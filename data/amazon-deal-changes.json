@@ -1,5 +1,66 @@
 {
-  "updated": "2026-12-04T15:11:20.307556+00:00",
-  "changes": [],
+  "updated": "2026-12-04T15:41:13.940894+00:00",
+  "changes": [
+    {
+      "asin": "B0BL439NQ5",
+      "title": "Hefty 8 Gallon Medium Trash Bags, Ocean Water, White, 26 Count | Bathroom And Office Use, Continuous Odor Control, Easy Drawstring Closure",
+      "previousObservedPrice": 5.79,
+      "currentObservedPrice": 2.09,
+      "dropPercent": 63.9,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T15:41:13.940894+00:00",
+      "url": "https://www.amazon.com/dp/B0BL439NQ5",
+      "seller": "Vistora Shop",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0BL41SSK3",
+      "title": "Hefty 8 Gallon Medium Trash Bags, White, Fabuloso Lavender Scent, 26ct | Drawstring Closure, 8G Medium White Trash Bags for Bathrooms, Bedrooms, Home Offices, Scented, Continuous O",
+      "previousObservedPrice": 5.75,
+      "currentObservedPrice": 2.09,
+      "dropPercent": 63.7,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T15:41:13.940894+00:00",
+      "url": "https://www.amazon.com/dp/B0BL41SSK3",
+      "seller": "Vistora Shop",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00NU9MJYS",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Hand Soap, Lemon Verbena, 12.5 fl oz, 3 Pack | Moisturizing Liquid Hand Soap, Softens and Cleans Hands, Cruelty Free, Made with Essential Oils, Olive ",
+      "previousObservedPrice": 14.26,
+      "currentObservedPrice": 10.99,
+      "dropPercent": 22.9,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T15:41:13.940894+00:00",
+      "url": "https://www.amazon.com/dp/B00NU9MJYS",
+      "seller": "Vistora Shop",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0CL4RWBYR",
+      "title": "Beetles Gel Nail Polish Kit with U V Light - 80Pcs 55 Colors Gel Nail Kit | Color Enchantment with Everything Base Top Coat Beginner Starter at Home Nails Kit Manicure DIY Salon To",
+      "previousObservedPrice": 28.99,
+      "currentObservedPrice": 28.49,
+      "dropPercent": 1.7,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-04T15:41:13.940894+00:00",
+      "url": "https://www.amazon.com/dp/B0CL4RWBYR",
+      "seller": "beetles Gel Polish",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
