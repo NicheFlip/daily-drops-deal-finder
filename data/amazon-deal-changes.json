@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-04T05:41:14.003757+00:00",
-  "changes": [
-    {
-      "asin": "B0G2D1R15Q",
-      "title": "Ring Battery Doorbell 2K (newest model), Matte Mocha | Retinal wide-angle video, Up to 6x enhanced zoom, Two-way talk, Built-in battery",
-      "previousObservedPrice": 99.99,
-      "currentObservedPrice": 39.99,
-      "dropPercent": 60.0,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T05:41:14.003757+00:00",
-      "url": "https://www.amazon.com/dp/B0G2D1R15Q",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-04T06:11:14.342173+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
