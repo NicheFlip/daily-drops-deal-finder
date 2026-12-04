@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-04T10:11:12.845747+00:00",
-  "changes": [
-    {
-      "asin": "B0CL4RWBYR",
-      "title": "Beetles Gel Nail Polish Kit with U V Light - 80Pcs 55 Colors Gel Nail Kit | Color Enchantment with Everything Base Top Coat Beginner Starter at Home Nails Kit Manicure DIY Salon To",
-      "previousObservedPrice": 28.99,
-      "currentObservedPrice": 28.49,
-      "dropPercent": 1.7,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-04T10:11:12.845747+00:00",
-      "url": "https://www.amazon.com/dp/B0CL4RWBYR",
-      "seller": "beetles Gel Polish",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-04T10:24:19.472252+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }

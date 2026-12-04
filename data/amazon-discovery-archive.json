@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T10:11:12.845747+00:00",
+  "updated": "2026-12-04T10:24:19.472252+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0GQ3HQ8S5",
+      "title": "OLIXIS 2 Inch Twin Memory Foam Mattress Topper, Cooling Mattress Topper | CertiPUR-US Certified, Cooling Gel Infused, Ventilated Plush Foam, Cushions Pressure Points Bed Topper, Ex",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0GQ3HQ8S5",
+      "imageUrl": "https://m.media-amazon.com/images/I/51YvM88jozL._SL160_.jpg",
+      "price": 19.99,
+      "referencePrice": 34.22,
+      "discountPercent": 42,
+      "dealScore": 2,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T10:24:19.472252+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0H9Z71PJK",
       "title": "NBA 2K27 - PlayStation 5",
