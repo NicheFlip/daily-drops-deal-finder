@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T08:11:23.140504+00:00",
+  "updated": "2026-12-04T08:41:15.383484+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0HNMKV3XL",
+      "title": "Smart Watch for Women, Bluetooth Answer/Make Calls, 1.83\"HD Screen, 2 Bands | IP67 Waterproof Fitness Tracker, Heart Rate/Sleep Monitor, DIY Dial, Multi-Sport Modes Pedometer, Smar",
+      "category": "Electronics",
+      "url": "https://www.amazon.com/dp/B0HNMKV3XL",
+      "imageUrl": "https://m.media-amazon.com/images/I/41EqQCGl73L._SL160_.jpg",
+      "price": 34.99,
+      "referencePrice": 199.99,
+      "discountPercent": 83,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T08:41:15.383484+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "FLKJ",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0FGJB64KL",
       "title": "LEAPUL Leaf Blower Cordless with 2 Batteries & Fast Charger, Light Pink | 21V Battery Powered, Powerful Airflow, 4Lbs Lightweight, One-Hand Use, Easy Assembly, Ideal For Patio & La",
