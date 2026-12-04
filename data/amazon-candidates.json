@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-04T00:11:27.566375+00:00",
-  "candidates": [
-    {
-      "asin": "B0DT1KSZGV",
-      "title": "Under Armour Men's Charged+ Assert 11, 001 Black, 7",
-      "category": "Fashion",
-      "url": "https://www.amazon.com/dp/B0DT1KSZGV",
-      "imageUrl": "https://m.media-amazon.com/images/I/31a36JAEYHL._SL160_.jpg",
-      "price": 39.0,
-      "referencePrice": 75.0,
-      "discountPercent": 48,
-      "dealScore": 8,
-      "everydayEssential": false,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 42.09,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T00:11:27.566375+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-04T00:41:19.004556+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
