@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-04T19:11:14.436357+00:00",
-  "candidates": [
-    {
-      "asin": "B000TGEJT8",
-      "title": "OGX Nourishing + Coconut Milk Moisturizing Shampoo, 13 fl oz | Hydrating & Restoring, Moisturizes for Soft Hair After First Use, Paraben-Free, Sulfate-Free Surfactants",
-      "category": "All",
-      "url": "https://www.amazon.com/dp/B000TGEJT8",
-      "imageUrl": "https://m.media-amazon.com/images/I/31pKRQIaGVL._SL160_.jpg",
-      "price": 5.48,
-      "referencePrice": 9.29,
-      "discountPercent": 41,
-      "dealScore": 1,
-      "everydayEssential": true,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 5.57,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T19:11:14.436357+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-04T19:25:57.208010+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
