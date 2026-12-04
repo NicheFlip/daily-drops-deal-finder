@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T11:41:14.264151+00:00",
+  "updated": "2026-12-04T12:11:22.167434+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B08M41FX48",
+      "title": "Hulkman Alpha85 Smart Portable Jump Starter, 2000A Battery Booster Pack with LED Display, Flashlight, 74Wh Power Bank & Jumper Cable, 12V Jump Box for up to 8.5L Gas & 6.0L Diesel,",
+      "category": "Automotive",
+      "url": "https://www.amazon.com/dp/B08M41FX48",
+      "imageUrl": "https://m.media-amazon.com/images/I/415S8MxzuKL._SL160_.jpg",
+      "price": 119.99,
+      "referencePrice": 199.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T12:11:22.167434+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "HULKMAN\u00a0Direct",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0HM3FFRDC",
       "title": "Hair Dryer,160,000 RPM High-Speed Ionic Blow Dryer with Diffuser | 1800W blow dryer,160000RPM Fast Drying,2 Speed & 4 Modles,Thermo-Control,Bottom Inlet,200M Ionic,for Women/Travel",
