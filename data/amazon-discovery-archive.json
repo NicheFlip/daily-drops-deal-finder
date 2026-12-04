@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T19:41:13.413874+00:00",
+  "updated": "2026-12-04T20:11:21.455809+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0BRNY9HZB",
+      "title": "Kids Rock Painting Kit - Glow in The Dark - Christmas Arts & Crafts Gifts | Gifts Arts & Crafts for Boys and Girls Ages 6-12 - Craft Activities Kits - Creative Art Toys for 6 7 8 9",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0BRNY9HZB",
+      "imageUrl": "https://m.media-amazon.com/images/I/5196V7mwfLL._SL160_.jpg",
+      "price": 9.99,
+      "referencePrice": 19.99,
+      "discountPercent": 50,
+      "dealScore": 10,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T20:11:21.455809+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Surreal Brands",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B002JLUY2M",
       "title": "BioSilk Silk Therapy Original, Leave-In Hair Treatment, 12 Oz | Reconstructs & Adds Shine, Smooths & Prevents Split Ends, Sulfate-Free, Paraben-Free, Cruelty-Free",
