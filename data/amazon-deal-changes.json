@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-04T18:41:13.792908+00:00",
-  "changes": [],
+  "updated": "2026-12-04T19:11:14.436357+00:00",
+  "changes": [
+    {
+      "asin": "B0CF3BDBL2",
+      "title": "Windex Glass & Window Cleaner Spray Bottle, Original, 23 oz | Streak-Free Shine, Removes Dirt, Smudges & Fingerprints from Glass Tabletops, Windows, Mirrors, Shower Doors & More",
+      "previousObservedPrice": 3.48,
+      "currentObservedPrice": 3.01,
+      "dropPercent": 13.5,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T19:11:14.436357+00:00",
+      "url": "https://www.amazon.com/dp/B0CF3BDBL2",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
