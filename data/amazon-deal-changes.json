@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-04T10:24:19.472252+00:00",
-  "changes": [],
+  "updated": "2026-12-04T10:41:14.597724+00:00",
+  "changes": [
+    {
+      "asin": "B0G2WS4LH8",
+      "title": "Dokotoo Women's Striped Barrel Casual Pants High Waisted 2026 Elastic Drawstring Trousers Loose Fit Tapered Trendy Balloon Pants with Pockets Spring Resort Wear,Brown Stripe Small",
+      "previousObservedPrice": 19.99,
+      "currentObservedPrice": 18.99,
+      "dropPercent": 5.0,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-04T10:41:14.597724+00:00",
+      "url": "https://www.amazon.com/dp/B0G2WS4LH8",
+      "seller": "Dokotoo Flagship Shop",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
