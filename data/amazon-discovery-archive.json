@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T08:41:15.383484+00:00",
+  "updated": "2026-12-04T09:11:14.787799+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0H9Z71PJK",
+      "title": "NBA 2K27 - PlayStation 5",
+      "category": "VideoGames",
+      "url": "https://www.amazon.com/dp/B0H9Z71PJK",
+      "imageUrl": "https://m.media-amazon.com/images/I/41h8p9-IOyL._SL160_.jpg",
+      "price": 29.97,
+      "referencePrice": 69.99,
+      "discountPercent": 57,
+      "dealScore": 17,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T09:11:14.787799+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HNMKV3XL",
       "title": "Smart Watch for Women, Bluetooth Answer/Make Calls, 1.83\"HD Screen, 2 Bands | IP67 Waterproof Fitness Tracker, Heart Rate/Sleep Monitor, DIY Dial, Multi-Sport Modes Pedometer, Smar",
