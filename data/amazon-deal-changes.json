@@ -1,5 +1,36 @@
 {
-  "updated": "2026-12-04T07:41:15.245437+00:00",
-  "changes": [],
+  "updated": "2026-12-04T08:11:23.140504+00:00",
+  "changes": [
+    {
+      "asin": "B0HNMM62Q4",
+      "title": "Cordless Vacuum Cleaners for Home, 55Kpa Suction, Max 70Min Runtime | 600W Bushless Motor, Self-Standing, LED Display, Anti-tangle, Lightweight Vacuum Cleaners for Pet Hair, Carpet",
+      "previousObservedPrice": 219.99,
+      "currentObservedPrice": 89.99,
+      "dropPercent": 59.1,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T08:11:23.140504+00:00",
+      "url": "https://www.amazon.com/dp/B0HNMM62Q4",
+      "seller": "NeaTec",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0B49LHNZ2",
+      "title": "Bedsure King Size Comforter Set, Beige Soft Cationic Dyed Bed Set 3 Pcs | Breathable, Melange, Comfortable for All Season, Fall Bedding Set, Home Decor Gift, Cozy for Bedroom, OEKO",
+      "previousObservedPrice": 33.99,
+      "currentObservedPrice": 27.98,
+      "dropPercent": 17.7,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-04T08:11:23.140504+00:00",
+      "url": "https://www.amazon.com/dp/B0B49LHNZ2",
+      "seller": "Bedsure Sleep Solutions",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
