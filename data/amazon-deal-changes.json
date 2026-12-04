@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-04T06:41:22.869366+00:00",
-  "changes": [
-    {
-      "asin": "B0844KQK5T",
-      "title": "Caribou Coffee Single Serve Keurig K-Cup Pod Variety Pack, Light, Medium, and Dark Roast Coffees, 40-Count Box(Pack of 1)",
-      "previousObservedPrice": 35.12,
-      "currentObservedPrice": 19.3,
-      "dropPercent": 45.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-04T06:41:22.869366+00:00",
-      "url": "https://www.amazon.com/dp/B0844KQK5T",
-      "seller": "Amazon Resale",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-04T07:11:14.292474+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
