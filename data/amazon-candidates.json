@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-04T17:41:16.892245+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-04T18:11:14.796220+00:00",
+  "candidates": [
+    {
+      "asin": "B00T7PDB3C",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B00T7PDB3C",
+      "imageUrl": "https://m.media-amazon.com/images/I/41cEo6hk-sL._SL160_.jpg",
+      "price": 1.98,
+      "referencePrice": 6.49,
+      "discountPercent": 69,
+      "dealScore": 90,
+      "everydayEssential": true,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 2.11,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T18:11:14.796220+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "CheapCorner Store",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }

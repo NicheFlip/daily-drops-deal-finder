@@ -1,5 +1,66 @@
 {
-  "updated": "2026-12-04T17:41:16.892245+00:00",
-  "changes": [],
+  "updated": "2026-12-04T18:11:14.796220+00:00",
+  "changes": [
+    {
+      "asin": "B000S5S1AI",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
+      "previousObservedPrice": 5.29,
+      "currentObservedPrice": 2.1,
+      "dropPercent": 60.3,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T18:11:14.796220+00:00",
+      "url": "https://www.amazon.com/dp/B000S5S1AI",
+      "seller": "Promontory Group INC",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00T7PDB3C",
+      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Honeysuckle Scent, 16 Fl Oz Bottle | Dish Soaps, Dishwashing Detergents, Liquid Dish Soaps, Floral Scent, Meyer's 17423 Dish Soap, Floral",
+      "previousObservedPrice": 4.99,
+      "currentObservedPrice": 1.98,
+      "dropPercent": 60.3,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T18:11:14.796220+00:00",
+      "url": "https://www.amazon.com/dp/B00T7PDB3C",
+      "seller": "CheapCorner Store",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B00F1U0YB4",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Lemon Verbena Scent, 33 Fl Oz Bottle",
+      "previousObservedPrice": 7.61,
+      "currentObservedPrice": 4.5,
+      "dropPercent": 40.9,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T18:11:14.796220+00:00",
+      "url": "https://www.amazon.com/dp/B00F1U0YB4",
+      "seller": "CheapCorner Store",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B07MFMWFYL",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Rain Water Scent, 33 Fl Oz Bottle | Hand Soaps, Liquid Hand Soaps, Hand Soap Refills, Scented Hand Soaps, Meyer's 11216 Hand Soap Refill, L",
+      "previousObservedPrice": 8.58,
+      "currentObservedPrice": 5.99,
+      "dropPercent": 30.2,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T18:11:14.796220+00:00",
+      "url": "https://www.amazon.com/dp/B07MFMWFYL",
+      "seller": "Promontory Group INC",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
