@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-04T20:41:14.106221+00:00",
-  "candidates": [
-    {
-      "asin": "B00555EWJU",
-      "title": "Hefty Slider Jumbo Storage Bags, Extra Large 2.5 Gallon Size, 12ct | Oversized 2.5 Gallon Storage Bags, Store Bulk Food, Clothes, Shoes, and More, Writable Label, Secure Slider Clo",
-      "category": "All",
-      "url": "https://www.amazon.com/dp/B00555EWJU",
-      "imageUrl": "https://m.media-amazon.com/images/I/41TUrgxtKOL._SL160_.jpg",
-      "price": 2.05,
-      "referencePrice": 6.69,
-      "discountPercent": 69,
-      "dealScore": 77,
-      "everydayEssential": true,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 2.5,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-04T20:41:14.106221+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "goodiessgalore",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-04T21:11:13.261391+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
