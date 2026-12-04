@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-04T13:41:15.023805+00:00",
+  "updated": "2026-12-04T14:11:14.255749+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0HFXN15XX",
+      "title": "5 Inch Mega Support Memory Foam Queen Mattress Topper for Pressure Relief, Dual Layer 2.5\" Pillow Top Mattress Topper Queen Plus 2.5\" Cooling Gel Infused Memory Foam Mattress Pad",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0HFXN15XX",
+      "imageUrl": "https://m.media-amazon.com/images/I/4159NHxcqEL._SL160_.jpg",
+      "price": 149.99,
+      "referencePrice": 249.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-04T14:11:14.255749+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Anttrees",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0CBRM35LF",
       "title": "Christmas Gifts for Women Mom Wife Her, Heating Pad for Back Pain Relief | Electric Heat Pad for Pain Period Cramps Relief with 6 Fast Heat Settings, 4 Timers Auto Off, Dry/Moist, ",
