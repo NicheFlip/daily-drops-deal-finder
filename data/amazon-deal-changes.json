@@ -1,36 +1,5 @@
 {
-  "updated": "2026-12-04T17:11:24.976236+00:00",
-  "changes": [
-    {
-      "asin": "B000S5S1AI",
-      "title": "MRS. MEYER'S CLEAN DAY Liquid Dish Soap, Lemon Verbena, 16 fl. Oz",
-      "previousObservedPrice": 5.29,
-      "currentObservedPrice": 2.1,
-      "dropPercent": 60.3,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T17:11:24.976236+00:00",
-      "url": "https://www.amazon.com/dp/B000S5S1AI",
-      "seller": "Promontory Group INC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B00262227E",
-      "title": "Mrs. Meyer's Clean Day, Hand Soap Refill, Lavender Scent, 33 Fl Oz",
-      "previousObservedPrice": 8.69,
-      "currentObservedPrice": 4.99,
-      "dropPercent": 42.6,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-04T17:11:24.976236+00:00",
-      "url": "https://www.amazon.com/dp/B00262227E",
-      "seller": "Promontory Group INC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-04T17:41:16.892245+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
