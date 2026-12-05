@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-05T18:41:13.066634+00:00",
-  "candidates": [
-    {
-      "asin": "B0C8961F12",
-      "title": "WIHOLL Pajama Sets for Women Soft Caual Button Down Tops Tracksuits Fashion Clothes Dark Blue XL",
-      "category": "Fashion",
-      "url": "https://www.amazon.com/dp/B0C8961F12",
-      "imageUrl": "https://m.media-amazon.com/images/I/417YLYa51kL._SL160_.jpg",
-      "price": 19.99,
-      "referencePrice": 42.99,
-      "discountPercent": 54,
-      "dealScore": 14,
-      "everydayEssential": false,
-      "reason": "First observation",
-      "previousObservedPrice": null,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-05T18:41:13.066634+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "WIHOLL FASHION",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-05T18:57:11.025570+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
