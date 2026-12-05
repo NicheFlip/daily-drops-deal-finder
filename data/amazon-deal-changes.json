@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-05T16:41:14.790187+00:00",
-  "changes": [],
+  "updated": "2026-12-05T17:11:14.034395+00:00",
+  "changes": [
+    {
+      "asin": "B09T4YZGQR",
+      "title": "Shark AI Ultra Robot Vacuum, Black/Silver, Carpet and Hard Floors, AV2511AE | Matrix Clean Navigation for Carpet, Hard Floors & Pet Hair, HEPA, Powerful Suction, Anti-Hair Wrap, Li",
+      "previousObservedPrice": 414.99,
+      "currentObservedPrice": 249.99,
+      "dropPercent": 39.8,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T17:11:14.034395+00:00",
+      "url": "https://www.amazon.com/dp/B09T4YZGQR",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
