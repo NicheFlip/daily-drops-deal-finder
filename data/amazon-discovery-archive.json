@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T06:11:13.248111+00:00",
+  "updated": "2026-12-05T06:41:13.930485+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0BZXMXTT2",
+      "title": "Under Armour Men's Charged Surge 4, 002 Black, 11",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0BZXMXTT2",
+      "imageUrl": "https://m.media-amazon.com/images/I/31o2X+9qyRL._SL160_.jpg",
+      "price": 38.99,
+      "referencePrice": 65.0,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T06:41:13.930485+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Orva Stores",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0DWG7T4DL",
       "title": "Lee Men's Spencer Sneaker Boot, Black Coffee/Navy Denim/British Tan, 9 M | Faux leather upper; Lee denim accents; Chambray-lined removable insole; Mesh lining; Durable rubber outso",
