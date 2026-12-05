@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T18:11:13.685828+00:00",
+  "updated": "2026-12-05T18:41:13.066634+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0C8961F12",
+      "title": "WIHOLL Pajama Sets for Women Soft Caual Button Down Tops Tracksuits Fashion Clothes Dark Blue XL",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0C8961F12",
+      "imageUrl": "https://m.media-amazon.com/images/I/417YLYa51kL._SL160_.jpg",
+      "price": 19.99,
+      "referencePrice": 42.99,
+      "discountPercent": 54,
+      "dealScore": 14,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T18:41:13.066634+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "WIHOLL FASHION",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0D6SX8VLQ",
       "title": "Amazon Echo Dot Max (newest model), Alexa speaker with room-filling sound and nearly 2x bass, Great for living rooms and medium-sized spaces, Designed for Alexa+, Graphite",
