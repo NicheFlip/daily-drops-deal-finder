@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-05T18:57:11.025570+00:00",
-  "changes": [
-    {
-      "asin": "B0F8BBK3K2",
-      "title": "PUJH 4000W Dual Motor Ebike 52V Up to 100 Miles 52V 24\" Fat Tire PU354 | USB port & phone holder.160Nm torque climbs hills.Full suspension & hydraulic brakes.Off-road.40-100mi rang",
-      "previousObservedPrice": 999.0,
-      "currentObservedPrice": 559.0,
-      "dropPercent": 44.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-05T18:57:11.025570+00:00",
-      "url": "https://www.amazon.com/dp/B0F8BBK3K2",
-      "seller": "PSYCHOFAN BMW",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-05T19:41:12.926739+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
