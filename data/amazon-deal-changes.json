@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-05T12:11:15.249644+00:00",
-  "changes": [],
+  "updated": "2026-12-05T12:41:13.987692+00:00",
+  "changes": [
+    {
+      "asin": "B00261ZYB6",
+      "title": "MRS. MEYER'S CLEAN DAY Hand Soap Refill, Geranium Scent, 33 Fl Oz Bottle",
+      "previousObservedPrice": 10.98,
+      "currentObservedPrice": 7.61,
+      "dropPercent": 30.7,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T12:41:13.987692+00:00",
+      "url": "https://www.amazon.com/dp/B00261ZYB6",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }

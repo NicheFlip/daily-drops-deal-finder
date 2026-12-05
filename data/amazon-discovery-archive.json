@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T12:11:15.249644+00:00",
+  "updated": "2026-12-05T12:41:13.987692+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CKMBMCFG",
+      "title": "Adidas Men's Lite Racer Adapt 7.0 Wide, White/Black/White, 9.5 | Running-inspired Shoes, Casual Shoes, Slip-On, Elastic Closure with Adjustable Laces, For Everyday Wear",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0CKMBMCFG",
+      "imageUrl": "https://m.media-amazon.com/images/I/31VehEriRLL._SL160_.jpg",
+      "price": 35.0,
+      "referencePrice": 70.0,
+      "discountPercent": 50,
+      "dealScore": 10,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T12:41:13.987692+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0DFVS1VHP",
       "title": "Chef Preserve Reusable Vacuum Sealer Bags for Food - 30 BPA-Free Small (8 x 10 in) Food Storage Bags, Freezer, Microwave - Odor-Resistant, Leak-Proof - Compatible with Chef Preserv",
