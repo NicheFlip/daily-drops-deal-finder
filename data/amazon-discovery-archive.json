@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T04:41:13.107342+00:00",
+  "updated": "2026-12-05T05:11:12.531806+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0HKJ59348",
+      "title": "Mareio Electric Razor for Men, Floating Rotary Shaver-Jet Black | Sensitive Skin Suitable, Wet & Dry Electric Shavers for Men, USB-C Rechargeable, LED Display, Travel Lock, Gift fo",
+      "category": "HealthPersonalCare",
+      "url": "https://www.amazon.com/dp/B0HKJ59348",
+      "imageUrl": "https://m.media-amazon.com/images/I/31-0T8SpZtL._SL160_.jpg",
+      "price": 26.99,
+      "referencePrice": 49.99,
+      "discountPercent": 46,
+      "dealScore": 6,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T05:11:12.531806+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Mareio US",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0HDTRM8RQ",
       "title": "SEEMOPEN 4K+4K Dash Cam Front and Rear, 2 HDR Night Vision, Free 128GB Card | 5.8GHz WiFi6 - up to 20MB/s, 3\" Full-Laminated Screen, App, GPS, G-sensor, Support 1TB Max, Parking Mo",
