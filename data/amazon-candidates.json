@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-05T20:11:12.984603+00:00",
-  "candidates": [
-    {
-      "asin": "B07JPFHQKG",
-      "title": "DEWALT 20V MAX XR Jig Saw, 3,200 Blade Speed, Cordless, Brushless Motor, LED Light, Bare Tool Only (DCS334B)",
-      "category": "ToolsAndHomeImprovement",
-      "url": "https://www.amazon.com/dp/B07JPFHQKG",
-      "imageUrl": "https://m.media-amazon.com/images/I/51-jKoyzPrL._SL160_.jpg",
-      "price": 118.23,
-      "referencePrice": 239.0,
-      "discountPercent": 51,
-      "dealScore": 11,
-      "everydayEssential": false,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 118.63,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-05T20:11:12.984603+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "Atlantic Prime.",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-05T20:41:13.145136+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
