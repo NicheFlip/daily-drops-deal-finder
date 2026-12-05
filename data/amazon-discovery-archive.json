@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T10:11:13.119229+00:00",
+  "updated": "2026-12-05T10:37:00.618292+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0H9Z2NDGH",
+      "title": "300PCS Magnetic Blocks, Building Blocks Cubes for Kids Age 4-8, 0.8in Magnetic Tiles for Toddler STEM Sensory, Magnetic Toys for Boys & Girls Age 3 4 5 6 7 8 9 10 11 12 Christmas B",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0H9Z2NDGH",
+      "imageUrl": "https://m.media-amazon.com/images/I/61tZXNaN1TL._SL160_.jpg",
+      "price": 49.99,
+      "referencePrice": 124.99,
+      "discountPercent": 60,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T10:37:00.618292+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "DUSFAN DIRECT",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0FDGFLZ8X",
       "title": "Ekouaer Pajamas Womens Long Sleeve Pj Set 2 Piece Loungewear Soft Sleepwear | Jogger Pants,2 Pockets,Comfy Lounge Sets for Fall,Winter and Spring,Black,L",
