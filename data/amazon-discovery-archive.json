@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T05:11:12.531806+00:00",
+  "updated": "2026-12-05T05:41:13.311699+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0DWG7T4DL",
+      "title": "Lee Men's Spencer Sneaker Boot, Black Coffee/Navy Denim/British Tan, 9 M | Faux leather upper; Lee denim accents; Chambray-lined removable insole; Mesh lining; Durable rubber outso",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0DWG7T4DL",
+      "imageUrl": "https://m.media-amazon.com/images/I/417F3N-jL+L._SL160_.jpg",
+      "price": 24.99,
+      "referencePrice": 65.0,
+      "discountPercent": 62,
+      "dealScore": 20,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T05:41:13.311699+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HKJ59348",
       "title": "Mareio Electric Razor for Men, Floating Rotary Shaver-Jet Black | Sensitive Skin Suitable, Wet & Dry Electric Shavers for Men, USB-C Rechargeable, LED Display, Travel Lock, Gift fo",

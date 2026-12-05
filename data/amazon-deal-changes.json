@@ -1,36 +1,5 @@
 {
-  "updated": "2026-12-05T05:11:12.531806+00:00",
-  "changes": [
-    {
-      "asin": "B0HRTWNMW4",
-      "title": "Robot Vacuum and Mop, 12000Pa Suction, 90-Day Self-Empty, for Pet Hair | Anti-Tangle Brush, dToF Laser Navigation with 5 Maps, 160-Min Runtime, 3-in-1 Vacuum Mop, App Control",
-      "previousObservedPrice": 998.78,
-      "currentObservedPrice": 249.99,
-      "dropPercent": 75.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-05T05:11:12.531806+00:00",
-      "url": "https://www.amazon.com/dp/B0HRTWNMW4",
-      "seller": "zhenxingyao",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B0CF3BDBL2",
-      "title": "Windex Glass & Window Cleaner Spray Bottle, Original, 23 oz | Streak-Free Shine, Removes Dirt, Smudges & Fingerprints from Glass Tabletops, Windows, Mirrors, Shower Doors & More",
-      "previousObservedPrice": 3.01,
-      "currentObservedPrice": 3.0,
-      "dropPercent": 0.3,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-05T05:11:12.531806+00:00",
-      "url": "https://www.amazon.com/dp/B0CF3BDBL2",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-05T05:41:13.311699+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
