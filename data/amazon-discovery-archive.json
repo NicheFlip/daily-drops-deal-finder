@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T07:11:12.687532+00:00",
+  "updated": "2026-12-05T07:41:13.667222+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09XBVY2CN",
+      "title": "Under Armour Men's Charged Assert 10 Shoes, (001) Black/Black/White, 13",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B09XBVY2CN",
+      "imageUrl": "https://m.media-amazon.com/images/I/31+RSafvaDL._SL160_.jpg",
+      "price": 39.99,
+      "referencePrice": 75.0,
+      "discountPercent": 47,
+      "dealScore": 7,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T07:41:13.667222+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Orva Stores",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0BZXMXTT2",
       "title": "Under Armour Men's Charged Surge 4, 002 Black, 11",

@@ -1,5 +1,36 @@
 {
-  "updated": "2026-12-05T07:11:12.687532+00:00",
-  "changes": [],
+  "updated": "2026-12-05T07:41:13.667222+00:00",
+  "changes": [
+    {
+      "asin": "B0H2THF616",
+      "title": "Leaf Blower Cordless: 780CFM 6 Speeds Powerful Electric Leaf Blower | 2*21V Battery&Fast Charger, 150min Long Runtime Lightweight Handheld Leaf Blowers for Lawn Care, Patio, Dust, ",
+      "previousObservedPrice": 259.99,
+      "currentObservedPrice": 99.99,
+      "dropPercent": 61.5,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T07:41:13.667222+00:00",
+      "url": "https://www.amazon.com/dp/B0H2THF616",
+      "seller": "XiangHongBoLingZhen-US",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0CF3BDBL2",
+      "title": "Windex Glass & Window Cleaner Spray Bottle, Original, 23 oz | Streak-Free Shine, Removes Dirt, Smudges & Fingerprints from Glass Tabletops, Windows, Mirrors, Shower Doors & More",
+      "previousObservedPrice": 3.0,
+      "currentObservedPrice": 2.85,
+      "dropPercent": 5.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T07:41:13.667222+00:00",
+      "url": "https://www.amazon.com/dp/B0CF3BDBL2",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
