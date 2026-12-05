@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-05T01:41:14.302285+00:00",
-  "changes": [],
+  "updated": "2026-12-05T02:04:00.830913+00:00",
+  "changes": [
+    {
+      "asin": "B0H2THF616",
+      "title": "Leaf Blower Cordless: 780CFM 6 Speeds Powerful Electric Leaf Blower | 2*21V Battery&Fast Charger, 150min Long Runtime Lightweight Handheld Leaf Blowers for Lawn Care, Patio, Dust, ",
+      "previousObservedPrice": 259.99,
+      "currentObservedPrice": 99.99,
+      "dropPercent": 61.5,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T02:04:00.830913+00:00",
+      "url": "https://www.amazon.com/dp/B0H2THF616",
+      "seller": "XiangHongBoLingZhen-US",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
