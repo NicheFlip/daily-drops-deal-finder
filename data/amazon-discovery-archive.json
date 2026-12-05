@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T12:41:13.987692+00:00",
+  "updated": "2026-12-05T13:11:18.547184+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0GTCLLSZP",
+      "title": "OHAYO Portable Wireless Outdoor Bluetooth Speaker, Birthday Gifts, Black | IPX6 Waterproof, Bold 24W Sound, Large Bass Radiator, 24H Playtime, TWS Pairing, Ambient Lights, Home/Tra",
+      "category": "Electronics",
+      "url": "https://www.amazon.com/dp/B0GTCLLSZP",
+      "imageUrl": "https://m.media-amazon.com/images/I/41yIegmJIpL._SL160_.jpg",
+      "price": 12.49,
+      "referencePrice": 24.99,
+      "discountPercent": 50,
+      "dealScore": 10,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T13:11:18.547184+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "OHAYO Direct",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0CKMBMCFG",
       "title": "Adidas Men's Lite Racer Adapt 7.0 Wide, White/Black/White, 9.5 | Running-inspired Shoes, Casual Shoes, Slip-On, Elastic Closure with Adjustable Laces, For Everyday Wear",
