@@ -1,36 +1,5 @@
 {
-  "updated": "2026-12-05T16:11:12.672567+00:00",
-  "changes": [
-    {
-      "asin": "B0HK88LBDG",
-      "title": "Smart Watch, Fitness Watch for Women Men with 24/7 Heart Rate/Blood Pressure Monitor,Pedometer, Sleep Tracker, 120+ Sport Modes, IP68 Waterproof Activity&Fitness Tracker Compatible",
-      "previousObservedPrice": 169.99,
-      "currentObservedPrice": 36.99,
-      "dropPercent": 78.2,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-05T16:11:12.672567+00:00",
-      "url": "https://www.amazon.com/dp/B0HK88LBDG",
-      "seller": "YiChuang Tech-US",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    },
-    {
-      "asin": "B09T4YZGQR",
-      "title": "Shark AI Ultra Robot Vacuum, Black/Silver, Carpet and Hard Floors, AV2511AE | Matrix Clean Navigation for Carpet, Hard Floors & Pet Hair, HEPA, Powerful Suction, Anti-Hair Wrap, Li",
-      "previousObservedPrice": 434.49,
-      "currentObservedPrice": 249.99,
-      "dropPercent": 42.5,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-05T16:11:12.672567+00:00",
-      "url": "https://www.amazon.com/dp/B09T4YZGQR",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-05T16:41:14.790187+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
