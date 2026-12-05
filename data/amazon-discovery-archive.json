@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-05T14:11:12.838464+00:00",
+  "updated": "2026-12-05T14:41:13.757212+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09VLNRXN5",
+      "title": "Bulova Men's Classic Sutton 3-Hand Calendar Date Quartz Watch, 40mm",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B09VLNRXN5",
+      "imageUrl": "https://m.media-amazon.com/images/I/4165+IkKV0L._SL160_.jpg",
+      "price": 219.99,
+      "referencePrice": 450.0,
+      "discountPercent": 51,
+      "dealScore": 11,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-05T14:41:13.757212+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Deal Hunters Inc.",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0HP1Q5KGW",
       "title": "Leaf Blower Cordless, 21V Electric with 2\u00d76000mAh Batteries & Fast Charger | 99,0000 RPM High-Speed, 450CFM 125MPH Powerful Lightweight Handheld Blower for Lawn Care, Patio, Leaves",
