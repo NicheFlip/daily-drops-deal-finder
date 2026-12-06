@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-06T05:11:12.836081+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-06T05:41:14.651746+00:00",
+  "candidates": [
+    {
+      "asin": "B09MGC868K",
+      "title": "Lacoste Heritage 100% Supima Cotton Bath Towel 30\" x 54\", Micro Chip | Highly Absorbent & Quick Drying, Premium Super Soft, Bathroom Essential, Gift for All Occasions, Machine Wash",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B09MGC868K",
+      "imageUrl": "https://m.media-amazon.com/images/I/41n8K8hlkWL._SL160_.jpg",
+      "price": 14.99,
+      "referencePrice": 36.0,
+      "discountPercent": 58,
+      "dealScore": 18,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T05:41:14.651746+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
