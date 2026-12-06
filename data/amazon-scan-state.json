@@ -1,12 +1,12 @@
 {
   "essentialOffset": 7,
   "day": "2026-12-06",
-  "callsToday": 320,
+  "callsToday": 480,
   "quickLinkOffset": 1,
   "seasonalOffset": 0,
   "demandOffset": 4,
-  "nextOffset": 218,
-  "watchOffset": 391,
-  "runNumber": 1001,
-  "cycle": 312
+  "nextOffset": 65,
+  "watchOffset": 161,
+  "runNumber": 1002,
+  "cycle": 313
 }
