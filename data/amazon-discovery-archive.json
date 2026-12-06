@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T00:11:13.259121+00:00",
+  "updated": "2026-12-06T00:41:12.242440+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0GYCVKT22",
+      "title": "Wuridiwa 180 Party Favors for Kids, Fidget Toys Bulk, Treasure Box Toys for Classroom Prizes, Goodie Bag Stuffers Pinata Fillers, Carnival Birthday Stocking Stuffers for Boys Girls",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0GYCVKT22",
+      "imageUrl": "https://m.media-amazon.com/images/I/61pWWw-e8EL._SL160_.jpg",
+      "price": 11.98,
+      "referencePrice": 19.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T00:41:12.242440+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Aquer",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0HPK5R2DB",
       "title": "Robot Vacuum and Mop, 8000Pa Strong Suction, 2in1 Vacuum Robot for Pet Hair | Schedule Cleaning, Obstacle Avoidance, App Control, Self-Charging, for Hard Floor & Low-Pile Carpet",

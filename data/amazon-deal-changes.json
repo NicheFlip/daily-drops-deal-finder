@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-06T00:11:13.259121+00:00",
-  "changes": [],
+  "updated": "2026-12-06T00:41:12.242440+00:00",
+  "changes": [
+    {
+      "asin": "B08KKCV4D5",
+      "title": "Softsoap Antibacterial Hand Soap, Cool Splash Scent, 11.25 fl oz (6 Pack) | Paraben-Free, Phthalate-Free, Washes Away Germs, Bathroom Hand Soap, Kitchen Hand Soap, Daily Handwashin",
+      "previousObservedPrice": 10.52,
+      "currentObservedPrice": 10.42,
+      "dropPercent": 1.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T00:41:12.242440+00:00",
+      "url": "https://www.amazon.com/dp/B08KKCV4D5",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
