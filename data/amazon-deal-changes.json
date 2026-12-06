@@ -1,35 +1,20 @@
 {
-  "updated": "2026-12-06T08:41:12.694366+00:00",
+  "updated": "2026-12-06T08:51:23.662599+00:00",
   "changes": [
     {
-      "asin": "B00939I7EK",
-      "title": "Ninja Kitchen System Pro, 1500W, 72oz Pitcher, 8-Cup, Black, BL770 | 1500W all-in-one blends smoothies, processes salsa & dough. 72-oz pitcher, 8-cup processor bowl, (2) 16-oz cups",
-      "previousObservedPrice": 128.69,
-      "currentObservedPrice": 119.99,
-      "dropPercent": 6.8,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-06T08:41:12.694366+00:00",
-      "url": "https://www.amazon.com/dp/B00939I7EK",
+      "asin": "B0CF3BDBL2",
+      "title": "Windex Glass & Window Cleaner Spray Bottle, Original, 23 oz | Streak-Free Shine, Removes Dirt, Smudges & Fingerprints from Glass Tabletops, Windows, Mirrors, Shower Doors & More",
+      "previousObservedPrice": 3.0,
+      "currentObservedPrice": 2.85,
+      "dropPercent": 5.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T08:51:23.662599+00:00",
+      "url": "https://www.amazon.com/dp/B0CF3BDBL2",
       "seller": "Amazon.com",
       "soldByAmazon": true,
       "isPrime": true,
       "freeShipping": true,
       "shippingStatus": "amazon"
-    },
-    {
-      "asin": "B09C13PZX7",
-      "title": "Razer Basilisk V3 Customizable RGB Wired Ergonomic Gaming Mouse, Black | Fastest Gaming Mouse Switch, Chroma RGB Lighting, 26K DPI Optical Sensor, 11 Programmable Buttons, HyperScr",
-      "previousObservedPrice": 34.99,
-      "currentObservedPrice": 34.49,
-      "dropPercent": 1.4,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-06T08:41:12.694366+00:00",
-      "url": "https://www.amazon.com/dp/B09C13PZX7",
-      "seller": "Go ahead!",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
     }
   ],
   "note": "API-observed price drops only; checkout not verified."
