@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T02:41:12.538286+00:00",
+  "updated": "2026-12-06T03:11:13.367611+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0HHRKSXTK",
+      "title": "Hair Dryer, Professional High-Speed Ionic Blow Dryer, 1500W with Diffuser | 150K RPM Fast Drying, 500M Ions Help Reduce Frizz, 0.71 lb Lightweight, 49 dB Quiet, Magnetic Diffuser &",
+      "category": "Beauty",
+      "url": "https://www.amazon.com/dp/B0HHRKSXTK",
+      "imageUrl": "https://m.media-amazon.com/images/I/41j5gYReSjL._SL160_.jpg",
+      "price": 59.99,
+      "referencePrice": 149.99,
+      "discountPercent": 60,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T03:11:13.367611+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Flash.Base",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0H5WNXZ6H",
       "title": "Smart Watch for Men Women, 1.83\" HD Touchscreen Fitness Tracker with Bluetooth Calls, 130+ Sports Modes, Heart Rate, and Sleep Monitoring, IP68 Waterproof Smartwatch, Compatible wi",
