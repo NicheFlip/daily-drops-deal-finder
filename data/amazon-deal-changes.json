@@ -1,5 +1,36 @@
 {
-  "updated": "2026-12-06T08:11:13.379108+00:00",
-  "changes": [],
+  "updated": "2026-12-06T08:41:12.694366+00:00",
+  "changes": [
+    {
+      "asin": "B00939I7EK",
+      "title": "Ninja Kitchen System Pro, 1500W, 72oz Pitcher, 8-Cup, Black, BL770 | 1500W all-in-one blends smoothies, processes salsa & dough. 72-oz pitcher, 8-cup processor bowl, (2) 16-oz cups",
+      "previousObservedPrice": 128.69,
+      "currentObservedPrice": 119.99,
+      "dropPercent": 6.8,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-06T08:41:12.694366+00:00",
+      "url": "https://www.amazon.com/dp/B00939I7EK",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
+    {
+      "asin": "B09C13PZX7",
+      "title": "Razer Basilisk V3 Customizable RGB Wired Ergonomic Gaming Mouse, Black | Fastest Gaming Mouse Switch, Chroma RGB Lighting, 26K DPI Optical Sensor, 11 Programmable Buttons, HyperScr",
+      "previousObservedPrice": 34.99,
+      "currentObservedPrice": 34.49,
+      "dropPercent": 1.4,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-06T08:41:12.694366+00:00",
+      "url": "https://www.amazon.com/dp/B09C13PZX7",
+      "seller": "Go ahead!",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }

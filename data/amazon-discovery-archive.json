@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T08:11:13.379108+00:00",
+  "updated": "2026-12-06T08:41:12.694366+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0D8WBTF7G",
+      "title": "Lee Women's Wrinkle Free Mid Rise Bootcut Pant Coventry 8 Short",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0D8WBTF7G",
+      "imageUrl": "https://m.media-amazon.com/images/I/31Ch4ZkOjSL._SL160_.jpg",
+      "price": 18.5,
+      "referencePrice": 34.9,
+      "discountPercent": 47,
+      "dealScore": 7,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 18.69,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T08:41:12.694366+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B07ZSVMPQM",
       "title": "EverFoams Womens Microsuede Slippers Indoor Outdoor Tan,7-8 US | Fuzzy Faux Fur Collar, Warm, Cozy Memory Foam, Bootie Style, Gift, Anti-Skid Sole, Supportive",
