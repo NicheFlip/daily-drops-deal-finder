@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-06T16:41:12.906354+00:00",
-  "changes": [],
+  "updated": "2026-12-06T17:11:20.208607+00:00",
+  "changes": [
+    {
+      "asin": "B08R9LK9K3",
+      "title": "Lefant Robot Vacuum Cleaner, Strong Suction, 120 Mins Runtime, Slim, Low Noise, Automatic Self-Charging, Wi-Fi/App/Alexa Control, Ideal for Pet Hair Hard Floor and Daily Cleaning, ",
+      "previousObservedPrice": 109.99,
+      "currentObservedPrice": 99.99,
+      "dropPercent": 9.1,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-06T17:11:20.208607+00:00",
+      "url": "https://www.amazon.com/dp/B08R9LK9K3",
+      "seller": "LefantHome",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
