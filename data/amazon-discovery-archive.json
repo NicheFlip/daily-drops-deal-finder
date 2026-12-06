@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T19:41:12.904030+00:00",
+  "updated": "2026-12-06T20:11:12.441809+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0HTJ5H5FH",
+      "title": "Cervical Pillow for Neck Pain Relief, Ergonomic Neck Pillow for Sleeping, Contour Memory Foam Pillows for Neck Support, Orthopedic Pillow Dual Height Bed Pillow for Back Sleepers (",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0HTJ5H5FH",
+      "imageUrl": "https://m.media-amazon.com/images/I/41KZ7n90VxL._SL160_.jpg",
+      "price": 35.99,
+      "referencePrice": 59.99,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T20:11:12.441809+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Bespillow Direct",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0DP2FWKZ7",
       "title": "adidas Men's Essentials Feel Cozy Fleece Hoodie, Wonder Alumina/White, Medium/Tall",
