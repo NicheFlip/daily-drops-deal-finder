@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-06T21:11:13.012249+00:00",
-  "changes": [],
+  "updated": "2026-12-06T21:41:15.036754+00:00",
+  "changes": [
+    {
+      "asin": "B01MRI9H1G",
+      "title": "Hefty Blue Trash Bags, Blue, 13 Gallon, 60 Count | 13G Kitchen Trash Bags, Drawstring Closure, Puncture-Resistant, Use in Kitchen, Laundry Rooms, or for Storage",
+      "previousObservedPrice": 9.52,
+      "currentObservedPrice": 6.97,
+      "dropPercent": 26.8,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T21:41:15.036754+00:00",
+      "url": "https://www.amazon.com/dp/B01MRI9H1G",
+      "seller": "goodiessgalore",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
