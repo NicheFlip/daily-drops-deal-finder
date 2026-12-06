@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-06T23:11:14.497842+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-06T23:41:17.219617+00:00",
+  "candidates": [
+    {
+      "asin": "B0D1CXL52G",
+      "title": "Ninja\u00ae Flip Toaster Oven & Air Fryer, Large Capacity, Stainless, SP151 | Stores Upright to Free Counter Space, Family Meals for Four in About 20 Minutes, Uses Less Power than a Sta",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0D1CXL52G",
+      "imageUrl": "https://m.media-amazon.com/images/I/41NYfwWOPAL._SL160_.jpg",
+      "price": 139.95,
+      "referencePrice": 249.99,
+      "discountPercent": 44,
+      "dealScore": 4,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T23:41:17.219617+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
