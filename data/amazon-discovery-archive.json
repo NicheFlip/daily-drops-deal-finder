@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T15:41:12.575258+00:00",
+  "updated": "2026-12-06T16:11:12.816175+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CRRPWK37",
+      "title": "ANRABESS 2 Piece Lounge sets for Women Grey Grey M | Crop Top & Foldover Flare Leggings, Yoga Workout Matching Sets, Comfy Stretchy, Trendy Y2k Clothes, Summer Wear Fall Layer",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0CRRPWK37",
+      "imageUrl": "https://m.media-amazon.com/images/I/31NvGdo-3BL._SL160_.jpg",
+      "price": 16.99,
+      "referencePrice": 29.99,
+      "discountPercent": 43,
+      "dealScore": 3,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T16:11:12.816175+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "ANRABESS",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B00VBP8QPO",
       "title": "everydrop by Whirlpool Ice & Water Refrigerator Filter 2, Orange, EDR2RXD1 | NSF 42, 53 & 401 Certified, Reduces 70 Contaminants Including 99% Microplastics, Triple Filtration Tech",

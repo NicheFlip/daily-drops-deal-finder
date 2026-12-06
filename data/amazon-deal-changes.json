@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-06T15:41:12.575258+00:00",
-  "changes": [],
+  "updated": "2026-12-06T16:11:12.816175+00:00",
+  "changes": [
+    {
+      "asin": "B089X2NKFV",
+      "title": "Shark Cordless Anti-Allergen Stick Vacuum Cleaner - Red - IZ362H | Lightweight Carpet and Hardwood Floor Vacuum for Pet Hair, HEPA Filter, Rechargeable, 40-Min Runtime, Included At",
+      "previousObservedPrice": 265.0,
+      "currentObservedPrice": 179.99,
+      "dropPercent": 32.1,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T16:11:12.816175+00:00",
+      "url": "https://www.amazon.com/dp/B089X2NKFV",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
