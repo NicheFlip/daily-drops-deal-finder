@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T13:11:13.158929+00:00",
+  "updated": "2026-12-06T13:41:13.720391+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B00VBP8QPO",
+      "title": "everydrop by Whirlpool Ice & Water Refrigerator Filter 2, Orange, EDR2RXD1 | NSF 42, 53 & 401 Certified, Reduces 70 Contaminants Including 99% Microplastics, Triple Filtration Tech",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B00VBP8QPO",
+      "imageUrl": "https://m.media-amazon.com/images/I/41jAgkAKCiL._SL160_.jpg",
+      "price": 34.62,
+      "referencePrice": 59.99,
+      "discountPercent": 42,
+      "dealScore": 2,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T13:41:13.720391+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0753RTVXM",
       "title": "Pelican - Trek 45 Utility Sled - Black - Pull Rope - 4 Season Sled - Carry Up to 130lb - Heavy Duty RAM-X Construction - Use 2 Trek 45 to Enclose Gear - LDT45PA06-00",
