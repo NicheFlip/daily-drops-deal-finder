@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T10:11:12.874088+00:00",
+  "updated": "2026-12-06T10:41:13.812631+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0G86TCCQS",
+      "title": "Ninja UltraCrush Pro Kitchen System, 1500W, 72oz Blender, Silver, BP401 | Total Crushing Tech, smoothies, ice crush and chopping. 72-oz blender, 8-cup processor & 18-oz to-go cup. ",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0G86TCCQS",
+      "imageUrl": "https://m.media-amazon.com/images/I/41gQPYF139L._SL160_.jpg",
+      "price": 119.99,
+      "referencePrice": 219.99,
+      "discountPercent": 45,
+      "dealScore": 5,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 129.99,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T10:41:13.812631+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0H34W2MS8",
       "title": "iRobot Roomba 115X Combo Robot Vacuum & Mop with AutoEmpty Dock | 15,000 Pa Suction, Self-Empties for 90 Days, LiDAR Navigation, Washable Microfiber Mop Pad",
