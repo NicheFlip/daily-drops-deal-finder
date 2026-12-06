@@ -1,658 +1,658 @@
 {
-  "updated": "2026-12-06T06:11:12.705932+00:00",
+  "updated": "2026-12-06T06:41:20.693604+00:00",
   "status": "ok",
-  "scannedProducts": 1584,
+  "scannedProducts": 1572,
   "requestsCompleted": 160,
-  "uniqueProductsSeen": 1570,
+  "uniqueProductsSeen": 1565,
   "searches": [
     {
       "category": "All",
       "keyword": "diapers",
-      "page": 1
+      "page": 2
     },
     {
       "category": "All",
       "keyword": "baby wipes",
-      "page": 1
+      "page": 2
     },
     {
       "category": "All",
       "keyword": "dishwasher pods",
-      "page": 1
+      "page": 2
     },
     {
       "category": "All",
       "keyword": "cleaning wipes",
-      "page": 1
+      "page": 2
     },
     {
       "category": "All",
       "keyword": "hand soap",
-      "page": 1
+      "page": 2
     },
     {
       "category": "All",
       "keyword": "toothpaste",
-      "page": 1
+      "page": 2
     },
     {
       "category": "All",
       "keyword": "shampoo",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "pet food",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "food storage bags",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "batteries AA",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "dryer sheets",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "facial tissues",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "body wash",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "breakfast cereal",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "snack variety pack",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "water filters",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "laundry scent boosters",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "laundry detergent",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "paper towels",
-      "page": 4
+      "page": 5
     },
     {
       "category": "All",
       "keyword": "toilet paper",
-      "page": 4
+      "page": 5
     },
     {
       "category": "All",
       "keyword": "dish soap",
-      "page": 4
+      "page": 5
     },
     {
       "category": "All",
       "keyword": "trash bags",
-      "page": 4
+      "page": 5
     },
     {
       "category": "All",
       "keyword": "coffee pods",
-      "page": 4
+      "page": 5
     },
     {
       "category": "All",
       "keyword": "ground coffee",
-      "page": 4
+      "page": 5
     },
     {
       "category": "All",
       "keyword": "electric bikes",
-      "page": 5
+      "page": 1
     },
     {
       "category": "ToysAndGames",
       "keyword": "outdoor toys",
-      "page": 5
+      "page": 1
     },
     {
       "category": "ToysAndGames",
       "keyword": "educational toys",
-      "page": 5
+      "page": 1
     },
     {
       "category": "ToysAndGames",
       "keyword": "LEGO building sets",
-      "page": 5
+      "page": 1
     },
     {
       "category": "Beauty",
       "keyword": "skin care gift sets",
-      "page": 5
+      "page": 1
     },
     {
       "category": "Beauty",
       "keyword": "hair styling tools",
-      "page": 5
+      "page": 1
     },
     {
       "category": "Beauty",
       "keyword": "makeup gift sets",
-      "page": 1
+      "page": 2
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "robot vacuums",
-      "page": 1
+      "page": 2
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "air fryers",
-      "page": 1
+      "page": 2
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "blenders",
-      "page": 1
+      "page": 2
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "bedding sets",
-      "page": 1
+      "page": 2
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "storage organizers",
-      "page": 1
+      "page": 2
     },
     {
       "category": "Electronics",
       "keyword": "portable chargers",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "cleaning supplies",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "coffee",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "paper products",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "pet supplies",
-      "page": 2
+      "page": 3
     },
     {
       "category": "All",
       "keyword": "best selling household essentials",
-      "page": 2
+      "page": 3
     },
     {
       "category": "ToysAndGames",
       "keyword": "ride on toys for kids",
-      "page": 3
+      "page": 4
     },
     {
       "category": "ToysAndGames",
       "keyword": "electric ride on cars for kids",
-      "page": 3
+      "page": 4
     },
     {
       "category": "All",
       "keyword": "electric scooters",
-      "page": 3
+      "page": 4
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "kitchen appliances",
-      "page": 3
+      "page": 4
     },
     {
       "category": "HomeAndKitchen",
       "keyword": "home organization",
-      "page": 3
+      "page": 4
     },
     {
       "category": "Beauty",
       "keyword": "beauty tools",
-      "page": 3
+      "page": 4
     },
     {
       "category": "ToysAndGames",
       "keyword": "holiday gifts",
-      "page": 4
+      "page": 5
     },
     {
       "category": "Fashion",
       "keyword": "women pants",
-      "page": 4
+      "page": 5
     },
     {
       "category": "Fashion",
       "keyword": "shoes",
-      "page": 4
+      "page": 5
     },
     {
       "category": "ToysAndGames",
       "keyword": "toys and games",
-      "page": 4
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "food storage containers",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "knife sets",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "cutting boards",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "baking supplies",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "water bottles",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "travel mugs",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "slow cookers",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "pressure cookers",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "toasters",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "electric kettles",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "espresso machines",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "stand mixers",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "food processors",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "cordless vacuums",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "steam mops",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "dinnerware sets",
-      "page": 2
-    },
-    {
-      "category": "HomeAndKitchen",
-      "keyword": "kitchen utensils",
-      "page": 2
-    },
-    {
-      "category": "Appliances",
-      "keyword": "mini fridges",
-      "page": 2
-    },
-    {
-      "category": "Appliances",
-      "keyword": "ice makers",
-      "page": 2
-    },
-    {
-      "category": "Appliances",
-      "keyword": "countertop microwaves",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "stem toys",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "action figures",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "plush toys",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "card games",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "arts and crafts kits",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "play kitchen",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "toy vehicles",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "dollhouses",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "nerf blasters",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "magnetic tiles",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "kids tablets",
-      "page": 2
-    },
-    {
-      "category": "ToysAndGames",
-      "keyword": "stocking stuffers",
-      "page": 2
-    },
-    {
-      "category": "VideoGames",
-      "keyword": "nintendo switch games",
-      "page": 2
-    },
-    {
-      "category": "VideoGames",
-      "keyword": "ps5 games",
-      "page": 2
-    },
-    {
-      "category": "VideoGames",
-      "keyword": "xbox games",
-      "page": 2
-    },
-    {
-      "category": "VideoGames",
-      "keyword": "gaming controllers",
-      "page": 2
-    },
-    {
-      "category": "VideoGames",
-      "keyword": "gaming accessories",
-      "page": 2
-    },
-    {
-      "category": "VideoGames",
-      "keyword": "gaming chairs",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "perfume",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "nail polish",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "face masks",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "hair dryers",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "curling irons",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "makeup brushes",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "sunscreen",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "moisturizer",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "serum",
-      "page": 2
-    },
-    {
-      "category": "Beauty",
-      "keyword": "lip care",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "vitamins",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "electric toothbrush",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "electric shavers",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "massage guns",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "first aid",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "protein powder",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "thermometers",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "heating pads",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "oral care",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "deodorant",
-      "page": 2
-    },
-    {
-      "category": "HealthPersonalCare",
-      "keyword": "razors",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "power tools",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "cordless drills",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "tool sets",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "led light bulbs",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "flashlights",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "smart thermostats",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "door locks",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "extension cords",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "shop vacuums",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "faucets",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "shower heads",
-      "page": 2
-    },
-    {
-      "category": "ToolsAndHomeImprovement",
-      "keyword": "tool storage",
-      "page": 2
+      "page": 5
     },
     {
       "category": "GardenAndOutdoor",
-      "keyword": "patio furniture",
+      "keyword": "pressure washers",
       "page": 2
     },
     {
-      "category": "GardenAndOutdoor",
-      "keyword": "grills",
+      "category": "SportsAndOutdoors",
+      "keyword": "camping gear",
       "page": 2
     },
     {
-      "category": "GardenAndOutdoor",
-      "keyword": "solar lights",
+      "category": "SportsAndOutdoors",
+      "keyword": "yoga mats",
       "page": 2
     },
     {
-      "category": "GardenAndOutdoor",
-      "keyword": "garden hoses",
+      "category": "SportsAndOutdoors",
+      "keyword": "dumbbells",
       "page": 2
     },
     {
-      "category": "GardenAndOutdoor",
-      "keyword": "planters",
+      "category": "SportsAndOutdoors",
+      "keyword": "resistance bands",
       "page": 2
     },
     {
-      "category": "GardenAndOutdoor",
-      "keyword": "string lights",
+      "category": "SportsAndOutdoors",
+      "keyword": "bikes",
       "page": 2
     },
     {
-      "category": "GardenAndOutdoor",
-      "keyword": "leaf blowers",
+      "category": "SportsAndOutdoors",
+      "keyword": "coolers",
+      "page": 2
+    },
+    {
+      "category": "SportsAndOutdoors",
+      "keyword": "hiking backpacks",
+      "page": 2
+    },
+    {
+      "category": "SportsAndOutdoors",
+      "keyword": "fishing gear",
+      "page": 2
+    },
+    {
+      "category": "SportsAndOutdoors",
+      "keyword": "exercise bikes",
+      "page": 2
+    },
+    {
+      "category": "SportsAndOutdoors",
+      "keyword": "sleds",
+      "page": 2
+    },
+    {
+      "category": "SportsAndOutdoors",
+      "keyword": "golf accessories",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "cat litter",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "dog toys",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "cat trees",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "dog treats",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "pet carriers",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "aquarium supplies",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "dog harness",
+      "page": 2
+    },
+    {
+      "category": "PetSupplies",
+      "keyword": "pet grooming",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "strollers",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "car seats",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "baby monitors",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "high chairs",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "baby bottles",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "diaper bags",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "baby toys",
+      "page": 2
+    },
+    {
+      "category": "Baby",
+      "keyword": "nursery decor",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "office chairs",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "desk organizers",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "printers",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "notebooks",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "pens",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "label makers",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "standing desks",
+      "page": 2
+    },
+    {
+      "category": "OfficeProducts",
+      "keyword": "shredders",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "car accessories",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "car vacuums",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "jump starters",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "tire inflators",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "car phone mounts",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "car seat covers",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "car cleaning",
+      "page": 2
+    },
+    {
+      "category": "Automotive",
+      "keyword": "floor mats",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "men clothing",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "hoodies",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "leggings",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "socks",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "pajamas",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "backpacks",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "wallets",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "watches",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "jewelry",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "sunglasses",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "kids clothing",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "boots",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "slippers",
+      "page": 2
+    },
+    {
+      "category": "Fashion",
+      "keyword": "gloves",
+      "page": 2
+    },
+    {
+      "category": "Luggage",
+      "keyword": "luggage sets",
+      "page": 2
+    },
+    {
+      "category": "Luggage",
+      "keyword": "carry on luggage",
+      "page": 2
+    },
+    {
+      "category": "Luggage",
+      "keyword": "travel accessories",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "snacks",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "candy",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "tea",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "k cups",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "energy drinks",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "protein bars",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "gift baskets",
+      "page": 2
+    },
+    {
+      "category": "GroceryAndGourmetFood",
+      "keyword": "spices",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "household supplies",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "storage bins",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "light bulbs",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "air fresheners",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "sponges",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "zip bags",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "aluminum foil",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "plastic wrap",
+      "page": 2
+    },
+    {
+      "category": "All",
+      "keyword": "paper plates",
       "page": 2
     },
     {
@@ -806,34 +806,34 @@
       "count": 10
     }
   ],
-  "runNumber": 1012,
+  "runNumber": 1013,
   "discoveryRequestsPlanned": 130,
   "watchRequestsCompleted": 30,
   "watchedAsinsRequested": 300,
   "requestBudget": 160,
   "requestsAttempted": 160,
-  "durationSeconds": 175.4,
+  "durationSeconds": 175.3,
   "stoppedEarly": null,
   "errors": [],
   "deals": [
     {
-      "asin": "B0H2K6W7P9",
-      "title": "EA SPORTS College Football 27 - Standard Edition PS5 |Disc I VideoGame",
+      "asin": "B08J8GZXKZ",
+      "title": "KITCHENAID Ribbed Soft Silicone Oven Mitt 2-Pack Set, 7.5\"x13\", Milkshake Tan",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0H2K6W7P9",
-      "imageUrl": "https://m.media-amazon.com/images/I/71ZGsxBczrL._SL160_.jpg",
-      "price": 34.97,
-      "referencePrice": 69.99,
+      "url": "https://www.amazon.com/dp/B08J8GZXKZ",
+      "imageUrl": "https://m.media-amazon.com/images/I/31emXxeWeeL._SL160_.jpg",
+      "price": 11.49,
+      "referencePrice": 34.99,
       "referenceType": "List Price:",
-      "discountPercent": 50,
-      "category": "VideoGames",
-      "keyword": "ps5 games",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "discountPercent": 67,
+      "category": "HomeAndKitchen",
+      "keyword": "kitchen appliances",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0H5KS154B",
+      "parentAsin": "B0DZYY55N7",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -846,33 +846,33 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 34.97,
-      "observedHigh90d": 34.97,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observedLow90d": 11.49,
+      "observedHigh90d": 11.49,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 10
+      "dealScore": 20
     },
     {
-      "asin": "B0C9L29ZYS",
-      "title": "Neutrogena Ultra Gentle Daily Face Moisturizer, Fragrance-Free, 3.4 fl. oz | Suitable for Sensitive Skin, Vitamin B3, Pro-Vitamin B5, Vitamin E, Hydrating Moisturizer",
+      "asin": "B0H34PBVQB",
+      "title": "iRobot Roomba 115X Combo Robot Vacuum & Mop with Charging Base | 15,000 Pa Suction, LiDAR Navigation, Multiple Cleaning Modes, Washable Microfiber Mop Pad",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0C9L29ZYS",
-      "imageUrl": "https://m.media-amazon.com/images/I/31yvSIDDmVL._SL160_.jpg",
-      "price": 7.29,
-      "referencePrice": 14.69,
+      "url": "https://www.amazon.com/dp/B0H34PBVQB",
+      "imageUrl": "https://m.media-amazon.com/images/I/41Gah-lePnL._SL160_.jpg",
+      "price": 169.99,
+      "referencePrice": 319.99,
       "referenceType": "List Price:",
-      "discountPercent": 50,
-      "category": "Beauty",
-      "keyword": "moisturizer",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "discountPercent": 47,
+      "category": "HomeAndKitchen",
+      "keyword": "robot vacuums",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0FSKZ9MMK",
+      "parentAsin": "B0HS65RRZT",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -885,33 +885,73 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 7.29,
-      "observedHigh90d": 7.29,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observedLow90d": 169.99,
+      "observedHigh90d": 169.99,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 10
+      "dealScore": 7
     },
     {
-      "asin": "B0041RR0TW",
-      "title": "Logitech G F710 Wireless Gamepad with USB Nano Receiver - Grey/Black | 2.4 GHz wireless, USB nano-receiver, dual vibration feedback, 4-switch D-pad, PC compatible",
+      "asin": "B0DB8WZGSQ",
+      "title": "Ninja Blast Max Portable Blender, Twist & Go, 22oz, Lavender, BC251LD | Twist & Go removable 22-oz vessel. Auto-iQ Crush & Smoothie programs, cordless. Dishwasher safe, leakproof l",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0041RR0TW",
-      "imageUrl": "https://m.media-amazon.com/images/I/41mL6C5ob7L._SL160_.jpg",
-      "price": 27.99,
-      "referencePrice": 49.99,
+      "url": "https://www.amazon.com/dp/B0DB8WZGSQ",
+      "imageUrl": "https://m.media-amazon.com/images/I/41IhiVq+IKL._SL160_.jpg",
+      "price": 58.99,
+      "referencePrice": 99.99,
       "referenceType": "List Price:",
-      "discountPercent": 44,
-      "category": "VideoGames",
-      "keyword": "gaming controllers",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "discountPercent": 41,
+      "category": "HomeAndKitchen",
+      "keyword": "blenders",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B092CW6CWC",
+      "parentAsin": "B0DJCJLFN9",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Ends in ",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 58.99,
+      "observedHigh90d": 58.99,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 1
+    },
+    {
+      "asin": "B00T7TZSYS",
+      "title": "Jerzees -Men's NuBlend -Fleece -Sweatshirts & -Hoodies, Full Zip-Navy, X-Large",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B00T7TZSYS",
+      "imageUrl": "https://m.media-amazon.com/images/I/31Wbd45uTXL._SL160_.jpg",
+      "price": 10.54,
+      "referencePrice": 17.99,
+      "referenceType": "List Price:",
+      "discountPercent": 41,
+      "category": "Fashion",
+      "keyword": "hoodies",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0HGZWDNG9",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -924,73 +964,71 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 27.99,
-      "observedHigh90d": 27.99,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observedLow90d": 10.54,
+      "observedHigh90d": 10.54,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 4
+      "dealScore": 1
     },
     {
-      "asin": "B09TMCJL6B",
-      "title": "Kante 21.7\" Tall Concrete Planter, Large Round Bullet Pot, Pale Gray | Lightweight Cement Flower Pot with Drainage Hole, Weather-Resistant for Indoor Outdoor Use, Patio, Garden and",
+      "asin": "B00MYWGTGQ",
+      "title": "Melissa & Doug K\u2019s Kids, Flip Fish Stuffed Animal, Soft Baby Book, Multi-Textured Squeaking & Crinkling Infant Sensory Toys for Babies with Baby Mirror, Tummy Time Toys for Infants",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B09TMCJL6B",
-      "imageUrl": "https://m.media-amazon.com/images/I/31ewyl9AN4L._SL160_.jpg",
-      "price": 83.29,
-      "referencePrice": 145.69,
-      "referenceType": "Typical price:",
-      "discountPercent": 43,
+      "url": "https://www.amazon.com/dp/B00MYWGTGQ",
+      "imageUrl": "https://m.media-amazon.com/images/I/41MwDPgBexL._SL160_.jpg",
+      "price": 15.97,
+      "referencePrice": 26.99,
+      "referenceType": "List Price:",
+      "discountPercent": 41,
+      "category": "Baby",
+      "keyword": "baby toys",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 15.97,
+      "observedHigh90d": 15.97,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 1
+    },
+    {
+      "asin": "B0DC11RC2Y",
+      "title": "Greenworks 2100 PSI (1.2 GPM) Electric Pressure Washer",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0DC11RC2Y",
+      "imageUrl": "https://m.media-amazon.com/images/I/413w+O6PDEL._SL160_.jpg",
+      "price": 149.99,
+      "referencePrice": 249.99,
+      "referenceType": "List Price:",
+      "discountPercent": 40,
       "category": "GardenAndOutdoor",
-      "keyword": "planters",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "keyword": "pressure washers",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0HPT57ZWQ",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Limited time deal",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 83.29,
-      "observedHigh90d": 83.29,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 3
-    },
-    {
-      "asin": "B0CSZD5FCY",
-      "title": "SNAP CIRCUITS Flight Deck STEM Toy, Paper Airplane Launcher, Ages 8+ | Build a working paper airplane launcher and explore circuits, motors, motion and engineering through STEM pla",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0CSZD5FCY",
-      "imageUrl": "https://m.media-amazon.com/images/I/51fmi29lloL._SL160_.jpg",
-      "price": 15.59,
-      "referencePrice": 25.99,
-      "referenceType": "List Price:",
-      "discountPercent": 40,
-      "category": "ToysAndGames",
-      "keyword": "stem toys",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0DCW3WXZF",
+      "parentAsin": "B0GY9PLHCD",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -1003,164 +1041,9 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 15.59,
-      "observedHigh90d": 15.59,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 0
-    },
-    {
-      "asin": "B0000DJASY",
-      "title": "Nature Made Extra Strength Vitamin C 1000 mg Tablets, 100 Count | Adult Vitamin C Tablets for Immune Support and Antioxidant Support, 100 Day Supply",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0000DJASY",
-      "imageUrl": "https://m.media-amazon.com/images/I/41EvXqAQUAL._SL160_.jpg",
-      "price": 8.53,
-      "referencePrice": 14.29,
-      "referenceType": "List Price:",
-      "discountPercent": 40,
-      "category": "HealthPersonalCare",
-      "keyword": "vitamins",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B07DB64MQ2",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 8.53,
-      "observedHigh90d": 8.53,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 0
-    },
-    {
-      "asin": "B01G7KGT3S",
-      "title": "Nature Made Womens Gummy Multivitamins with Omega-3, 150 Gummies | Multivitamin for Women for Daily Nutritional Support, Strawberry, Lemon & Orange Flavors, 75 Day Supply",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B01G7KGT3S",
-      "imageUrl": "https://m.media-amazon.com/images/I/41V1vUTmWjL._SL160_.jpg",
-      "price": 16.74,
-      "referencePrice": 27.69,
-      "referenceType": "List Price:",
-      "discountPercent": 40,
-      "category": "HealthPersonalCare",
-      "keyword": "vitamins",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B082KZNFH4",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 16.74,
-      "observedHigh90d": 16.74,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 0
-    },
-    {
-      "asin": "B0G2TGZ867",
-      "title": "Nerf Minecraft Diamond Pickaxe Dart Blaster, Pull Back Priming, Foam Head, 8 Nerf Elite Darts, Ages 8+",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0G2TGZ867",
-      "imageUrl": "https://m.media-amazon.com/images/I/41IjHEGJS2L._SL160_.jpg",
-      "price": 13.79,
-      "referencePrice": 22.99,
-      "referenceType": "List Price:",
-      "discountPercent": 40,
-      "category": "ToysAndGames",
-      "keyword": "nerf blasters",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 13.79,
-      "observedHigh90d": 13.79,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 0
-    },
-    {
-      "asin": "B0HJ6XQN94",
-      "title": "Classic Sonic Collection - Nintendo Switch",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0HJ6XQN94",
-      "imageUrl": "https://m.media-amazon.com/images/I/51dwgO28olL._SL160_.jpg",
-      "price": 29.99,
-      "referencePrice": 49.99,
-      "referenceType": "List Price:",
-      "discountPercent": 40,
-      "category": "VideoGames",
-      "keyword": "nintendo switch games",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Limited time deal",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 29.99,
-      "observedHigh90d": 29.99,
-      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observedLow90d": 149.99,
+      "observedHigh90d": 149.99,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
@@ -1179,7 +1062,7 @@
       "discountPercent": 70,
       "category": "All",
       "keyword": "Watched ASIN",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
@@ -1200,7 +1083,7 @@
       "observedLow90d": 5.09,
       "observedHigh90d": 10.98,
       "firstSeenAt": "2026-12-03T15:41:24.564397+00:00",
-      "observationCount": 83,
+      "observationCount": 84,
       "priceChangeCount": 9,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
@@ -1218,7 +1101,7 @@
       "discountPercent": 60,
       "category": "Electronics",
       "keyword": "Watched ASIN",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
@@ -1240,7 +1123,7 @@
       "observedLow90d": 38.99,
       "observedHigh90d": 99.99,
       "firstSeenAt": "2026-11-25T23:41:13.517104+00:00",
-      "observationCount": 310,
+      "observationCount": 311,
       "priceChangeCount": 6,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
@@ -1742,7 +1625,7 @@
       "freeShipping": true,
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "repeat_observation",
+      "priceEvidence": "first_observation",
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
@@ -1780,7 +1663,7 @@
       "freeShipping": true,
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "repeat_observation",
+      "priceEvidence": "first_observation",
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
@@ -1818,7 +1701,7 @@
       "freeShipping": true,
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "repeat_observation",
+      "priceEvidence": "first_observation",
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
@@ -2028,6 +1911,45 @@
       "dealScore": 20
     },
     {
+      "asin": "B00L26Y0R0",
+      "title": "Freshpet Dog Food, Multi-Protein Dog Meals, 3 lb.",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B00L26Y0R0",
+      "imageUrl": "https://m.media-amazon.com/images/I/51f7mCrCYGL._SL160_.jpg",
+      "price": 17.29,
+      "referencePrice": 41.98,
+      "referenceType": "Typical price:",
+      "discountPercent": 59,
+      "category": "All",
+      "keyword": "pet food",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0CGH9QDHV",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 17.29,
+      "observedHigh90d": 17.29,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 19
+    },
+    {
       "asin": "B07BF2XW1H",
       "title": "Crayola Ultimate Light Board White, Kids Drawing Tablet, Kids Holiday Gift | LED Drawing Board, Sketching Art Projector, Toys for Boys & Girls, Ages 6+",
       "retailer": "Amazon",
@@ -2107,23 +2029,23 @@
       "dealScore": 19
     },
     {
-      "asin": "B00L26Y0R0",
-      "title": "Freshpet Dog Food, Multi-Protein Dog Meals, 3 lb.",
+      "asin": "B00005249G",
+      "title": "BIC Round Stic Black Ballpoint Pens, Medium Point, 1.0mm, 10-Count | Bulk Pack for Office or School, Flexible Round Barrel for Comfort, Smooth Ink for Consistent Writing, Dependabl",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B00L26Y0R0",
-      "imageUrl": "https://m.media-amazon.com/images/I/51f7mCrCYGL._SL160_.jpg",
-      "price": 17.29,
-      "referencePrice": 41.98,
-      "referenceType": "Typical price:",
-      "discountPercent": 59,
-      "category": "All",
-      "keyword": "pet food",
-      "checkedAt": "2026-12-06T03:11:13.367611+00:00",
+      "url": "https://www.amazon.com/dp/B00005249G",
+      "imageUrl": "https://m.media-amazon.com/images/I/51CAeXcZj-L._SL160_.jpg",
+      "price": 1.59,
+      "referencePrice": 3.75,
+      "referenceType": "List Price:",
+      "discountPercent": 58,
+      "category": "OfficeProducts",
+      "keyword": "pens",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0CGH9QDHV",
+      "parentAsin": "B0GH483GNL",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -2136,14 +2058,14 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 17.29,
-      "observedHigh90d": 17.29,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
-      "observationCount": 2,
+      "observedLow90d": 1.59,
+      "observedHigh90d": 1.59,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 19
+      "dealScore": 18
     },
     {
       "asin": "B09MGC868K",
@@ -2295,45 +2217,6 @@
       "observedLow90d": 23.09,
       "observedHigh90d": 23.09,
       "firstSeenAt": "2026-12-06T02:41:12.538286+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 18
-    },
-    {
-      "asin": "B00005249G",
-      "title": "BIC Round Stic Black Ballpoint Pens, Medium Point, 1.0mm, 10-Count | Bulk Pack for Office or School, Flexible Round Barrel for Comfort, Smooth Ink for Consistent Writing, Dependabl",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B00005249G",
-      "imageUrl": "https://m.media-amazon.com/images/I/51CAeXcZj-L._SL160_.jpg",
-      "price": 1.59,
-      "referencePrice": 3.75,
-      "referenceType": "List Price:",
-      "discountPercent": 58,
-      "category": "OfficeProducts",
-      "keyword": "pens",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0GH483GNL",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 1.59,
-      "observedHigh90d": 1.59,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
@@ -2777,8 +2660,8 @@
       "referenceType": "List Price:",
       "discountPercent": 45,
       "category": "All",
-      "keyword": "baby wipes",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "keyword": "Watched ASIN",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
@@ -2799,7 +2682,7 @@
       "observedLow90d": 20.85,
       "observedHigh90d": 37.88,
       "firstSeenAt": "2026-11-13T04:05:48.397671+00:00",
-      "observationCount": 594,
+      "observationCount": 595,
       "priceChangeCount": 20,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
@@ -2950,7 +2833,7 @@
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 25.18,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 25.18,
@@ -2990,7 +2873,7 @@
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "dealBadge": "Ends in ",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 139.0,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 139.0,
@@ -3030,7 +2913,7 @@
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "dealBadge": "Ends in ",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 59.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 59.99,
@@ -3171,8 +3054,8 @@
       "referenceType": "List Price:",
       "discountPercent": 42,
       "category": "All",
-      "keyword": "hand soap",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "keyword": "Watched ASIN",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
@@ -3193,7 +3076,7 @@
       "observedLow90d": 10.32,
       "observedHigh90d": 18.72,
       "firstSeenAt": "2026-11-13T17:09:55.625787+00:00",
-      "observationCount": 615,
+      "observationCount": 616,
       "priceChangeCount": 9,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
@@ -3275,46 +3158,6 @@
       "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 11
-    },
-    {
-      "asin": "B0F2QBH8SB",
-      "title": "BISSELL PowerClean 200W Self-Standing Cordless Vacuum, 4173 | Wall mount for storage; tangle-free brush roll; bright headlights; upholstery tool; removable battery",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0F2QBH8SB",
-      "imageUrl": "https://m.media-amazon.com/images/I/41CGBcYScVL._SL160_.jpg",
-      "price": 118.79,
-      "referencePrice": 199.99,
-      "referenceType": "List Price:",
-      "discountPercent": 41,
-      "category": "HomeAndKitchen",
-      "keyword": "cordless vacuums",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0HS8Q8PBF",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Ends in ",
-      "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 118.79,
-      "previousDifferentPrice": 119.99,
-      "previousDifferentPriceAt": "2026-11-19T08:11:14.362205+00:00",
-      "observedLow90d": 118.79,
-      "observedHigh90d": 199.99,
-      "firstSeenAt": "2026-11-17T20:50:25.173350+00:00",
-      "observationCount": 591,
-      "priceChangeCount": 5,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
       "dealScore": 11
@@ -3485,8 +3328,8 @@
       "referenceType": "List Price:",
       "discountPercent": 40,
       "category": "All",
-      "keyword": "cleaning supplies",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "keyword": "Watched ASIN",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
@@ -3507,8 +3350,86 @@
       "observedLow90d": 2.85,
       "observedHigh90d": 4.99,
       "firstSeenAt": "2026-11-17T20:50:25.173350+00:00",
-      "observationCount": 601,
+      "observationCount": 602,
       "priceChangeCount": 15,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 10
+    },
+    {
+      "asin": "B0H2K6W7P9",
+      "title": "EA SPORTS College Football 27 - Standard Edition PS5 |Disc I VideoGame",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0H2K6W7P9",
+      "imageUrl": "https://m.media-amazon.com/images/I/71ZGsxBczrL._SL160_.jpg",
+      "price": 34.97,
+      "referencePrice": 69.99,
+      "referenceType": "List Price:",
+      "discountPercent": 50,
+      "category": "VideoGames",
+      "keyword": "ps5 games",
+      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0H5KS154B",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 34.97,
+      "observedHigh90d": 34.97,
+      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 10
+    },
+    {
+      "asin": "B0C9L29ZYS",
+      "title": "Neutrogena Ultra Gentle Daily Face Moisturizer, Fragrance-Free, 3.4 fl. oz | Suitable for Sensitive Skin, Vitamin B3, Pro-Vitamin B5, Vitamin E, Hydrating Moisturizer",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0C9L29ZYS",
+      "imageUrl": "https://m.media-amazon.com/images/I/31yvSIDDmVL._SL160_.jpg",
+      "price": 7.29,
+      "referencePrice": 14.69,
+      "referenceType": "List Price:",
+      "discountPercent": 50,
+      "category": "Beauty",
+      "keyword": "moisturizer",
+      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0FSKZ9MMK",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 7.29,
+      "observedHigh90d": 7.29,
+      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
       "dealScore": 10
@@ -3541,7 +3462,7 @@
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "dealBadge": "Limited time deal",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 59.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 59.99,
@@ -3549,45 +3470,6 @@
       "firstSeenAt": "2026-12-06T05:41:14.651746+00:00",
       "observationCount": 2,
       "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 10
-    },
-    {
-      "asin": "B0CN86DV9L",
-      "title": "Finish Quantum Dishwasher Pods, Dish Detergent, Fresh Scent, 84ct | Dishwasher Detergent Dish Soap, Dishwasher Tabs, Dish Detergent Pods, Removes 24HR Dried-On Stains & Grease",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0CN86DV9L",
-      "imageUrl": "https://m.media-amazon.com/images/I/51f+0jnhR4L._SL160_.jpg",
-      "price": 13.71,
-      "referencePrice": 22.94,
-      "referenceType": "List Price:",
-      "discountPercent": 40,
-      "category": "All",
-      "keyword": "dishwasher pods",
-      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0H9KSKYB4",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 13.71,
-      "previousDifferentPrice": 16.98,
-      "previousDifferentPriceAt": "2026-11-15T02:28:08.941433+00:00",
-      "observedLow90d": 13.71,
-      "observedHigh90d": 19.98,
-      "firstSeenAt": "2026-11-13T09:55:52.915861+00:00",
-      "observationCount": 610,
-      "priceChangeCount": 3,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
       "dealScore": 10
@@ -3619,7 +3501,7 @@
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 34.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 34.99,
@@ -4019,45 +3901,6 @@
       "observedLow90d": 34.99,
       "observedHigh90d": 34.99,
       "firstSeenAt": "2026-12-06T01:41:14.112214+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 10
-    },
-    {
-      "asin": "B071DTR1RV",
-      "title": "Melissa & Doug Keys and Cars Rescue Garage Wooden Toy Vehicles Set | 7 Pcs, Portable 3-Bay Garage, 3 Colored Keys, 3 Vehicles, Motor Skill Building Pretend Play, Preschool Toys for",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B071DTR1RV",
-      "imageUrl": "https://m.media-amazon.com/images/I/41Kg6ae87jL._SL160_.jpg",
-      "price": 17.89,
-      "referencePrice": 35.99,
-      "referenceType": "List Price:",
-      "discountPercent": 50,
-      "category": "ToysAndGames",
-      "keyword": "toy vehicles",
-      "checkedAt": "2026-12-06T00:11:13.259121+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0H8T2CHD3",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 17.89,
-      "observedHigh90d": 17.89,
-      "firstSeenAt": "2026-12-06T00:11:13.259121+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
@@ -4763,6 +4606,85 @@
       "dealScore": 8
     },
     {
+      "asin": "B0BYF8PT3L",
+      "title": "Cuisinart Air Fryer, 6-Quart Basket Large Fryer with 5 Cooking Functions to Roast, Bake, Broil, Air Fry and Keep Warm, 5 Airfryer Presets, Dishwasher-Safe Parts, AIR-200NAS, Stainl",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0BYF8PT3L",
+      "imageUrl": "https://m.media-amazon.com/images/I/31chmkecPnL._SL160_.jpg",
+      "price": 79.95,
+      "referencePrice": 149.95,
+      "referenceType": "List Price:",
+      "discountPercent": 47,
+      "category": "HomeAndKitchen",
+      "keyword": "air fryers",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0DCNTFYHQ",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 79.95,
+      "observedHigh90d": 79.95,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 7
+    },
+    {
+      "asin": "B01N0ECQ5K",
+      "title": "Columbia Baby Girls Benton Springs Fleece Jacket, Pink Ice, X-Small | Benton Springs Fleece Jacket",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B01N0ECQ5K",
+      "imageUrl": "https://m.media-amazon.com/images/I/418Cn8oVNXL._SL160_.jpg",
+      "price": 24.0,
+      "referencePrice": 45.0,
+      "referenceType": "List Price:",
+      "discountPercent": 47,
+      "category": "Fashion",
+      "keyword": "kids clothing",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B01KK6N1FY",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Limited time deal",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 24.0,
+      "observedHigh90d": 24.0,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 7
+    },
+    {
       "asin": "B003OAJGJO",
       "title": "Crock-Pot Oval Manual Slow Cooker, Stainless Steel, 7-Quart | 7-Quart Capacity, Serves 8+ People, High/Low Cook Settings, Warm Setting, Removable Oval Stoneware",
       "retailer": "Amazon",
@@ -4802,23 +4724,23 @@
       "dealScore": 7
     },
     {
-      "asin": "B0BYF8PT3L",
-      "title": "Cuisinart Air Fryer, 6-Quart Basket Large Fryer with 5 Cooking Functions to Roast, Bake, Broil, Air Fry and Keep Warm, 5 Airfryer Presets, Dishwasher-Safe Parts, AIR-200NAS, Stainl",
+      "asin": "B09KZPS4ZX",
+      "title": "InUSA ENDURANCE Luggage with Spinner Wheels | Durable Lightweight Hardshell Suitcase, Spacious Travel Bag with Handle and Trolley | 20-Inch Carry On Small Luggage | Teal",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0BYF8PT3L",
-      "imageUrl": "https://m.media-amazon.com/images/I/31chmkecPnL._SL160_.jpg",
-      "price": 79.95,
-      "referencePrice": 149.95,
+      "url": "https://www.amazon.com/dp/B09KZPS4ZX",
+      "imageUrl": "https://m.media-amazon.com/images/I/418iadG-dxL._SL160_.jpg",
+      "price": 29.99,
+      "referencePrice": 55.99,
       "referenceType": "List Price:",
-      "discountPercent": 47,
-      "category": "HomeAndKitchen",
-      "keyword": "air fryers",
-      "checkedAt": "2026-12-06T02:41:12.538286+00:00",
+      "discountPercent": 46,
+      "category": "Luggage",
+      "keyword": "carry on luggage",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0DCNTFYHQ",
+      "parentAsin": "B0G7NGLLRX",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -4831,54 +4753,92 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 79.95,
-      "observedHigh90d": 79.95,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
-      "observationCount": 2,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 7
-    },
-    {
-      "asin": "B01N0ECQ5K",
-      "title": "Columbia Baby Girls Benton Springs Fleece Jacket, Pink Ice, X-Small | Benton Springs Fleece Jacket",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B01N0ECQ5K",
-      "imageUrl": "https://m.media-amazon.com/images/I/418Cn8oVNXL._SL160_.jpg",
-      "price": 24.0,
-      "referencePrice": 45.0,
-      "referenceType": "List Price:",
-      "discountPercent": 47,
-      "category": "Fashion",
-      "keyword": "kids clothing",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B01KK6N1FY",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Limited time deal",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 24.0,
-      "observedHigh90d": 24.0,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
+      "observedLow90d": 29.99,
+      "observedHigh90d": 29.99,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 7
+      "dealScore": 6
+    },
+    {
+      "asin": "B0CWS44STK",
+      "title": "Five Star Spiral Notebook, 2 Subject, College Ruled Paper, 6\" x 9.5\", 80 Sheets, Blue (840029CG1)",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0CWS44STK",
+      "imageUrl": "https://m.media-amazon.com/images/I/41dwGQfiBWL._SL160_.jpg",
+      "price": 2.69,
+      "referencePrice": 4.99,
+      "referenceType": "List Price:",
+      "discountPercent": 46,
+      "category": "OfficeProducts",
+      "keyword": "notebooks",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0FDN9C9J6",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 2.69,
+      "observedHigh90d": 2.69,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 6
+    },
+    {
+      "asin": "B0GYQ5F614",
+      "title": "Philips Avent Premium Connected Baby Monitor, 1080p Camera, 5\" HD Screen | For First-Time Parents, Wearable-Free Smart Baby Monitor, Sleep & Breathing Motion Tracking, Wall Mount, ",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0GYQ5F614",
+      "imageUrl": "https://m.media-amazon.com/images/I/51GdFksJYfL._SL160_.jpg",
+      "price": 162.44,
+      "referencePrice": 299.99,
+      "referenceType": "List Price:",
+      "discountPercent": 46,
+      "category": "Baby",
+      "keyword": "baby monitors",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Ends in ",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 162.44,
+      "observedHigh90d": 162.44,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 6
     },
     {
       "asin": "B01M3PPSQG",
@@ -4907,7 +4867,7 @@
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 17.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 17.99,
@@ -4946,7 +4906,7 @@
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 37.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 37.99,
@@ -5270,23 +5230,23 @@
       "dealScore": 6
     },
     {
-      "asin": "B09KZPS4ZX",
-      "title": "InUSA ENDURANCE Luggage with Spinner Wheels | Durable Lightweight Hardshell Suitcase, Spacious Travel Bag with Handle and Trolley | 20-Inch Carry On Small Luggage | Teal",
+      "asin": "B0787GLBMV",
+      "title": "Schick Hydro Silk Touch-Up Dermaplane Razor for Women Face, 3 Ct | Dermaplaning tool, exfoliating face razors for women, dermatologist tested, precision cover, stocking stuffers fo",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B09KZPS4ZX",
-      "imageUrl": "https://m.media-amazon.com/images/I/418iadG-dxL._SL160_.jpg",
-      "price": 29.99,
-      "referencePrice": 55.99,
+      "url": "https://www.amazon.com/dp/B0787GLBMV",
+      "imageUrl": "https://m.media-amazon.com/images/I/41IbS31IsOL._SL160_.jpg",
+      "price": 4.09,
+      "referencePrice": 7.49,
       "referenceType": "List Price:",
-      "discountPercent": 46,
-      "category": "Luggage",
-      "keyword": "carry on luggage",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
+      "discountPercent": 45,
+      "category": "Beauty",
+      "keyword": "beauty tools",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0G7NGLLRX",
+      "parentAsin": "B0BHMQLLR4",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -5295,37 +5255,36 @@
       "freeShipping": true,
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
+      "priceEvidence": "repeat_observation",
+      "priorObservedPrice": 4.09,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 29.99,
-      "observedHigh90d": 29.99,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
-      "observationCount": 1,
+      "observedLow90d": 4.09,
+      "observedHigh90d": 4.09,
+      "firstSeenAt": "2026-12-06T05:41:14.651746+00:00",
+      "observationCount": 2,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 6
+      "dealScore": 5
     },
     {
-      "asin": "B0CWS44STK",
-      "title": "Five Star Spiral Notebook, 2 Subject, College Ruled Paper, 6\" x 9.5\", 80 Sheets, Blue (840029CG1)",
+      "asin": "B0GKJZ864R",
+      "title": "HP DeskJet 2955 Color Inkjet Printer | Wireless | All-in-One | Easy Home Printing | Color Documents | Mobile Compatibility | Print, Scan & Copy | Ideal Home Use",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0CWS44STK",
-      "imageUrl": "https://m.media-amazon.com/images/I/41dwGQfiBWL._SL160_.jpg",
-      "price": 2.69,
-      "referencePrice": 4.99,
+      "url": "https://www.amazon.com/dp/B0GKJZ864R",
+      "imageUrl": "https://m.media-amazon.com/images/I/41nRKLHEx0L._SL160_.jpg",
+      "price": 49.89,
+      "referencePrice": 89.99,
       "referenceType": "List Price:",
-      "discountPercent": 46,
+      "discountPercent": 45,
       "category": "OfficeProducts",
-      "keyword": "notebooks",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
+      "keyword": "printers",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
       "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0FDN9C9J6",
       "seller": "Amazon.com",
       "sellerId": "ATVPDKIKX0DER",
       "soldByAmazon": true,
@@ -5338,28 +5297,28 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 2.69,
-      "observedHigh90d": 2.69,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
+      "observedLow90d": 49.89,
+      "observedHigh90d": 49.89,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 6
+      "dealScore": 5
     },
     {
-      "asin": "B0GYQ5F614",
-      "title": "Philips Avent Premium Connected Baby Monitor, 1080p Camera, 5\" HD Screen | For First-Time Parents, Wearable-Free Smart Baby Monitor, Sleep & Breathing Motion Tracking, Wall Mount, ",
+      "asin": "B0GMKNH4LB",
+      "title": "HP Envy 6555 Wireless All-in-One Color Inkjet Printer, Print, Scan, Copy, Duplex Printing Best-for-Home, 3 Month Trial of Instant Ink Included, AI-Capable (C2XR6A) Portobello",
       "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0GYQ5F614",
-      "imageUrl": "https://m.media-amazon.com/images/I/51GdFksJYfL._SL160_.jpg",
-      "price": 162.44,
-      "referencePrice": 299.99,
+      "url": "https://www.amazon.com/dp/B0GMKNH4LB",
+      "imageUrl": "https://m.media-amazon.com/images/I/41wB59XRGWL._SL160_.jpg",
+      "price": 99.89,
+      "referencePrice": 179.99,
       "referenceType": "List Price:",
-      "discountPercent": 46,
-      "category": "Baby",
-      "keyword": "baby monitors",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
+      "discountPercent": 45,
+      "category": "OfficeProducts",
+      "keyword": "printers",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
       "couponVerified": false,
       "couponCode": "",
       "possibleGlitch": false,
@@ -5377,14 +5336,14 @@
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
-      "observedLow90d": 162.44,
-      "observedHigh90d": 162.44,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
+      "observedLow90d": 99.89,
+      "observedHigh90d": 99.89,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
-      "dealScore": 6
+      "dealScore": 5
     },
     {
       "asin": "B0BZT443MB",
@@ -5412,7 +5371,7 @@
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 10.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 10.99,
@@ -5450,7 +5409,7 @@
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 99.0,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 99.0,
@@ -5495,45 +5454,6 @@
       "observedLow90d": 99.0,
       "observedHigh90d": 99.0,
       "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 5
-    },
-    {
-      "asin": "B0787GLBMV",
-      "title": "Schick Hydro Silk Touch-Up Dermaplane Razor for Women Face, 3 Ct | Dermaplaning tool, exfoliating face razors for women, dermatologist tested, precision cover, stocking stuffers fo",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0787GLBMV",
-      "imageUrl": "https://m.media-amazon.com/images/I/41IbS31IsOL._SL160_.jpg",
-      "price": 4.09,
-      "referencePrice": 7.49,
-      "referenceType": "List Price:",
-      "discountPercent": 45,
-      "category": "Beauty",
-      "keyword": "beauty tools",
-      "checkedAt": "2026-12-06T05:41:14.651746+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0BHMQLLR4",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 4.09,
-      "observedHigh90d": 4.09,
-      "firstSeenAt": "2026-12-06T05:41:14.651746+00:00",
       "observationCount": 1,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
@@ -5854,83 +5774,6 @@
       "dealScore": 5
     },
     {
-      "asin": "B0GKJZ864R",
-      "title": "HP DeskJet 2955 Color Inkjet Printer | Wireless | All-in-One | Easy Home Printing | Color Documents | Mobile Compatibility | Print, Scan & Copy | Ideal Home Use",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0GKJZ864R",
-      "imageUrl": "https://m.media-amazon.com/images/I/41nRKLHEx0L._SL160_.jpg",
-      "price": 49.89,
-      "referencePrice": 89.99,
-      "referenceType": "List Price:",
-      "discountPercent": 45,
-      "category": "OfficeProducts",
-      "keyword": "printers",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 49.89,
-      "observedHigh90d": 49.89,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 5
-    },
-    {
-      "asin": "B0GMKNH4LB",
-      "title": "HP Envy 6555 Wireless All-in-One Color Inkjet Printer, Print, Scan, Copy, Duplex Printing Best-for-Home, 3 Month Trial of Instant Ink Included, AI-Capable (C2XR6A) Portobello",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0GMKNH4LB",
-      "imageUrl": "https://m.media-amazon.com/images/I/41wB59XRGWL._SL160_.jpg",
-      "price": 99.89,
-      "referencePrice": 179.99,
-      "referenceType": "List Price:",
-      "discountPercent": 45,
-      "category": "OfficeProducts",
-      "keyword": "printers",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Ends in ",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 99.89,
-      "observedHigh90d": 99.89,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 5
-    },
-    {
       "asin": "B0CMDN4J6V",
       "title": "Hanes Women's Comfort Fit Scrub Pants, Moisture-Wicking Healthcare Scrubs for Women, 3 Pockets",
       "retailer": "Amazon",
@@ -6009,6 +5852,124 @@
       "dealScore": 5
     },
     {
+      "asin": "B0DP2FWKZ7",
+      "title": "adidas Men's Essentials Feel Cozy Fleece Hoodie, Wonder Alumina/White, Medium/Tall",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0DP2FWKZ7",
+      "imageUrl": "https://m.media-amazon.com/images/I/314slfVPHvL._SL160_.jpg",
+      "price": 28.14,
+      "referencePrice": 50.0,
+      "referenceType": "List Price:",
+      "discountPercent": 44,
+      "category": "Fashion",
+      "keyword": "hoodies",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0F7MN3Z5X",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 28.14,
+      "observedHigh90d": 28.14,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 4
+    },
+    {
+      "asin": "B0DC11BZKC",
+      "title": "Greenworks Electric Pressure Washer, 1900 PSI Max, 1.2 GPM Max | Includes 25\u00b0, 40\u00b0 tips, turbo nozzles, soap applicator, 20-FT kink-resistant hose, 35-FT power cord with GFCI",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0DC11BZKC",
+      "imageUrl": "https://m.media-amazon.com/images/I/41uTh+ibMEL._SL160_.jpg",
+      "price": 99.99,
+      "referencePrice": 179.99,
+      "referenceType": "List Price:",
+      "discountPercent": 44,
+      "category": "GardenAndOutdoor",
+      "keyword": "pressure washers",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0H9T2LDWF",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Limited time deal",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 99.99,
+      "observedHigh90d": 99.99,
+      "firstSeenAt": "2026-12-06T06:41:20.693604+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 4
+    },
+    {
+      "asin": "B0041RR0TW",
+      "title": "Logitech G F710 Wireless Gamepad with USB Nano Receiver - Grey/Black | 2.4 GHz wireless, USB nano-receiver, dual vibration feedback, 4-switch D-pad, PC compatible",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0041RR0TW",
+      "imageUrl": "https://m.media-amazon.com/images/I/41mL6C5ob7L._SL160_.jpg",
+      "price": 27.99,
+      "referencePrice": 49.99,
+      "referenceType": "List Price:",
+      "discountPercent": 44,
+      "category": "VideoGames",
+      "keyword": "gaming controllers",
+      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B092CW6CWC",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 27.99,
+      "observedHigh90d": 27.99,
+      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 4
+    },
+    {
       "asin": "B07S652B12",
       "title": "Shark Pet Cordless Stick Vacuum, 40-Min Runtime, Lightweight, Grey, IX141 | Powerful Suction, XL Dust Cup, LED Headlights, Removeable Handheld Vacuum for Carpet & Hard Floors, Crev",
       "retailer": "Amazon",
@@ -6036,7 +5997,7 @@
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
       "dealBadge": "Ends in ",
       "priceEvidence": "repeat_observation",
-      "priorObservedPrice": 168.99,
+      "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
       "observedLow90d": 168.99,
@@ -6113,7 +6074,7 @@
       "freeShipping": true,
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "repeat_observation",
+      "priceEvidence": "first_observation",
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
@@ -6190,7 +6151,7 @@
       "freeShipping": true,
       "shippingStatus": "amazon",
       "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "repeat_observation",
+      "priceEvidence": "first_observation",
       "priorObservedPrice": null,
       "previousDifferentPrice": null,
       "previousDifferentPriceAt": null,
@@ -6244,85 +6205,6 @@
       "dealScore": 4
     },
     {
-      "asin": "B0DP2FWKZ7",
-      "title": "adidas Men's Essentials Feel Cozy Fleece Hoodie, Wonder Alumina/White, Medium/Tall",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0DP2FWKZ7",
-      "imageUrl": "https://m.media-amazon.com/images/I/314slfVPHvL._SL160_.jpg",
-      "price": 28.14,
-      "referencePrice": 50.0,
-      "referenceType": "List Price:",
-      "discountPercent": 44,
-      "category": "Fashion",
-      "keyword": "hoodies",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0F7MN3Z5X",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 28.14,
-      "observedHigh90d": 28.14,
-      "firstSeenAt": "2026-12-06T02:11:12.561081+00:00",
-      "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 4
-    },
-    {
-      "asin": "B0DC11BZKC",
-      "title": "Greenworks Electric Pressure Washer, 1900 PSI Max, 1.2 GPM Max | Includes 25\u00b0, 40\u00b0 tips, turbo nozzles, soap applicator, 20-FT kink-resistant hose, 35-FT power cord with GFCI",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0DC11BZKC",
-      "imageUrl": "https://m.media-amazon.com/images/I/41uTh+ibMEL._SL160_.jpg",
-      "price": 99.99,
-      "referencePrice": 179.99,
-      "referenceType": "List Price:",
-      "discountPercent": 44,
-      "category": "GardenAndOutdoor",
-      "keyword": "pressure washers",
-      "checkedAt": "2026-12-06T02:11:12.561081+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0H9T2LDWF",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Limited time deal",
-      "priceEvidence": "first_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 99.99,
-      "observedHigh90d": 99.99,
-      "firstSeenAt": "2026-12-06T00:41:12.242440+00:00",
-      "observationCount": 2,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 4
-    },
-    {
       "asin": "B0F3DYK14H",
       "title": "Yankee Candle Salted Caramel Scented Candle, 22oz Large Jar | Up to 150 Hour Burn Time, Room Filling Fragrance, Long-Lasting Scent, Premium Plant Wax Blend, Consistent Burn, Giftab",
       "retailer": "Amazon",
@@ -6361,6 +6243,86 @@
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
       "dealScore": 4
+    },
+    {
+      "asin": "B0B89P16MC",
+      "title": "Shark FlexStyle, Air Multi-Styler & Hair Drying System, Stone, HD430 | No Heat Damage, One Twist between Dryer & Styler, Coanda Curlers, 4 Heat/3 Airflow Settings, Cool Shot",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0B89P16MC",
+      "imageUrl": "https://m.media-amazon.com/images/I/31ZqPrlwxbL._SL160_.jpg",
+      "price": 199.0,
+      "referencePrice": 349.99,
+      "referenceType": "List Price:",
+      "discountPercent": 43,
+      "category": "Beauty",
+      "keyword": "hair styling tools",
+      "checkedAt": "2026-12-06T06:41:20.693604+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0H4RVJ485",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Ends in ",
+      "priceEvidence": "repeat_observation",
+      "priorObservedPrice": 199.0,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 199.0,
+      "observedHigh90d": 199.0,
+      "firstSeenAt": "2026-11-28T21:41:12.271401+00:00",
+      "observationCount": 205,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 3
+    },
+    {
+      "asin": "B09TMCJL6B",
+      "title": "Kante 21.7\" Tall Concrete Planter, Large Round Bullet Pot, Pale Gray | Lightweight Cement Flower Pot with Drainage Hole, Weather-Resistant for Indoor Outdoor Use, Patio, Garden and",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B09TMCJL6B",
+      "imageUrl": "https://m.media-amazon.com/images/I/31ewyl9AN4L._SL160_.jpg",
+      "price": 83.29,
+      "referencePrice": 145.69,
+      "referenceType": "Typical price:",
+      "discountPercent": 43,
+      "category": "GardenAndOutdoor",
+      "keyword": "planters",
+      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0HPT57ZWQ",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Limited time deal",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 83.29,
+      "observedHigh90d": 83.29,
+      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 3
     },
     {
       "asin": "B078NN17K3",
@@ -6435,46 +6397,6 @@
       "observedHigh90d": 16.99,
       "firstSeenAt": "2026-12-06T05:41:14.651746+00:00",
       "observationCount": 1,
-      "priceChangeCount": 1,
-      "observedPriceDropPercent": 0,
-      "newObservedLow": false,
-      "dealScore": 3
-    },
-    {
-      "asin": "B0B89P16MC",
-      "title": "Shark FlexStyle, Air Multi-Styler & Hair Drying System, Stone, HD430 | No Heat Damage, One Twist between Dryer & Styler, Coanda Curlers, 4 Heat/3 Airflow Settings, Cool Shot",
-      "retailer": "Amazon",
-      "url": "https://www.amazon.com/dp/B0B89P16MC",
-      "imageUrl": "https://m.media-amazon.com/images/I/31ZqPrlwxbL._SL160_.jpg",
-      "price": 199.0,
-      "referencePrice": 349.99,
-      "referenceType": "List Price:",
-      "discountPercent": 43,
-      "category": "Beauty",
-      "keyword": "beauty tools",
-      "checkedAt": "2026-12-06T05:41:14.651746+00:00",
-      "couponVerified": false,
-      "couponCode": "",
-      "possibleGlitch": false,
-      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
-      "parentAsin": "B0H4RVJ485",
-      "seller": "Amazon.com",
-      "sellerId": "ATVPDKIKX0DER",
-      "soldByAmazon": true,
-      "fulfilledByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon",
-      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
-      "dealBadge": "Ends in ",
-      "priceEvidence": "repeat_observation",
-      "priorObservedPrice": null,
-      "previousDifferentPrice": null,
-      "previousDifferentPriceAt": null,
-      "observedLow90d": 199.0,
-      "observedHigh90d": 199.0,
-      "firstSeenAt": "2026-11-28T21:41:12.271401+00:00",
-      "observationCount": 204,
       "priceChangeCount": 1,
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
@@ -6675,27 +6597,122 @@
       "observedPriceDropPercent": 0,
       "newObservedLow": false,
       "dealScore": 3
+    },
+    {
+      "asin": "B0F2QBH8SB",
+      "title": "BISSELL PowerClean 200W Self-Standing Cordless Vacuum, 4173 | Wall mount for storage; tangle-free brush roll; bright headlights; upholstery tool; removable battery",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0F2QBH8SB",
+      "imageUrl": "https://m.media-amazon.com/images/I/41CGBcYScVL._SL160_.jpg",
+      "price": 118.79,
+      "referencePrice": 199.99,
+      "referenceType": "List Price:",
+      "discountPercent": 41,
+      "category": "HomeAndKitchen",
+      "keyword": "cordless vacuums",
+      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0HS8Q8PBF",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "dealBadge": "Ends in ",
+      "priceEvidence": "repeat_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": 119.99,
+      "previousDifferentPriceAt": "2026-11-19T08:11:14.362205+00:00",
+      "observedLow90d": 118.79,
+      "observedHigh90d": 199.99,
+      "firstSeenAt": "2026-11-17T20:50:25.173350+00:00",
+      "observationCount": 591,
+      "priceChangeCount": 5,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 1
+    },
+    {
+      "asin": "B0CSZD5FCY",
+      "title": "SNAP CIRCUITS Flight Deck STEM Toy, Paper Airplane Launcher, Ages 8+ | Build a working paper airplane launcher and explore circuits, motors, motion and engineering through STEM pla",
+      "retailer": "Amazon",
+      "url": "https://www.amazon.com/dp/B0CSZD5FCY",
+      "imageUrl": "https://m.media-amazon.com/images/I/51fmi29lloL._SL160_.jpg",
+      "price": 15.59,
+      "referencePrice": 25.99,
+      "referenceType": "List Price:",
+      "discountPercent": 40,
+      "category": "ToysAndGames",
+      "keyword": "stem toys",
+      "checkedAt": "2026-12-06T06:11:12.705932+00:00",
+      "couponVerified": false,
+      "couponCode": "",
+      "possibleGlitch": false,
+      "verification": "Amazon API offer snapshot; checkout price, coupons and historical pricing not independently verified",
+      "parentAsin": "B0DCW3WXZF",
+      "seller": "Amazon.com",
+      "sellerId": "ATVPDKIKX0DER",
+      "soldByAmazon": true,
+      "fulfilledByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon",
+      "shippingBasis": "Sold by Amazon (API seller field); ships free with Prime",
+      "priceEvidence": "first_observation",
+      "priorObservedPrice": null,
+      "previousDifferentPrice": null,
+      "previousDifferentPriceAt": null,
+      "observedLow90d": 15.59,
+      "observedHigh90d": 15.59,
+      "firstSeenAt": "2026-12-06T06:11:12.705932+00:00",
+      "observationCount": 1,
+      "priceChangeCount": 1,
+      "observedPriceDropPercent": 0,
+      "newObservedLow": false,
+      "dealScore": 0
     }
   ],
-  "newOrChangedLeads": 40,
+  "newOrChangedLeads": 45,
   "observedPriceDrops": 0,
-  "newCandidates": 1,
+  "newCandidates": 2,
   "watchlist": {
     "asins": 0,
     "keywords": 0,
     "watchedInFeed": 0
   },
   "shippingFilter": {
-    "kept": 172,
-    "excludedThirdParty": 34,
+    "kept": 157,
+    "excludedThirdParty": 39,
     "keptUnknownSeller": 0,
     "examplesExcluded": [
       {
-        "asin": "B0HRTWNMW4",
-        "title": "Robot Vacuum and Mop, 12000Pa Suction, 90-Day Self-Empty, for Pet Hair | Anti-Tangle Brush",
-        "price": 249.99,
-        "discountPercent": 75,
-        "seller": "zhenxingyao",
+        "asin": "B07X7MC5LQ",
+        "title": "BY BENYAR Men's Chronograph Waterproof Luminous Date Watches Stainless Steel Bracelet Larg",
+        "price": 43.98,
+        "discountPercent": 85,
+        "seller": "Watch Brand Pavilion",
+        "reason": "Third-party seller (shipping not verified free)"
+      },
+      {
+        "asin": "B0HJ8H9CMZ",
+        "title": "Robot Vacuum and Mop Combo: 13000Pa Suction, LIDAR Navigation, Self Empty | Alexa/APP/Voic",
+        "price": 259.99,
+        "discountPercent": 70,
+        "seller": "HanHaoDongMoYuan20J-US",
+        "reason": "Third-party seller (shipping not verified free)"
+      },
+      {
+        "asin": "B0HL9B1L79",
+        "title": "Cordless Car Vacuum Cleaner: 7-in-1 & 16000Pa Suction - Soot Black | Brushless Motor - LED",
+        "price": 39.99,
+        "discountPercent": 70,
+        "seller": "Yence Limited",
         "reason": "Third-party seller (shipping not verified free)"
       },
       {
@@ -6707,51 +6724,35 @@
         "reason": "Third-party seller (shipping not verified free)"
       },
       {
-        "asin": "B0H2THF616",
-        "title": "Leaf Blower Cordless: 780CFM 6 Speeds Powerful Electric Leaf Blower | 2*21V Battery&Fast C",
-        "price": 99.99,
+        "asin": "B0CGX3KN95",
+        "title": "LN LENQIN Mens Watches Military Sport Analog Quartz Watch for Men",
+        "price": 9.99,
+        "discountPercent": 67,
+        "seller": "BIDEN WATCHES US",
+        "reason": "Third-party seller (shipping not verified free)"
+      },
+      {
+        "asin": "B0D2WTLSQK",
+        "title": "Sunzel Women's High Waisted Hidden Butt Lifting Scrunch Workout Leggings | 25-inch inseam,",
+        "price": 18.97,
         "discountPercent": 62,
-        "seller": "XiangHongBoLingZhen-US",
+        "seller": "Woot",
         "reason": "Third-party seller (shipping not verified free)"
       },
       {
-        "asin": "B0HFJR7B6T",
-        "title": "SenCre Nugget Ice Maker Countertop 40Lbs/24H Chewable Pellet Crushed Ice | Ice Ready in 5-",
-        "price": 169.99,
-        "discountPercent": 60,
-        "seller": "GOWINSTORE",
+        "asin": "B00DTIGWV6",
+        "title": "Parent's Choice Gentle Clean Fragrance-free Unscented No Scent Baby Wet Wipes Suitable for",
+        "price": 5.55,
+        "discountPercent": 62,
+        "seller": "Legacy Edit",
         "reason": "Third-party seller (shipping not verified free)"
       },
       {
-        "asin": "B0HRVD91H2",
-        "title": "Electric Razor for Men: 10,000RPM Shaver with Upgraded Curved Foil | Low-Noise High-Torque",
-        "price": 29.99,
-        "discountPercent": 60,
-        "seller": "Daja vu.llc",
-        "reason": "Third-party seller (shipping not verified free)"
-      },
-      {
-        "asin": "B0HFZZFQYS",
-        "title": "Cordless Vacuum Cleaner, 300AW/65Min Vacuum Cleaners for Home Stick Vacuum | 20-inch Hose,",
-        "price": 99.99,
+        "asin": "B083GCRMBP",
+        "title": "HomeTop Women's Fuzzy Curly Fur Loafer Slippers, Grey 7-8 US | Non-slip, Indoor and Outdoo",
+        "price": 9.46,
         "discountPercent": 57,
-        "seller": "Softya",
-        "reason": "Third-party seller (shipping not verified free)"
-      },
-      {
-        "asin": "B0H7QWPWGH",
-        "title": "Lefant M210 OMNI Robot Vacuum and Mop, 20,000Pa Suction | Tangle-Free Roller, Self-Cleanin",
-        "price": 219.99,
-        "discountPercent": 56,
-        "seller": "Clean Robot Hong Kong Technology Co.,Limited",
-        "reason": "Third-party seller (shipping not verified free)"
-      },
-      {
-        "asin": "B0CPB3QQHX",
-        "title": "HEYDUDE Women's Austin Lift Classic Slip On Loafers, Tan, Size 5 | Leather Or Suede Uppers",
-        "price": 35.0,
-        "discountPercent": 56,
-        "seller": "Hey Dude Official",
+        "seller": "HomeTop",
         "reason": "Third-party seller (shipping not verified free)"
       }
     ],
