@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-06T19:11:12.297030+00:00",
+  "updated": "2026-12-06T19:41:12.904030+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0DP2FWKZ7",
+      "title": "adidas Men's Essentials Feel Cozy Fleece Hoodie, Wonder Alumina/White, Medium/Tall",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0DP2FWKZ7",
+      "imageUrl": "https://m.media-amazon.com/images/I/314slfVPHvL._SL160_.jpg",
+      "price": 28.13,
+      "referencePrice": 50.0,
+      "discountPercent": 44,
+      "dealScore": 4,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 28.14,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-06T19:41:12.904030+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B07JQM7C28",
       "title": "DEWALT 20V MAX Orbital Sander, Tool Only (DCW210B) | Brushless motor, dust collection",
