@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-07T02:11:13.842212+00:00",
-  "changes": [],
+  "updated": "2026-12-07T02:41:14.114165+00:00",
+  "changes": [
+    {
+      "asin": "B00I5FWWPI",
+      "title": "Green Mountain Dark Magic Coffee, K-Cup Pods, 72 Count | Dark roast, Dried fruit & dark chocolate notes, Responsibly sourced, Kosher, Compatible with all Keurig brewers",
+      "previousObservedPrice": 34.68,
+      "currentObservedPrice": 24.23,
+      "dropPercent": 30.1,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T02:41:14.114165+00:00",
+      "url": "https://www.amazon.com/dp/B00I5FWWPI",
+      "seller": "Amazon Resale",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
