@@ -332,7 +332,7 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertNotIn('already in this list', INDEX)
         self.assertNotIn('They also appear automatically in Ready to Post', INDEX)
         self.assertIn('you saved a product link for on the Leads tab', INDEX)
-        self.assertIn('Link saved — added to Ready to Post', INDEX)
+        self.assertIn('Moved to Ready to Post ✓', INDEX)
         self.assertIn('Saved & sent to Ready to Post', INDEX)
         self.assertIn('function passCommunityLead(', INDEX)
         self.assertIn('data/deals.json', INDEX)
@@ -483,8 +483,8 @@ class ReadyToPostRouting(unittest.TestCase):
     def test_leads_tab_save_is_the_ready_to_post_handoff(self):
         apply = INDEX[INDEX.find('function applyCardProductLink('):INDEX.find('function communityDealLink(')]
         self.assertIn("fromLeads=!!card.closest('#panel-leads,#leaditems')", apply)
-        self.assertIn('Link saved — added to Ready to Post', apply)
-        self.assertIn('Saved & sent to Ready to Post', apply)
+        self.assertIn('Moved to Ready to Post ✓', apply)
+        self.assertIn('Moved to Ready to Post ✓', apply)
         self.assertIn('showMovedToast(', apply)
         self.assertNotIn("selectTab('posting')", apply)
         self.assertIn('onUndo', apply)

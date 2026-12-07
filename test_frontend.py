@@ -167,8 +167,8 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('syncSavedProductLinkViews()',apply)
         self.assertNotIn("selectTab('posting')",apply)
         self.assertIn('window.scrollTo(0,y)',apply)
-        self.assertIn('Link saved — added to Ready to Post',apply)
-        self.assertIn('Saved & sent to Ready to Post',apply)
+        self.assertIn('Moved to Ready to Post ✓',apply)
+        self.assertIn('Moved to Ready to Post ✓',apply)
         posting=html[html.find('function communityPostingItems()'):html.find('function renderPostingQueue()')]
         self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
         self.assertNotIn('Community finds appear here automatically',html)
