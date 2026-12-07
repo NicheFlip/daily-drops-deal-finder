@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-07T12:11:14.174780+00:00",
-  "candidates": [
-    {
-      "asin": "B0FB3P6H48",
-      "title": "Portable Outdoor-Projector [Official Apps/60W Dolby Audio/Ultra-Bright/AI Auto Focus], Projector-4K with WiFi and Bluetooth, ONOAYO Movie Proyector Smart TV OS 3.0, Supports PS5, H",
-      "category": "Electronics",
-      "url": "https://www.amazon.com/dp/B0FB3P6H48",
-      "imageUrl": "https://m.media-amazon.com/images/I/41RyYXLBfzL._SL160_.jpg",
-      "price": 199.99,
-      "referencePrice": 402.99,
-      "discountPercent": 50,
-      "dealScore": 10,
-      "everydayEssential": false,
-      "reason": "Observed price drop",
-      "previousObservedPrice": 241.99,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-07T12:11:14.174780+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "ONOAYO HomeTheater",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-07T12:41:13.670778+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
