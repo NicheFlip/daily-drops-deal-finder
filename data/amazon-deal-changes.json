@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-07T00:41:12.954174+00:00",
-  "changes": [
-    {
-      "asin": "B0HFZZFQYS",
-      "title": "Cordless Vacuum Cleaner, 300AW/65Min Vacuum Cleaners for Home Stick Vacuum | 20-inch Hose, Auto Mode Wall and Mount Charging, LED Touchscreen, Self-Standing Vacumm Cleaner for Pet ",
-      "previousObservedPrice": 229.99,
-      "currentObservedPrice": 99.99,
-      "dropPercent": 56.5,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-07T00:41:12.954174+00:00",
-      "url": "https://www.amazon.com/dp/B0HFZZFQYS",
-      "seller": "Softya",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
+  "updated": "2026-12-07T01:11:22.019175+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }

@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T00:41:12.954174+00:00",
+  "updated": "2026-12-07T01:11:22.019175+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09XBVHCG7",
+      "title": "Under Armour Men's Charged Assert 10 4E, 001 Black, 8.5",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B09XBVHCG7",
+      "imageUrl": "https://m.media-amazon.com/images/I/31+RSafvaDL._SL160_.jpg",
+      "price": 39.99,
+      "referencePrice": 75.0,
+      "discountPercent": 47,
+      "dealScore": 7,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T01:11:22.019175+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Orva Stores",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0D22WSCN9",
       "title": "adidas Womens VL Court 3.0 Sportswear, Clear Pink/Ink/Gum, 6.5 | Casual Shoes, Skateboarding-Inspired, Low-Cut, T-Toe, Lace Closure, Lightweight Cushioning, Standard Fit, For Every",
