@@ -385,7 +385,7 @@ class ReadyToPostRouting(unittest.TestCase):
     def test_community_cards_show_source_and_unverified_warning(self):
         self.assertIn('post-source', INDEX)
         self.assertIn('Unverified community lead', INDEX)
-        self.assertIn('Spotted on ', INDEX)
+        self.assertIn('Spotted ', INDEX)  # card subtitle; captions themselves no longer mention sources
         # Active sources appear as operator shortcuts; DealNews is retired.
         self.assertNotIn('https://www.dealnews.com/', INDEX)
         self.assertNotIn('dealnews.com', INDEX.lower())

@@ -46,13 +46,14 @@ class HashtagParity(unittest.TestCase):
     def test_coupon_line_is_added_and_replaced(self):
         block = extract(INDEX, 'function setCouponLine', '\n')
         r = self.run_js(block + r"""
-const base='🔥 $5\n\nTitle\n\n👉 https://x\n\n#AmazonDeals #ToyDeals\nAs an Amazon Associate, I earn from qualifying purchases.';
+const cleanCoupon=v=>String(v||'').trim().toUpperCase();
+const base='🔥 Only $5.00 on Amazon Title\n\n👉 https://x #ad\n\n#AmazonDeals #DealFinds #SaveMoney #ToyDeals';
 const a=setCouponLine(base,'SAVE20'),b=setCouponLine(a,'NEW10'),c=setCouponLine(b,'');
 console.log(JSON.stringify([a,b,c]))""")
         a, b, c = r
-        self.assertIn('🏷 Use code SAVE20', a); self.assertIn('#CouponCode', a)
-        self.assertIn('🏷 Use code NEW10', b); self.assertNotIn('SAVE20', b); self.assertEqual(b.count('#CouponCode'), 1)
-        self.assertNotIn('Use code', c); self.assertNotIn('#CouponCode', c)
+        self.assertIn('🏷 USE CODE: SAVE20', a); self.assertIn('#CouponCode', a)
+        self.assertIn('🏷 USE CODE: NEW10', b); self.assertNotIn('SAVE20', b); self.assertEqual(b.count('#CouponCode'), 1)
+        self.assertNotIn('USE CODE', c); self.assertNotIn('#CouponCode', c)
 
 class NoOldHashtag(unittest.TestCase):
     def test_brand_hashtag_removed_everywhere(self):

@@ -104,5 +104,103 @@ if(typeof document!=='undefined'){
  else stampAffiliateAnchors();
 }
 if(typeof module!=='undefined'&&module.exports){
- module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage};
+ module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage,buildDealCaption,captionShortTitle,captionHashtags,isLegacyCaption,readyCaption};
 }
+
+// ---------------------------------------------------------------------------
+// One caption format for every post (dashboard Copy post / Post everywhere /
+// Ready to Post default caption + preview, Add a deal, shop "Share this find").
+// The Cloudflare Worker keeps an identical copy between the CAPTION-BUILDER
+// markers (tested for parity) because it is deployed as a single file.
+//
+//   🔥 Only $13.99 on Amazon (Reg. $37) Women’s Oversized Hoodies
+//   🏷 USE CODE: EFLZISPU
+//
+//   👉 https://link.amazon/B04gUneaA #ad
+//
+//   #AmazonDeals #CouponCode #DealFinds #SaveMoney
+// ---------------------------------------------------------------------------
+/*CAPTION-BUILDER-START*/
+const CAPTION_TOPICS=[[/\b(ps5|playstation|xbox|nintendo|switch 2|video ?games?|gaming)\b/,'#GamingDeals'],[/\b(lego|toys?|puzzles?|dolls?|plush|toysandgames|board games?)\b/,'#ToyDeals'],[/\b(kitchen|cookware|air fryer|blender|coffee|knife|knives|skillet|pans?|slow cooker|instant pot|homeandkitchen)\b/,'#KitchenDeals'],[/\b(headphones?|earbuds|laptop|tablet|ipad|tv|monitor|charger|camera|speaker|electronics|smart watch|doorbell|router)\b/,'#TechDeals'],[/\b(beauty|makeup|skincare|serum|lip|lipstick|mascara|fragrance|perfume|shampoo|hair)\b/,'#BeautyDeals'],[/\b(shirts?|shoes|sneakers?|jackets?|dress|pants|socks|hoodie|hoodies|pajamas?|leggings|fashion|boots)\b/,'#FashionDeals'],[/\b(dogs?|cats?|pets?|petsupplies|litter)\b/,'#PetDeals'],[/\b(baby|diapers?|toddler|wipes)\b/,'#BabyDeals'],[/\b(tools?|drill|socket|craftsman|dewalt|milwaukee|toolsandhomeimprovement)\b/,'#ToolDeals'],[/\b(office|pens?|notebooks?|paper|officeproducts|school supplies)\b/,'#OfficeDeals'],[/\b(home|decor|bedding|towels?|sheets|vacuum|storage|trash bags?|blanket)\b/,'#HomeDeals']];
+function captionCleanCode(v){const c=String(v||'').trim().replace(/\s+/g,'').toUpperCase();return /^[A-Z0-9][A-Z0-9_-]{1,29}$/.test(c)?c:''}
+function captionStoreName(d,link){
+ d=d||{};const given=String(d.store||d.retailer||'').trim();
+ if(/^(amazon|walmart)$/i.test(given))return given.charAt(0).toUpperCase()+given.slice(1).toLowerCase();
+ for(const u of [link,d.url,d.productUrl,d.link]){let host='';try{host=new URL(String(u||'')).hostname.toLowerCase().replace(/^www\./,'')}catch{}
+  if(/(^|\.)amazon\.com$|^amzn\.to$|^amzn\.com$|^a\.co$|^link\.amazon$/.test(host))return 'Amazon';
+  if(/(^|\.)walmart\.com$|^walmrt\.us$|^wmt\.co$|(^|\.)goto\.walmart\.com$/.test(host))return 'Walmart'}
+ if(/^[A-Z0-9]{10}$/.test(String(d.asin||'')))return 'Amazon';
+ if(given&&!/verify|other/i.test(given))return given;
+ return '';
+}
+// Deal price keeps cents ($13.99, $27.00). Reg. price drops .00 ($37) but keeps real cents ($37.50).
+function captionDealPrice(n){n=Number(n);return Number.isFinite(n)&&n>0?'$'+(Math.round(n*100)/100).toFixed(2):''}
+function captionRegPrice(n){n=Number(n);if(!Number.isFinite(n)||n<=0)return '';const r=Math.round(n*100)/100;return '$'+(Number.isInteger(r)?String(r):r.toFixed(2))}
+const CAPTION_REG_RE=/\(?\b(?:reg(?:ularly)?\.?|was|orig(?:inally)?\.?|valued at|list(?: price)?)\s*:?\s*\$\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?(?!\d)/i;
+function captionRegFromTitle(title){const m=String(title||'').match(CAPTION_REG_RE);if(!m)return 0;const n=Number(m[1].replace(/,/g,'')+(m[2]?'.'+m[2]:''));return n>0?n:0}
+function captionWasPrice(d){
+ d=d||{};const p=Number(d.price);
+ for(const k of ['wasPrice','listPrice','originalPrice','referencePrice']){const n=Number(d[k]);if(Number.isFinite(n)&&n>0&&p>0&&n>p)return n}
+ const t=captionRegFromTitle(d.title);return t>0&&p>0&&t>p?t:0;
+}
+function captionShortTitle(title,max=80){
+ let t=String(title||'').replace(/\s+/g,' ').trim();
+ // Leading blog tags: *HOT*, HOT!, [NEW], [SnS, AC], Price Drop:, RUN! …
+ for(let i=0;i<3;i++)t=t.replace(/^\s*(?:\[[^\]]{1,30}\]|\*[^*]{1,20}\*|(?:hot|wow|run|deal alert|price drop|back in stock|rare price drop|last day|ends today|today only)\s*[!:|–-])\s*/i,'');
+ // Leading price: "$8.09 | Name", "$12.88* | Name", "$69.99: Name"
+ t=t.replace(/^\$\s*\d[\d,]*(?:\.\d{1,2})?\*?\s*(?:or\s*\$\s*\d[\d,]*(?:\.\d{1,2})?\s*)?[|:]\s*/,'');
+ // Amazon-style "| extra description" and "…" tails
+ t=t.split(/\s+\|\s+/)[0];
+ // Price phrases inside the headline: "Only $13.99 on Amazon", "Just $9.99 Shipped", "- $14.29 AC", "$5"
+ t=t.replace(/\s*[-–—:,]?\s*\b(?:only|just|now|from|under|starting at|as low as)\s+\$\s*\d[\d,]*(?:\.\d{1,2})?\b/ig,'');
+ t=t.replace(/\s+\$\s*\d[\d,]*(?:\.\d{1,2})?\*?(?!\s*(?:off|value|cash|gift card)\b)(?=\s|$|[!?.,])/ig,'');
+ // Store phrases: "on Amazon", "at Walmart", "on Walmart.com"
+ t=t.replace(/\s*\b(?:on|at|@|from)\s+(?:amazon(?:\.com)?|walmart(?:\.com)?|target(?:\.com)?|woot|kohl'?s|best buy|ebay)(?=\s|$|[!?.,)])/ig,'');
+ t=t.replace(/\s*\+?\s*\b(?:shipped|free s&h|free shipping)(?:\s+(?:w\/|with)\s*[\w+]+)?(?:\s+or\s+(?:on\s+)?\$[\d+]+)?(?:\s+on\s+\$[\d+]+)?\b/ig,'').replace(/\s+\bac\b(?=\s|$)/g,'').replace(/\s+w\/\s*s&s\b/ig,'');
+ // Parentheses that only carry price / hype info: (Reg. $37), ($27 Value), (Great Baby Gift!)
+ t=t.replace(/\s*\(([^)]*)\)/g,(m,inner)=>/\breg(?:ularly)?\b|\bwas\b|valued?\b|\$\s*\d|%|\bgift\b|!/i.test(inner)?'':m);
+ t=t.replace(/\s*\[[^\]]*\]\s*/g,' ').replace(/\s+/g,' ').trim();
+ t=t.replace(/\s*\+\s*w\/.*$/i,'').replace(/[\s\-–—:,|~*+&]+$/,'').replace(/!+$/,'').trim();
+ t=t.replace(/^[\s\-–—:,|~*]+/,'');
+ if(t.length>max){const cut=t.slice(0,max),br=cut.replace(/\s+\S*$/,'');t=(br.length>=max*0.5?br:cut).replace(/[\s,;:\-–—|]+$/,'')+'…'}
+ return t;
+}
+function captionClipCoupon(d){d=d||{};return /clip(?:\s+\w+){0,4}\s+coupon|\bcoupon on (?:the )?page\b|\bclip\b[^.]{0,30}\bcoupon\b/i.test(String(d.couponNote||'')+' '+String(d.note||''))}
+function captionHashtags(d,store,code){
+ d=d||{};const tags=[],add=t=>{if(t&&!/^#dailydropswithheather$/i.test(t)&&tags.length<5&&!tags.some(x=>x.toLowerCase()===t.toLowerCase()))tags.push(t)};
+ add(store==='Amazon'?'#AmazonDeals':store==='Walmart'?'#WalmartDeals':store?'#'+store.replace(/[^A-Za-z0-9]/g,'')+'Deals':'#DealAlert');
+ if(code)add('#CouponCode');
+ add('#DealFinds');add('#SaveMoney');
+ const text=(captionShortTitle(d.title,400)+' '+String(d.category||'')).toLowerCase();
+ for(const [re,tag] of CAPTION_TOPICS){if(re.test(text)){add(tag);break}}
+ return tags;
+}
+function captionLink(d,link){
+ d=d||{};let raw=String(link||'').trim()||String(d.url||d.productUrl||d.link||'').trim();
+ if(typeof affiliateUrl==='function'){const tagged=affiliateUrl(raw,d.asin);if(tagged)raw=tagged}
+ if(!raw&&d.asin&&/^[A-Z0-9]{10}$/i.test(d.asin))raw='https://www.amazon.com/dp/'+String(d.asin).toUpperCase()+'?tag='+AFFILIATE_TAG;
+ return raw;
+}
+function buildDealCaption(d,link){
+ d=d||{};const nl='\n';
+ const url=captionLink(d,link);
+ const store=captionStoreName(d,url);
+ const price=captionDealPrice(d.price),was=captionWasPrice(d);
+ const code=captionCleanCode(d.couponCode||d.coupon);
+ const title=captionShortTitle(d.title);
+ let head='🔥 ';
+ if(price){head+='Only '+price+(store?' on '+store:'');if(was)head+=' (Reg. '+captionRegPrice(was)+')'}
+ else head+='Deal alert'+(store?' on '+store:'');
+ if(title)head+=' '+title;
+ const lines=[head];
+ if(code)lines.push('🏷 USE CODE: '+code);else if(captionClipCoupon(d))lines.push('🏷 Clip coupon on page');
+ lines.push('',('👉 '+url).trim()+' #ad','',captionHashtags(d,store,code).join(' '));
+ return lines.join(nl);
+}
+// Captions saved before the clean format (or auto-saved copies of them) carry filler like
+// "Spotted on Hip2Save", "Prices change fast", "Follow Daily Drops…" or a long disclosure line.
+// A caption Heather wrote herself without any of that is kept exactly as she typed it.
+const CAPTION_FILLER_RES=[/\bspotted on\b/i,/\bvia (?:slickdeals|hip2save|dealnews|bens bargains|techbargains|passionate penny pincher)\b/i,/\bunverified\b/i,/\bprices change fast\b/i,/\bprice checked\b/i,/\bfollow daily drops\b/i,/\bworth a closer look\b/i,/\bas an amazon associate\b/i,/\bmay earn a commission\b/i,/\(my price tracking\)/i,/\bsold by amazon · free shipping/i,/#dailydropswithheather/i];
+function isLegacyCaption(text){const t=String(text||'');return !!t.trim()&&CAPTION_FILLER_RES.some(re=>re.test(t))}
+function readyCaption(custom,d,link){const c=String(custom||'');return c.trim()&&!isLegacyCaption(c)?c:buildDealCaption(d,link)}
+/*CAPTION-BUILDER-END*/
