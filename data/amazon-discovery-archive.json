@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T15:11:16.107076+00:00",
+  "updated": "2026-12-07T15:41:13.392434+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0H3WNXCPW",
+      "title": "Kilgone 2026 New SDL40 Robot Vacuum and Mop, 13-Weeks Self-Emptying, White | Obstacle Avoidance, Dual Anti-Tangle Design, Smart LiDAR Mapping, 5G & 2.4G Wi-Fi",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0H3WNXCPW",
+      "imageUrl": "https://m.media-amazon.com/images/I/41gg2ZFfRfL._SL160_.jpg",
+      "price": 249.99,
+      "referencePrice": 999.99,
+      "discountPercent": 75,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T15:41:13.392434+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Woot",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B099X9277H",
       "title": "Method Dishwasher Detergent Packs, Lemon Mint, 30 count | Dishwasher Detergents, Dishwasher Pods, Scented Detergents, Method Lemon Mint Scent Pods Dishwasher Detergent 17.2 oz 30 p",
