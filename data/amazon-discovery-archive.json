@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T06:41:14.874163+00:00",
+  "updated": "2026-12-07T07:11:13.636122+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0FMBTJLX6",
+      "title": "Canon PIXMA TS6520 Wireless Color Inkjet Printer, 1.42\" OLED Display, White | Print, Scan, Copy, 1.42\u201d OLED Display, Intuitive Control Panel, Compact for Home Design",
+      "category": "OfficeProducts",
+      "url": "https://www.amazon.com/dp/B0FMBTJLX6",
+      "imageUrl": "https://m.media-amazon.com/images/I/21otfD1pi6L._SL160_.jpg",
+      "price": 60.95,
+      "referencePrice": 140.99,
+      "discountPercent": 57,
+      "dealScore": 17,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 79.0,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T07:11:13.636122+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "truedream",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B01HIUTCV2",
       "title": "Champion Men's Powerblend Fleece Pullover Hoodie, C Logo, Original Navy, Small",
