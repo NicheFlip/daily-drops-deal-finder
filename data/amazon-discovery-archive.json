@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T14:11:13.241197+00:00",
+  "updated": "2026-12-07T14:41:13.638990+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B078GLNW6P",
+      "title": "Champion Men's Powerblend Pullover Hoodie, Original Black | Medium, Classic Script Logo, Standard Fit, Midweight Fleece",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B078GLNW6P",
+      "imageUrl": "https://m.media-amazon.com/images/I/316HWtot0wL._SL160_.jpg",
+      "price": 29.84,
+      "referencePrice": 55.0,
+      "discountPercent": 46,
+      "dealScore": 6,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 30.34,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T14:41:13.638990+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Joli Group",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0FZGFTTCY",
       "title": "Sonic The Hedgehog Giant Metal Sonic Action Figure Toy 20-Inch Battle Set | Lights and Sounds | Also Includes 2.5-Inch Sonic Figure | 35th Anniversary Playset | Sonic Gifts for Kid",
