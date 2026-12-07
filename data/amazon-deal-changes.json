@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-07T14:41:13.638990+00:00",
-  "changes": [],
+  "updated": "2026-12-07T15:11:16.107076+00:00",
+  "changes": [
+    {
+      "asin": "B099X9277H",
+      "title": "Method Dishwasher Detergent Packs, Lemon Mint, 30 count | Dishwasher Detergents, Dishwasher Pods, Scented Detergents, Method Lemon Mint Scent Pods Dishwasher Detergent 17.2 oz 30 p",
+      "previousObservedPrice": 15.63,
+      "currentObservedPrice": 9.36,
+      "dropPercent": 40.1,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-07T15:11:16.107076+00:00",
+      "url": "https://www.amazon.com/dp/B099X9277H",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
