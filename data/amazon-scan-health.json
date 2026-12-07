@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-07T21:44:13.825946+00:00",
-  "lastScanAt": "2026-12-07T21:41:17.933571+00:00",
+  "checkedAt": "2026-12-07T21:56:15.240772+00:00",
+  "lastScanAt": "2026-12-07T21:53:17.305062+00:00",
   "status": "healthy",
-  "scannedProducts": 1587,
-  "requestsCompleted": 160,
+  "scannedProducts": 1560,
+  "requestsCompleted": 158,
   "publishedDeals": 150,
   "issues": []
 }
