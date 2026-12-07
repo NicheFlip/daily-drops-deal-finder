@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-07T16:11:14.533875+00:00",
-  "candidates": [
-    {
-      "asin": "B0BKQ451Z6",
-      "title": "Peach & Lily - Glass Skin Discovery Kit (4 Products) - 1 Cleanser, 1 Essence, 1 Serum & 1 Cream - Skin Care Set - Acne Routine - Travel Essentials - Self Care - Vegan & Cruelty Fre",
-      "category": "Beauty",
-      "url": "https://www.amazon.com/dp/B0BKQ451Z6",
-      "imageUrl": "https://m.media-amazon.com/images/I/4175X5g6BQL._SL160_.jpg",
-      "price": 23.4,
-      "referencePrice": 39.0,
-      "discountPercent": 40,
-      "dealScore": 0,
-      "everydayEssential": false,
-      "reason": "First observation",
-      "previousObservedPrice": null,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-07T16:11:14.533875+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "PEACH & LILY",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-07T16:41:15.590594+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
