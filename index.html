@@ -416,6 +416,28 @@ button:active,.btn:active{transform:scale(.97)}
 
 :root[data-theme="dark"] .dd-banner, :root[data-theme="dark"] .dd-banner p{color:var(--ng-ink)!important}
 :root[data-theme="dark"] .hist-line.up,:root[data-theme="dark"] .post-link-msg,:root[data-theme="dark"] .scan-card .scan-review button[data-judgment="no-deal"]{color:#FF9AA6!important}
+
+/* ===== GB-18: Wayfair open box & deal research (Leads tab) ===== */
+.wf-research{margin:0 0 16px;border:1px solid var(--ng-border);border-radius:16px;background:var(--ng-surface);box-shadow:var(--ng-shadow);overflow:hidden}
+.wf-research>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:14px 16px;min-height:52px;font-weight:800;color:var(--ng-wine);background:linear-gradient(135deg,var(--ng-surface-2),var(--ng-surface))}
+.wf-research>summary::-webkit-details-marker{display:none}
+.wf-research>summary::after{content:'▾';margin-left:auto;transition:transform .2s ease;color:var(--ng-muted)}
+.wf-research[open]>summary::after{transform:rotate(180deg)}
+.wf-research>summary .wf-title{font-size:1.05rem}
+.wf-research>summary small{font-weight:600;color:var(--ng-muted);font-size:.78rem}
+.wf-body{padding:4px 14px 14px}
+.wf-body .section-label{margin:12px 0 8px}
+.wf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.wf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wf-grid .wf-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:10px 10px;border-radius:12px;border:1px solid var(--ng-border);background:var(--ng-surface);color:var(--ng-ink);font-weight:750;font-size:.9rem;text-align:center;text-decoration:none;line-height:1.25;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.wf-grid .wf-btn:hover{transform:translateY(-1px);box-shadow:var(--ng-shadow-hover);border-color:var(--ng-coral)}
+.wf-grid .wf-btn:active{transform:scale(.98)}
+.wf-grid .wf-btn:focus-visible{outline:3px solid var(--ng-sun);outline-offset:2px}
+.wf-grid .wf-btn.wf-primary{grid-column:1/-1;background:linear-gradient(105deg,#820D31 0%,#B3162F 55%,#D7263D 100%);color:#fff;border-color:transparent;font-size:1.02rem;box-shadow:0 6px 16px rgba(130,13,49,.22)}
+.wf-tip{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--ng-sun-soft);color:var(--ng-ink);border:1px solid var(--ng-sun-edge)}
+.wf-note{margin:12px 0 0}
+:root[data-theme="dark"] .wf-grid .wf-btn{color:var(--ng-ink)}
+:root[data-theme="dark"] .wf-grid .wf-btn.wf-primary{color:#fff}
 </style></head>
 <body>
 <script>/* GB-16: apply saved theme before first paint (no flash) */(function(){try{var t=localStorage.getItem('dailyDropsThemeV1');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><header><div class="wrap"><div class="brand">Daily Drops <span>with Heather</span></div><p class="sub">Your deal workspace</p></div></header>
@@ -536,7 +558,32 @@ button:active,.btn:active{transform:scale(.97)}
 <div class="search-links" style="margin-top:16px"><a href="https://www.amazon.com/amazonwarehouse" target="_blank" rel="noopener noreferrer">Amazon Resale homepage ↗</a></div>
 </section>
 <section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" hidden>
-<h1>Community deal leads</h1><div class="search-links" style="margin:12px 0 16px"><a href="https://slickdeals.net/" target="_blank" rel="noopener noreferrer">Slickdeals ↗</a><a href="https://hip2save.com/" target="_blank" rel="noopener noreferrer">Hip2Save ↗</a><a href="https://www.passionatepennypincher.com/" target="_blank" rel="noopener noreferrer">Passionate Penny Pincher ↗</a><a href="https://www.bensbargains.com/" target="_blank" rel="noopener noreferrer">Ben’s Bargains ↗</a><a href="https://www.techbargains.com/" target="_blank" rel="noopener noreferrer">TechBargains ↗</a><a href="https://sales-aholic.com/deals" target="_blank" rel="noopener noreferrer">Open Sales-Aholic Deals ↗</a><a href="https://www.heavenlysteals.com/" target="_blank" rel="noopener noreferrer">Heavenly Steals ↗</a></div><p class="notice">These are third-party community posts, not verified Amazon or Walmart prices. They stay on this tab until you paste an exact Amazon or Walmart product link (full page or a short link like walmrt.us, wmt.co, amzn.to, or a.co) and tap Save link. That adds the deal to Ready to Post with your tag, and you stay right here. Tap Reset on the card, or Pass / Remove in Ready to Post, if it is not a fit.</p>
+<h1>Community deal leads</h1><div class="search-links" style="margin:12px 0 16px"><a href="https://slickdeals.net/" target="_blank" rel="noopener noreferrer">Slickdeals ↗</a><a href="https://hip2save.com/" target="_blank" rel="noopener noreferrer">Hip2Save ↗</a><a href="https://www.passionatepennypincher.com/" target="_blank" rel="noopener noreferrer">Passionate Penny Pincher ↗</a><a href="https://www.bensbargains.com/" target="_blank" rel="noopener noreferrer">Ben’s Bargains ↗</a><a href="https://www.techbargains.com/" target="_blank" rel="noopener noreferrer">TechBargains ↗</a><a href="https://sales-aholic.com/deals" target="_blank" rel="noopener noreferrer">Open Sales-Aholic Deals ↗</a><a href="https://www.heavenlysteals.com/" target="_blank" rel="noopener noreferrer">Heavenly Steals ↗</a></div>
+<details class="wf-research" id="wayfairResearch"><summary><span class="wf-title">🛋️ Wayfair open box &amp; deal searches</span><small>Research only · plain Wayfair links (no Wayfair affiliate yet)</small></summary>
+<div class="wf-body">
+<div class="wf-grid">
+<a class="wf-btn wf-primary" href="https://www.wayfair.com/daily-sales/clearance" target="_blank" rel="noopener noreferrer">📦 Wayfair Open Box &amp; Clearance <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.wayfair.com/daily-sales/closeout" target="_blank" rel="noopener noreferrer">🔚 Wayfair Closeout <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.wayfair.com/curated/surplus-sale-clearance~ev640713.html" target="_blank" rel="noopener noreferrer">♻️ Wayfair Surplus Sale <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.wayfair.com/daily-sales" target="_blank" rel="noopener noreferrer">⚡ Wayfair Daily Sales <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.wayfair.com/daily-sales/way-day" target="_blank" rel="noopener noreferrer">🎉 Wayfair Way Day <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.wayfair.com/curated/living-room-seating-clearance~ev640701.html" target="_blank" rel="noopener noreferrer">🛋️ Living room seating clearance <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.wayfair.com/curated/bedroom-furniture-clearance~ev640691.html" target="_blank" rel="noopener noreferrer">🛏️ Bedroom furniture clearance <span aria-hidden="true">↗</span></a>
+</div>
+<p class="small muted wf-tip">💡 <strong>Tip:</strong> on the Open Box page, tap <strong>Sort By → Price Per Item: Low to High</strong> for the cheapest finds, or use the <strong>Clearance Price</strong> filter (Under $50, $50 to $100…) for furniture under a set price. Open box and clearance items are usually final sale.</p>
+<p class="section-label">Wayfair deals spotted on deal sites</p>
+<div class="wf-grid">
+<a class="wf-btn" href="https://slickdeals.net/newsearch.php?q=wayfair&amp;searcharea=deals&amp;searchin=first" target="_blank" rel="noopener noreferrer">Slickdeals: Wayfair <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://hip2save.com/?s=wayfair" target="_blank" rel="noopener noreferrer">Hip2Save: Wayfair <span aria-hidden="true">↗</span></a>
+</div>
+<p class="section-label">Amazon &amp; Walmart open box / clearance</p>
+<div class="wf-grid">
+<a class="wf-btn" href="https://www.amazon.com/amazonwarehouse" target="_blank" rel="noopener noreferrer">Amazon Resale (open box &amp; used) <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.walmart.com/shop/deals/clearance" target="_blank" rel="noopener noreferrer">Walmart Clearance <span aria-hidden="true">↗</span></a>
+<a class="wf-btn" href="https://www.walmart.com/search?q=open+box&amp;sort=price_low" target="_blank" rel="noopener noreferrer">Walmart Open Box search <span aria-hidden="true">↗</span></a>
+</div>
+<p class="small muted wf-note">These are search pages for research. Your deal rules stay Amazon or Walmart only, so Wayfair finds are not added to Leads, Ready to Post, the shop or Telegram automatically.</p>
+</div></details><p class="notice">These are third-party community posts, not verified Amazon or Walmart prices. They stay on this tab until you paste an exact Amazon or Walmart product link (full page or a short link like walmrt.us, wmt.co, amzn.to, or a.co) and tap Save link. That adds the deal to Ready to Post with your tag, and you stay right here. Tap Reset on the card, or Pass / Remove in Ready to Post, if it is not a fit.</p>
 <div class="actions"><input id="leadfind" type="search" placeholder="Filter community leads" style="max-width:350px"><button type="button" class="pill-toggle" id="newHourLeads" data-new-hour="leads" aria-pressed="false">🆕 New (last hour) · 0</button><button type="button" class="btn secondary" id="leadreload">Refresh leads</button></div><p id="leadstatus" class="muted small"></p><div id="leaditems" class="grid"></div>
 </section>
 <footer>Independent affiliate research tool. Not affiliated with or endorsed by Amazon. Availability, eligibility, and prices may change. Use approved affiliate links when publishing posts.</footer>

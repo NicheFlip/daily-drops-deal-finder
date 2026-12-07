@@ -15,6 +15,26 @@ const AFFILIATE_TAG='dealstoday0b3-20';
 // campaign (sometimes called Program ID). Ad ID is the specific ad used for the link.
 const WALMART_IMPACT={accountId:'',adId:'',campaignId:''};
 
+// Wayfair affiliate (placeholder, like WALMART_IMPACT). Nothing is set up for Wayfair yet,
+// so every Wayfair link stays plain. To turn it on later, paste Heather's Wayfair tracking
+// link prefix here, for example the Impact deep-link form
+//   https://<wayfair-tracking-domain>/c/<AccountID>/<AdID>/<CampaignID>?u=
+// The Wayfair page address is added to the end, URL-encoded. Leave blank = no change.
+const WAYFAIR_AFFILIATE={linkPrefix:''};
+
+function isWayfairHost(host){const h=rootHost(host);return h==='wayfair.com'||h.endsWith('.wayfair.com')}
+function wayfairAffiliateUrl(value){
+ const raw=String(value||'').trim();
+ const prefix=String((WAYFAIR_AFFILIATE&&WAYFAIR_AFFILIATE.linkPrefix)||'').trim();
+ if(!prefix||!/^https:\/\//i.test(prefix))return raw;
+ try{
+  const u=new URL(raw);
+  if(u.protocol!=='https:'||!isWayfairHost(u.hostname))return raw;
+  return prefix+encodeURIComponent(u.href);
+ }catch{}
+ return raw;
+}
+
 function rootHost(host){return String(host||'').toLowerCase().replace(/^www\./,'')}
 function isAmazonShortHost(host){const h=rootHost(host);return h==='amzn.to'||h==='amzn.com'||h==='a.co'||h==='link.amazon'}
 function isWalmartShortHost(host){const h=rootHost(host);return h==='walmrt.us'||h==='wmt.co'||h==='goto.walmart.com'||h.endsWith('.goto.walmart.com')}
@@ -64,6 +84,7 @@ function affiliateUrl(value,asinHint){
  if(!raw&&asinHint)return amazonAffiliateUrl('',asinHint);
  if(isAmazonHost(host))return amazonAffiliateUrl(raw,asinHint);
  if(isWalmartHost(host))return walmartAffiliateUrl(raw);
+ if(isWayfairHost(host))return wayfairAffiliateUrl(raw);
  if(asinHint)return amazonAffiliateUrl(raw,asinHint);
  return raw;
 }
@@ -104,7 +125,7 @@ if(typeof document!=='undefined'){
  else stampAffiliateAnchors();
 }
 if(typeof module!=='undefined'&&module.exports){
- module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage,buildDealCaption,captionShortTitle,captionHashtags,isLegacyCaption,readyCaption,captionDealNotes,captionCodeFromText};
+ module.exports={AFFILIATE_TAG,WALMART_IMPACT,WAYFAIR_AFFILIATE,wayfairAffiliateUrl,isWayfairHost,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage,buildDealCaption,captionShortTitle,captionHashtags,isLegacyCaption,readyCaption,captionDealNotes,captionCodeFromText};
 }
 
 // ---------------------------------------------------------------------------
