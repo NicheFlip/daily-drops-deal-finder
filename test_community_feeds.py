@@ -324,9 +324,8 @@ class ExactProductLinkExtraction(unittest.TestCase):
 class ReadyToPostRouting(unittest.TestCase):
     def test_dashboard_only_promotes_saved_community_leads_to_ready_to_post(self):
         self.assertIn('function communityPostingItems()', INDEX)
-        posting = INDEX[INDEX.find('function communityPostingItems()'):INDEX.find('function renderPostingQueue()')]
-        self.assertIn('readCommunityDraft(key)', posting)
-        self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue", posting)
+        posting = INDEX[INDEX.find('function communityDraftIndex()'):INDEX.find('function renderPostingQueue()')]
+        self.assertIn("if(!draft||!isSavableProductLink(String(draft.customLink||'').trim()))continue", posting)
         self.assertNotIn('Community finds appear here automatically', INDEX)
         self.assertNotIn('land here automatically', INDEX)
         self.assertNotIn('already in this list', INDEX)
@@ -374,7 +373,9 @@ class ReadyToPostRouting(unittest.TestCase):
         self.assertIn('function identityKeys(', INDEX)
         self.assertIn('function scannerOrPostedKeys(', INDEX)
         self.assertIn('function matchPosted(', INDEX)
-        self.assertIn('keys.some(k=>taken.has(k))', INDEX)
+        # Saved leads are no longer dropped as duplicates; they show with an "Already posted" label.
+        self.assertIn('function readyDedupeNotice(', INDEX)
+        self.assertIn('Already posted', INDEX)
         self.assertIn('Open Sales-Aholic Deals', INDEX)
         self.assertIn('id="salesAholicShortcut"', INDEX)
         self.assertIn('https://sales-aholic.com/deals', INDEX)

@@ -169,8 +169,8 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('window.scrollTo(0,y)',apply)
         self.assertIn('Moved to Ready to Post ✓',apply)
         self.assertIn('Moved to Ready to Post ✓',apply)
-        posting=html[html.find('function communityPostingItems()'):html.find('function renderPostingQueue()')]
-        self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
+        posting=html[html.find('function communityDraftIndex()'):html.find('function renderPostingQueue()')]
+        self.assertIn("if(!draft||!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
         self.assertNotIn('Community finds appear here automatically',html)
         self.assertNotIn('They also appear automatically in Ready to Post',html)
         self.assertIn('you saved a product link for on the Leads tab',html)
@@ -243,8 +243,8 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn('Nothing new in the last hour',leads)
         self.assertIn('data-new-hour-off',leads)
         # earlier rules stay: leads only reach Ready to Post after a link is saved; DealNews stays out
-        posting=html[html.find('function communityPostingItems()'):html.find('function renderPostingQueue()')]
-        self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
+        posting=html[html.find('function communityDraftIndex()'):html.find('function renderPostingQueue()')]
+        self.assertIn("if(!draft||!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
         self.assertNotIn('dealnews.com',html)
 
 

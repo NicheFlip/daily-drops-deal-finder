@@ -22,16 +22,19 @@ class LeadsHideAfterSave(unittest.TestCase):
         helpers = extract('function walmartIdFrom(', '\nfunction readCommunityMap(')
         draft = extract('const COMMUNITY_DRAFTS_KEY=', '\n// Leads whose product link was saved')
         sent = extract('// Leads whose product link was saved', '\nfunction isExactProductLink(')
+        ready = extract('function readyDedupeNotice(', '\nfunction renderPostingQueue()')
         stubs = r'''
 const store={};const localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}};
 function communityKey(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function isSavableProductLink(v){return isSavableRetailerLink(v)}
 function leadAsin(d){const a=String(d&&d.asin||'').toUpperCase();if(/^[A-Z0-9]{10}$/.test(a))return a;for(const raw of [d&&d.productUrl,d&&d.url]){const m=String(raw||'').match(/amazon\.com\/(?:[^\/]+\/)?(?:dp|gp\/product)\/([A-Z0-9]{10})/i);if(m)return m[1].toUpperCase()}return ''}
-let leads=[];
+const COMMUNITY_PASSED_KEY='dailyDropsCommunityPassedV1';
+let leads=[];let data=null,allScannedProducts=[];const postedCloud=new Map();
+function postingPickEntries(){return []}
 '''
         code = ("const vm=require('vm');const ctx=vm.createContext({console,URL,JSON,String,Number,Array,Object,Set});"
                 "vm.runInContext(" + json.dumps(AFF) + ",ctx);"
-                "vm.runInContext(" + json.dumps(stubs + helpers + draft + sent) + ",ctx);"
+                "vm.runInContext(" + json.dumps(stubs + helpers + draft + sent + ready) + ",ctx);"
                 "console.log(JSON.stringify(vm.runInContext(" + json.dumps(body) + ",ctx)));")
         out = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=30)
         self.assertEqual(out.returncode, 0, out.stderr)
@@ -82,8 +85,8 @@ class LeadsHideWiring(unittest.TestCase):
         self.assertIn("message:'Moved to Ready to Post ✓'", apply)
 
     def test_ready_to_post_still_requires_saved_link(self):
-        posting = extract('function communityPostingItems()', 'function renderPostingQueue()')
-        self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue", posting)
+        posting = extract('function communityDraftIndex()', 'function renderPostingQueue()')
+        self.assertIn("if(!draft||!isSavableProductLink(String(draft.customLink||'').trim()))continue", posting)
 
 
 if __name__ == '__main__':
