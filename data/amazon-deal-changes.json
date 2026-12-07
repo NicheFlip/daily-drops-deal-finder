@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-07T22:41:16.263240+00:00",
-  "changes": [],
+  "updated": "2026-12-07T23:11:13.225616+00:00",
+  "changes": [
+    {
+      "asin": "B00DTIGWV6",
+      "title": "Parent's Choice Gentle Clean Fragrance-free Unscented No Scent Baby Wet Wipes Suitable for Sensitive Skin Infused with Vitamin E and Aloe, 240 Count (Value Pack Includes 3 80-Count",
+      "previousObservedPrice": 15.99,
+      "currentObservedPrice": 5.55,
+      "dropPercent": 65.3,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T23:11:13.225616+00:00",
+      "url": "https://www.amazon.com/dp/B00DTIGWV6",
+      "seller": "Legacy Edit",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
