@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T13:41:14.500526+00:00",
+  "updated": "2026-12-07T14:11:13.241197+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0FZGFTTCY",
+      "title": "Sonic The Hedgehog Giant Metal Sonic Action Figure Toy 20-Inch Battle Set | Lights and Sounds | Also Includes 2.5-Inch Sonic Figure | 35th Anniversary Playset | Sonic Gifts for Kid",
+      "category": "ToysAndGames",
+      "url": "https://www.amazon.com/dp/B0FZGFTTCY",
+      "imageUrl": "https://m.media-amazon.com/images/I/41nrDivORjL._SL160_.jpg",
+      "price": 39.74,
+      "referencePrice": 69.99,
+      "discountPercent": 43,
+      "dealScore": 3,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T14:11:13.241197+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HPDZBWG1",
       "title": "DIVOAZBVO Smart Watch for Men, 120+ Sports Modes Smartwatch with 1.83\" HD Touchsreen, Sleep Monitor, IP67 Waterproof, Bluetooth Call & Music Control Fitness Watch for iPhone/Androi",
