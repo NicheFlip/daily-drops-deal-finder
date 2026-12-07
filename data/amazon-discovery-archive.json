@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T19:41:13.048033+00:00",
+  "updated": "2026-12-07T20:11:18.687420+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CGLPNL77",
+      "title": "Bedsure Queen Marshmallow Comforter Set, Prewashed Bedding White | 3-Piece, 90\"x90\", GentleSoft, marshmallow comforter queen, white comforter queen, white bedding, gift choice, OEK",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0CGLPNL77",
+      "imageUrl": "https://m.media-amazon.com/images/I/41y99apnm5L._SL160_.jpg",
+      "price": 33.99,
+      "referencePrice": 59.99,
+      "discountPercent": 43,
+      "dealScore": 3,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 35.99,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T20:11:18.687420+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Bedsure Sleep Solutions",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0CCK25S7Z",
       "title": "JBL Authentics 200 - Smart Home Speaker - Black | Superb sound and performance, Inspired by retro design, Music streaming services via built-in Wi-Fi",
