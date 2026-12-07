@@ -36,7 +36,7 @@ test('telegram caption: clean Heather format, code, clip coupon, minimal fields,
  assert.ok(!fromCaption.includes('DailyDropsWithHeather')&&!fromCaption.includes('#AmazonFinds'));
 
  const clip=T.buildTelegramCaption({store:'Walmart',url:'https://www.walmart.com/ip/x/123456',title:'Kids Bike',price:99,note:'Clip the 20% coupon on the page'});
- assert.ok(clip.startsWith('🔥 Only $99.00 on Walmart Kids Bike\n🏷 Clip coupon on page\n'));
+ assert.ok(clip.startsWith('🔥 Only $99.00 on Walmart Kids Bike\n✂️ Clip the 20% coupon on the page\n'));
  assert.ok(clip.includes('#WalmartDeals #DealFinds #SaveMoney'));
  assert.ok(clip.includes('earn a commission')&&!clip.includes('Amazon Associate'));
 

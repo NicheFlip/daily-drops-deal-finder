@@ -752,6 +752,63 @@ def extract_image(item):
     return ''
 
 
+class _TextOnly(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style'):
+            self.skip += 1
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style') and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def _strip_html(value):
+    parser = _TextOnly()
+    try:
+        parser.feed(str(value or '')[:100000])
+    except Exception:
+        pass
+    return html.unescape(' '.join(parser.parts))
+
+
+DESCRIPTION_LIMIT = 700
+
+
+def extract_description(item):
+    """Plain-text deal description from the feed item itself (no extra requests).
+
+    Slickdeals puts the fullest text in content:encoded; other feeds use description.
+    Keeps the longest cleaned text, trims forum noise, and caps the length.
+    """
+    best = ''
+    for el in item.iter():
+        if local_tag(el) not in ('description', 'encoded', 'summary', 'content'):
+            continue
+        raw = el.text or ''
+        inner = ''.join(el.itertext())
+        for candidate in (raw, inner):
+            text = re.sub(r'\s+', ' ', _strip_html(candidate)).strip()
+            if len(text) > len(best):
+                best = text
+    best = re.sub(r'^Thumb Score:\s*[+-]?\d+\s*', '', best)
+    best = re.sub(r'\s*\[\s*(?:amazon\.com|walmart\.com)\s*\]\s*', ' ', best, flags=re.I)
+    best = re.sub(r'\s*\[/?list\]\s*|\s*\[\*\]\s*', ' ', best, flags=re.I)
+    best = re.sub(r'\s+', ' ', best).strip()
+    if len(best) > DESCRIPTION_LIMIT:
+        cut = best[:DESCRIPTION_LIMIT]
+        best = (cut.rsplit(' ', 1)[0] if ' ' in cut else cut).rstrip(' ,;:-') + '…'
+    return best
+
+
 def feed_link(item):
     link = child_text(item, 'link')
     if link.startswith('https://'):
@@ -802,8 +859,10 @@ def parse_feed_items(data, feed_name, is_partner=False, now=None):
             if not should_keep(retailer, blob, is_partner):
                 continue
             price = extract_price(child_text(item, 'price'), title, blob)
-            coupon = extract_coupon(title, blob)
             image = extract_image(item)
+            description = extract_description(item)
+            # Feeds sometimes bold the code ("coupon code <b>ABC123</b>"); the stripped text reads it.
+            coupon = extract_coupon(title, blob, description)
             lead = {
                 'title': title,
                 'url': link,
@@ -815,6 +874,8 @@ def parse_feed_items(data, feed_name, is_partner=False, now=None):
                 'verified': False,
                 'notes': 'Deal lead only. Verify retailer price and coupon terms.',
             }
+            if description and description.lower() != title.lower():
+                lead['description'] = description
             lead = apply_product_fields(lead, product_url, asin)
             if price is not None:
                 lead['price'] = price

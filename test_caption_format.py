@@ -53,7 +53,7 @@ class CaptionBuilder(unittest.TestCase):
 
     def test_clip_coupon_without_code(self):
         [c] = self.build([[{'title': 'Kids Bike', 'price': 99, 'note': 'Clip the 20% coupon on the page', 'store': 'Walmart'}, 'https://www.walmart.com/ip/x/123456']])
-        self.assertEqual(c.split('\n')[1], '🏷 Clip coupon on page')
+        self.assertEqual(c.split('\n')[1], '✂️ Clip the 20% coupon on the page')
         self.assertNotIn('#CouponCode', c)
 
     def test_walmart_uses_walmart_store_and_keeps_short_link(self):

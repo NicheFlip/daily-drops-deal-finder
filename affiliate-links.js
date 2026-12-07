@@ -104,7 +104,7 @@ if(typeof document!=='undefined'){
  else stampAffiliateAnchors();
 }
 if(typeof module!=='undefined'&&module.exports){
- module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage,buildDealCaption,captionShortTitle,captionHashtags,isLegacyCaption,readyCaption};
+ module.exports={AFFILIATE_TAG,WALMART_IMPACT,amazonAffiliateUrl,walmartAffiliateUrl,affiliateUrl,stampAffiliateAnchors,rootHost,isAmazonShortHost,isWalmartShortHost,isAmazonHost,isWalmartHost,normalizeRetailerLink,isSavableRetailerLink,savedRetailerLinkMessage,buildDealCaption,captionShortTitle,captionHashtags,isLegacyCaption,readyCaption,captionDealNotes,captionCodeFromText};
 }
 
 // ---------------------------------------------------------------------------
@@ -160,7 +160,9 @@ function captionShortTitle(title,max=80){
  // Parentheses that only carry price / hype info: (Reg. $37), ($27 Value), (Great Baby Gift!)
  t=t.replace(/\s*\(([^)]*)\)/g,(m,inner)=>/\breg(?:ularly)?\b|\bwas\b|valued?\b|\$\s*\d|%|\bgift\b|!/i.test(inner)?'':m);
  t=t.replace(/\s*\[[^\]]*\]\s*/g,' ').replace(/\s+/g,' ').trim();
- t=t.replace(/\s*\+\s*w\/.*$/i,'').replace(/[\s\-–—:,|~*+&]+$/,'').replace(/!+$/,'').trim();
+ t=t.replace(/\s*\+\s*w\/.*$/i,'').replace(/!+$/,'').trim();
+ // A trailing "– Just Buy 3 Bottles" instruction moves to the deal-note line ("🛒 Buy 3").
+ t=t.replace(/\s*[-–—:,|]\s*(?:just\s+)?buy\s+\d+\s+(?:bottles|items|boxes|packs)$/i,'').replace(/\s+each$/i,'').replace(/[\s\-–—:,|~*+&]+$/,'').trim();
  t=t.replace(/^[\s\-–—:,|~*]+/,'');
  if(t.length>max){const cut=t.slice(0,max),br=cut.replace(/\s+\S*$/,'');t=(br.length>=max*0.5?br:cut).replace(/[\s,;:\-–—|]+$/,'')+'…'}
  return t;
@@ -181,19 +183,93 @@ function captionLink(d,link){
  if(!raw&&d.asin&&/^[A-Z0-9]{10}$/i.test(d.asin))raw='https://www.amazon.com/dp/'+String(d.asin).toUpperCase()+'?tag='+AFFILIATE_TAG;
  return raw;
 }
+// GB-17: deal-instruction notes pulled from a community lead's description/title (clip coupon,
+// Subscribe & Save, buy X get Y, price in cart, Prime-only, stack with a code, select a size…).
+// Max 2 short lines, deduped. Source/blog filler ("Spotted on", "via", "shipped", reg. prices,
+// forum notes about codes not applying) never becomes a note.
+function captionDealText(d){
+ d=d||{};const bits=[];
+ for(const k of ['description','summary','dealDescription']){const v=String(d[k]||'').trim();if(v)bits.push(v)}
+ for(const k of ['couponNote','note']){const v=String(d[k]||'').trim();if(v)bits.push(v)}
+ const notes=String(d.notes||'').trim();if(notes&&!/^deal lead only\b/i.test(notes))bits.push(notes);
+ bits.push(String(d.title||''));
+ return bits.join(' ').replace(/https?:\/\/\S+/g,' ')
+  .replace(/\bnote:\s*amazon promo codes don[’']t always apply[^.]*\.(?:\s*if you run into[^.]*\.)?/gi,' ')
+  .replace(/\s+/g,' ');
+}
+const CAPTION_NOTE_RULES=[
+ // [type, regex, builder(match) -> note text without emoji, key]
+ ['clip',/\bclip(?:ping)?[’'”"]?\s+(?:the\s+|a\s+|this\s+)?(?:(\d{1,2})\s*%\s*(?:off\s*)?|\$\s*(\d+(?:\.\d{1,2})?)\s*(?:off\s*)?)(?:digital\s+|clippable\s+)?coupon\b|\bclipp?able\s+(\d{1,2})\s*%\s*(?:off\s*)?coupon\b|\b(\d{1,2})\s*%\s*off\s+(?:when|if)\s+you\s+[’'”"]?clip[’'”"]?\s+(?:the\s+)?(?:digital\s+)?coupon\b/gi,
+  m=>{const pct=m[1]||m[3]||m[4];return pct?'Clip the '+pct+'% coupon on the page':'Clip the $'+String(m[2]).replace(/\.00$/,'')+' coupon on the page'},'clip'],
+ ['clip',/\bclip(?:ping)?[’'”"]?\s+(?:the\s+|a\s+|this\s+)?(?:digital\s+|on-page\s+)?coupon\b|\bclipp?able\s+(?:digital\s+)?coupon\b|\bcoupon on (?:the )?(?:product )?page\b/gi,
+  ()=>'Clip the coupon on the page','clip'],
+ ['bogo',/\bbuy\s+(\d+|one|two|three)\s*,?\s*(?:and\s+)?get\s+(\d+|one|two|three)\s+(?:free|for free)\b/gi,
+  m=>{const n={'one':'1','two':'2','three':'3'};const a=n[m[1].toLowerCase()]||m[1],b=n[m[2].toLowerCase()]||m[2];return 'Buy '+a+', get '+b+' free'},'bogo'],
+ ['bogo',/\bbogo\b\s+(free|\d+% off|half off)\b|\bbogo\b(?!\s+(?:offers|deals|coupons|sales))(?=\s*(?:$|[!.,|–—-]))/gi,
+  ()=>'Buy 1, get 1 free','bogo'],
+ // "Just Buy 3 Bottles!" in a title: the price is per bottle when you buy 3.
+ ['buy',/\b(?:just\s+)?buy\s+(\d+|two|three|four)\s+(bottles|items|boxes|packs)\b(?!\s*,?\s*(?:and\s+)?get\b)/gi,
+  m=>{const n={'two':'2','three':'3','four':'4'};return 'Buy '+(n[m[1].toLowerCase()]||m[1])+' '+m[2].toLowerCase()},'buy'],
+ ['sns',/\bsubscribe\s*(?:&|and|\+)\s*save\b|\bw\/\s*s&s\b|\bs&\s?s\b/gi,
+  ()=>'Subscribe & Save','sns'],
+ ['cart',/\b(?:price\s+)?(?:drops?|lower|discount(?:ed)?)\s+(?:shown\s+)?in\s+(?:the\s+)?cart\b|\bsee\s+(?:the\s+)?price\s+in\s+(?:the\s+)?cart\b|\bextra\s+savings?\s+in\s+(?:the\s+)?cart\b|\bapplied\s+in\s+(?:the\s+)?cart\b|\bdiscount\s+applied\s+in\s+cart\b/gi,
+  ()=>'Price drops in cart','cart'],
+ // "Free shipping for Prime members" is not a condition for the price, so it is not a note.
+ ['prime',/\bprime[- ]only\b|\bprime members? only\b|\bfor prime members\s*:|\bprime (?:membership|members?)\s+required\b|\brequires?\s+(?:an?\s+)?(?:active\s+)?(?:amazon\s+)?prime\s+(?:membership|account)\b(?!\s+for\s+(?:the\s+)?(?:extra|additional))|\bextra\s+\d{1,2}\s*%\s+prime\s+discount\b|\bprime member price\b/gi,
+  m=>/discount|price/i.test(m[0])&&!/requir/i.test(m[0])?'Prime member price':'Prime members only','prime'],
+];
+const CAPTION_NOTE_EMOJI={clip:'✂️',bogo:'🛒',sns:'🔁',cart:'🛒',prime:'⭐',stack:'➕',select:'✅',buy:'🛒'};
+function captionDealNotes(d,code){
+ d=d||{};const text=captionDealText(d),hits=[];
+ for(const [type,re,build,key] of CAPTION_NOTE_RULES){
+  // Several phrasings can describe the same step ("clip the digital coupon … Clip the 25% off
+  // digital coupon"). Use the most detailed one, placed where the step is first mentioned.
+  re.lastIndex=0;let m,first=-1,best=null;
+  while((m=re.exec(text))){
+   if(first<0)first=m.index;
+   const t=build(m);if(best===null||(!/\d/.test(best)&&/\d/.test(t)))best=t;
+   if(!m[0].length)re.lastIndex++;
+  }
+  if(first<0)continue;
+  const prev=hits.find(h=>h.key===key);
+  if(prev){prev.at=Math.min(prev.at,first);if(!/\d/.test(prev.text)&&/\d/.test(best))prev.text=best;continue}
+  hits.push({at:first,type,key,text:best});
+ }
+ // "stack with code X" only when it's a different code from the USE CODE line
+ const st=/\bstack(?:ing|s|ed)?\b[^.]{0,40}?\b(?:promo\s+|coupon\s+)?code\s*:?\s*([A-Z0-9]{3,20})\b/gi.exec(text);
+ if(st&&/\d/.test(st[1])&&st[1].toUpperCase()!==String(code||'').toUpperCase())hits.push({at:st.index,type:'stack',text:'Stack with code '+st[1].toUpperCase()});
+ // "select/choose the 20oz size" style instructions
+ const sel=/\b(?:select|choose)\s+(?:the\s+)?((?:\d+(?:\.\d+)?\s*(?:oz|inch|in|ct|count|pack|lb|ml)\b|[A-Z][a-z]+)\s+(?:size|colou?r|style|pack|count|option))\b/.exec(text);
+ if(sel)hits.push({at:sel.index,type:'select',text:'Select the '+sel[1].replace(/\s+/g,' ').trim()});
+ hits.sort((a,b)=>a.at-b.at);
+ return hits.slice(0,2).map(h=>CAPTION_NOTE_EMOJI[h.type]+' '+h.text);
+}
+function captionCodeFromText(d){
+ const text=captionDealText(d);
+ const re=/\b(?:promo|coupon|discount)\s*code\s*:?\s*([A-Z0-9]{3,20})\b|\bw\/\s*code\s+([A-Z0-9]{3,20})\b/gi;
+ let m;while((m=re.exec(text))){
+  const c=(m[1]||m[2]||'').toUpperCase();
+  if(/^(FREE|SAVE|CODE|THE|AND|WITH|BELOW|ABOVE|HERE|AMAZON|WALMART)$/.test(c))continue;
+  return captionCleanCode(c);
+ }
+ return '';
+}
 function buildDealCaption(d,link){
  d=d||{};const nl='\n';
  const url=captionLink(d,link);
  const store=captionStoreName(d,url);
  const price=captionDealPrice(d.price),was=captionWasPrice(d);
- const code=captionCleanCode(d.couponCode||d.coupon);
+ const code=captionCleanCode(d.couponCode||d.coupon)||captionCodeFromText(d);
  const title=captionShortTitle(d.title);
  let head='🔥 ';
  if(price){head+='Only '+price+(store?' on '+store:'');if(was)head+=' (Reg. '+captionRegPrice(was)+')'}
  else head+='Deal alert'+(store?' on '+store:'');
  if(title)head+=' '+title;
  const lines=[head];
- if(code)lines.push('🏷 USE CODE: '+code);else if(captionClipCoupon(d))lines.push('🏷 Clip coupon on page');
+ if(code)lines.push('🏷 USE CODE: '+code);
+ const notes=captionDealNotes(d,code);
+ if(!code&&!notes.length&&captionClipCoupon(d))notes.push('✂️ Clip the coupon on the page');
+ for(const n of notes)lines.push(n);
  lines.push('',('👉 '+url).trim()+' #ad','',captionHashtags(d,store,code).join(' '));
  return lines.join(nl);
 }
