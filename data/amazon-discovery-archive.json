@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T10:41:14.411802+00:00",
+  "updated": "2026-12-07T11:11:14.754699+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0D3D4WHSF",
+      "title": "BEDLORE King Mattress Topper, Thick Soft Pillow Top Bed Topper | Viscose Bamboo, Stretchable Pockets Fit 6\"-18\", Breathable Mattress Topper for Back Pain Relief and Hot Sleepers(Da",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0D3D4WHSF",
+      "imageUrl": "https://m.media-amazon.com/images/I/510m-SjTziL._SL160_.jpg",
+      "price": 46.98,
+      "referencePrice": 78.99,
+      "discountPercent": 41,
+      "dealScore": 1,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T11:11:14.754699+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "BEDLORE",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B09M6NHW95",
       "title": "TACVASEN Winter Coat for Men Snows Jackets Warm Fleece Hiking Jacket Black | parka,heavy;insulated;sherpa;waterproof;windbreaker;puffy;tactical;hood;pockets;quilted;cold;outdoor;wo",
