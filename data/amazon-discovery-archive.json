@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T08:02:13.804598+00:00",
+  "updated": "2026-12-07T08:41:17.201410+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0D7C5SNB6",
+      "title": "OLEVS Blue Mens Watches Black Analog Dress Gift Nice Luxury Watches for Men | Men Watches Waterproof Skeleton Moon Phase Quartz Watches for Men Chronograph Fancy Diamond Large Watc",
+      "category": "Fashion",
+      "url": "https://www.amazon.com/dp/B0D7C5SNB6",
+      "imageUrl": "https://m.media-amazon.com/images/I/41mHJWHRzgL._SL160_.jpg",
+      "price": 42.77,
+      "referencePrice": 298.77,
+      "discountPercent": 86,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T08:41:17.201410+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "SHI CHENG Watch Factory Shop",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0DRCWSR94",
       "title": "CHULUX 20 Bar Stainless Steel Espresso Machine with Milk Frother, Creamy | 1350W Instant Heating, PID & NTC Temp Control, Built-In Pressure Gauge, 20 Bar Pump, 40oz Water Tank, Foo",
