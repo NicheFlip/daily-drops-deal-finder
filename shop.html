@@ -1,144 +1,155 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#70233e"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./app-icon.svg" type="image/svg+xml"><meta name="description" content="Browse Amazon finds from Daily Drops with Heather."><title>Shop the Finds | Daily Drops with Heather</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#820D31"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./app-icon.svg" type="image/svg+xml"><meta name="description" content="Browse Amazon finds from Daily Drops with Heather."><title>Shop the Finds | Daily Drops with Heather</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#24242b;background:#fbf9f5}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #e9e3dd;padding:22px 18px}header .wrap,main,footer{max-width:1100px;margin:auto}.brand{font-weight:800;letter-spacing:.04em;font-size:1.1rem}.sub{font-size:.88rem;color:#716c71;margin:6px 0 0}main{padding:24px 16px 50px}.hero{background:#f4e9e9;border-radius:18px;padding:24px;margin-bottom:22px}h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.13;margin:0 0 10px}.hero p{color:#62565e;line-height:1.5}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}input,select,button{font:inherit;border-radius:11px;padding:12px;border:1px solid #ddd5d4;background:#fff}input{flex:2;min-width:220px}select{flex:1;min-width:160px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}.card{background:white;border:1px solid #e8e3df;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.photo{height:240px;display:grid;place-items:center;padding:20px;background:#fff}.photo img{max-width:100%;max-height:100%;object-fit:contain}.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.name{font-weight:700;line-height:1.4;margin:0;font-size:1rem}.price{font-size:1.7rem;font-weight:850;color:#70233e}.meta{font-size:.79rem;color:#726c70}.cta{display:block;text-align:center;text-decoration:none;background:#70233e;color:white;border-radius:11px;padding:13px;font-weight:750;margin-top:auto}.empty{padding:32px 16px;text-align:center;color:#676067}.disclosure{font-size:.8rem;color:#665e65;line-height:1.6}footer{padding:20px 16px 60px;border-top:1px solid #e9e3dd}.badge{font-size:.72rem;font-weight:700;color:#70233e;background:#f8e9ef;padding:5px 9px;border-radius:100px;align-self:start}.small{font-size:.85rem;color:#676067}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #b77a95;outline-offset:3px}
+/* Daily Drops with Heather — storefront. Colors live in :root so they are easy to tweak. */
+:root{
+ --bg:#FFF8F2;        /* soft warm off-white page */
+ --surface:#FFFFFF;   /* cards */
+ --ink:#1F2340;       /* deep navy text */
+ --muted:#555A75;     /* secondary text */
+ --line:#F0E1D6;      /* warm hairlines */
+ --brand:#820D31;     /* Heather's wine (wordmark) */
+ --primary:#D7263D;   /* coral-red: CTAs + % off badges */
+ --primary-dark:#B81D31;
+ --price:#C41E3A;     /* bold price */
+ --sun:#FFC83D;       /* sunny highlight */
+ --sun-soft:#FFF1C2;  /* coupon / just-posted background */
+ --sun-edge:#F2A900;  /* dashed coupon border */
+ --sun-ink:#7A4A00;   /* text on sunny backgrounds */
+ --good:#0F6B3E;--good-soft:#E4F6EC;
+ --bad:#9B1C2E;--bad-soft:#FDE6E9;
+ --radius:16px;
+ --shadow:0 4px 14px rgba(31,35,64,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.small{font-size:.85rem;color:var(--muted)}
 
-/* Daily Drops premium editorial storefront — shared brand with operator dashboard */
-:root{--ivory:#fcf9f5;--wine:#820d31;--wine-dark:#620b27;--ink:#25212a;--line:#eadfe0;--soft:#f8ecef}
-body{background:var(--ivory);color:var(--ink)}
-header{background:linear-gradient(110deg,#fffdfb,#faf0ed);border-bottom:1px solid var(--line);padding:24px 18px;text-align:center}
-.brand{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(1.7rem,5vw,2.8rem);font-weight:500;letter-spacing:-.035em;color:var(--wine)}
-.sub{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine-dark)}
-.hero{background:linear-gradient(125deg,#fffaf8,#f6e9e7);border:1px solid var(--line);border-radius:22px;text-align:center;padding:26px 20px}
-.hero h1,h2{font-family:Georgia,'Times New Roman',serif;color:var(--wine-dark);letter-spacing:-.025em}
-.hero h1{font-style:italic;font-size:clamp(2rem,5vw,3rem)}
-.tools input[type=search]{flex:3}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d4a1b1;outline-offset:2px}
-.card{border-color:var(--line);box-shadow:0 7px 22px rgba(78,26,42,.055);border-radius:19px}
-.photo{height:250px;padding:19px;background:#fff;position:relative}
-.photo img{width:100%;height:100%;object-fit:contain}
-.body{gap:9px;padding:15px}
-.name{font-size:.94rem;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.price{font-size:1.8rem;color:var(--wine);letter-spacing:-.045em}
-.badge{background:var(--soft);color:var(--wine-dark);font-size:.69rem}
-.cta{background:var(--wine);border-radius:999px;font-weight:750}
-.cta:hover{background:var(--wine-dark)}
-#featuredSection{margin:25px 0 34px}
-#featuredSection h2{font-style:italic}
-#results{margin-top:12px}
-#preferences{gap:7px}
-#preferences label{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 10px}
-button{border-color:var(--line)}
-#savePreferences{background:var(--wine);color:#fff}
-@media(max-width:600px){main{padding:16px 12px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:165px;padding:10px}.body{padding:11px;gap:7px}.price{font-size:1.5rem}.name{font-size:.85rem}.meta{font-size:.69rem}.cta{padding:11px 7px;font-size:.81rem}.hero{padding:20px 14px}.tools{gap:8px}.tools input[type=search]{min-width:100%;flex:1 1 100%}.tools select{min-width:0;flex:1 1 44%}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}.photo{height:220px}}
+/* Header: wine -> coral with a sunny stripe */
+header.top{background:linear-gradient(105deg,var(--brand) 0%,#B3162F 55%,var(--primary) 100%);color:#fff;text-align:center;padding:16px 14px 14px;border-bottom:4px solid var(--sun)}
+.brand{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;letter-spacing:-.02em;font-size:clamp(1.5rem,5.2vw,2.5rem);line-height:1.1}
+.sub{margin:5px 0 0;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.ticker{background:var(--sun-soft);color:var(--ink);text-align:center;font-size:.8rem;font-weight:600;padding:7px 12px}
 
-/* Storefront layout repair and mobile-first editorial hierarchy */
-header{padding:20px 16px 18px}
-.brand{font-size:clamp(1.65rem,4.5vw,2.65rem);line-height:1.1;text-transform:none}
-.sub{font-size:.68rem;letter-spacing:.16em}
-main{padding-top:14px}
-.hero{padding:18px 18px 16px;margin-bottom:14px;border-radius:18px}
-.hero h1{font-size:clamp(1.55rem,4.5vw,2.35rem);margin-bottom:5px}
-.hero p{margin:6px auto;font-size:.9rem;max-width:520px}
-.preferences-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0 16px}
-.preferences-panel summary{cursor:pointer;font-size:.83rem;font-weight:650;color:var(--wine-dark);min-height:32px;align-content:center}
+/* Sticky search + chips */
+.shop-bar{position:sticky;top:0;z-index:30;background:rgba(255,248,242,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px 0}
+.bar-inner{max-width:1180px;margin:auto}
+.bar-row{display:flex;gap:8px;align-items:center}
+.bar-row input[type=search]{flex:1 1 auto;min-width:0;height:44px;border:2px solid var(--line);border-radius:999px;background:#fff;padding:0 16px;font-size:.95rem}
+.bar-row input[type=search]:focus{border-color:var(--primary);outline:none}
+.bar-row select{flex:0 0 auto;width:124px;height:44px;border:2px solid var(--line);border-radius:999px;background:#fff;padding:0 8px;font-size:.78rem;font-weight:600}
+.bar-row [hidden]{display:none!important}
+.shop-categories{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:9px 0 10px}
+.shop-categories::-webkit-scrollbar{display:none}
+.shop-categories button{flex:0 0 auto;min-height:40px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 15px;font-size:.83rem;font-weight:700;white-space:nowrap}
+.shop-categories button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+main{max-width:1180px;margin:auto;padding:14px 12px 40px}
+.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px;align-items:start}.tool-row details[open]{grid-column:1/-1}
+.install-details,.preferences-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:0;min-width:0}
+.install-details>summary,.preferences-panel>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:.82rem;font-weight:700;color:var(--brand)}
+.install-banner{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:6px 0 12px}
+.install-banner strong{font-size:.92rem}.install-banner p{margin:4px 0 0;font-size:.8rem;color:var(--muted)}
+.install-banner .install-help{grid-column:1/-1;margin:0;color:var(--ink);white-space:pre-line}
+.install-banner button,#savePreferences,#installApp,#shareShop{min-height:44px;border:0;border-radius:999px;padding:0 16px;font-weight:800;font-size:.85rem;background:var(--primary);color:#fff}
+#shareShop,#installApp{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #preferences{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-#preferences label{display:flex!important;justify-content:flex-start;gap:8px!important;min-width:0;overflow-wrap:anywhere;font-size:.8rem}
-#preferences input{flex:0 0 auto;min-width:unset;width:17px;height:17px;accent-color:var(--wine)}
-.preferences-panel .tools{margin:12px 0}
-.preferences-panel button{font-size:.82rem}
-.shop-search{margin:10px 0;gap:8px}
-.shop-search input[type=search]{min-width:100%;padding:12px 15px}
-.shop-search select{min-width:0;flex:1 1 160px;font-size:.83rem}
-.shop-search button{font-size:.82rem}
-.shop-categories{display:flex;overflow-x:auto;gap:8px;padding:4px 0 13px;scrollbar-width:thin}
-.shop-categories button{flex:0 0 auto;border-radius:999px;padding:9px 14px;font-size:.8rem;font-weight:650;color:var(--wine-dark);background:#fff}
-.shop-categories button.active{background:var(--wine);color:#fff;border-color:var(--wine)}
-#featuredSection{margin:12px 0 22px}
-main>h2{font-size:clamp(1.5rem,4vw,2rem);font-style:italic;margin:14px 0 4px}
-main>h2+.small{margin:0 0 10px;font-size:.75rem}
-#status{font-size:.75rem;margin:6px 0 13px}
-.card .photo{background:#fff}
-.card .body{gap:7px}
-.card .badge{font-size:.65rem}
-.card .price{order:-1;font-size:1.65rem}
-.card .cta{min-height:40px;display:grid;place-items:center}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:15px 12px}.hero h1{font-size:1.65rem}.brand{font-size:1.8rem}.sub{font-size:.6rem;letter-spacing:.11em}.shop-search{margin-top:8px}.shop-search select{flex:1 1 42%}.photo{height:155px}.card .body{padding:10px}.card .price{font-size:1.4rem}.card .name{font-size:.79rem}.card .meta{font-size:.65rem}.card .cta{font-size:.76rem}}
+#preferences label{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.82rem;min-height:40px}
+#preferences input{width:18px;height:18px;accent-color:var(--primary)}
 
-/* Premium shop v3: compact editorial storefront */
-body{background:#fffdfb}header{padding:16px 14px 13px;background:#fffdfb}.brand{font-size:clamp(1.55rem,4vw,2.4rem)}.sub{margin-top:5px;font-size:.6rem;letter-spacing:.12em}main{padding:10px 14px 42px}.hero{margin:4px 0 10px;padding:13px 16px;border:0;border-radius:13px;background:#f9f0ed}.hero h1{font-size:clamp(1.5rem,4vw,2.15rem)}.hero p{font-size:.84rem}.shop-search{margin:10px 0 6px}.shop-search input[type=search]{border-radius:999px;padding:13px 18px}.shop-categories{padding:6px 0 12px}.preferences-panel{margin:4px 0 8px;padding:7px 11px;border:0;background:transparent}.preferences-panel summary{font-size:.74rem;font-weight:500;color:#75656a;min-height:22px}.preferences-panel[open]{background:#fff;border:1px solid var(--line);padding:12px}#results{margin-top:10px}.grid{gap:12px}.card{border-radius:14px;box-shadow:0 3px 15px rgba(50,15,25,.045)}.photo{height:240px;padding:15px}.body{padding:13px;gap:7px}.badge{font-size:.65rem}.name{font-size:.89rem;line-height:1.35;min-height:2.4em}.body .price{order:0;font-size:1.85rem;font-weight:800;color:#850e34;line-height:1.08}.reference{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.was{font-size:.75rem;color:#7b7274;text-decoration:line-through}.saving{font-size:.69rem;color:#7e1438;font-weight:700}.meta{font-size:.68rem;color:#8a8585}.cta{border-radius:9px;padding:11px 8px;min-height:42px;font-size:.83rem}@media(max-width:600px){main{padding:9px 12px 38px}.hero{padding:12px}.hero h1{font-size:1.55rem}.hero p{font-size:.77rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:158px;padding:9px}.body{padding:10px;gap:6px}.name{font-size:.79rem}.body .price{font-size:1.52rem}.was{font-size:.69rem}.saving{font-size:.64rem}.cta{font-size:.75rem}.badge{font-size:.61rem}.meta{font-size:.62rem}}
-.card .photo img{max-width:100%;max-height:100%;object-fit:contain}.card .reference{min-height:1.3em}.card .saving{font-weight:800}
+/* Section headings */
+.sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:18px 0 10px}
+.sec-head h2{margin:0;font-size:1.3rem;line-height:1.2;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.sec-head .count,#status{font-size:.78rem;color:var(--muted);margin:0}
+.sec-head .note{flex-basis:100%;margin:0;font-size:.8rem;color:var(--muted)}
+.posted-wrap{background:linear-gradient(180deg,var(--sun-soft),#FFF8E1);border:2px solid var(--sun);border-radius:20px;padding:4px 10px 14px;margin:6px 0 10px}
+.posted-wrap .sec-head{margin-top:12px}
+.more-wrap{text-align:center;margin:14px 0 0}
+.more-btn{min-height:46px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 24px;font-weight:800}
+.more-btn:hover{background:var(--ink);color:#fff}
 
-.install-banner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 16px;background:#fff;border:1px solid #eadce0;border-radius:15px;padding:14px 16px;margin:8px 0 13px;box-shadow:0 2px 10px rgba(80,20,45,.04)}.install-banner strong{color:#721032;font-size:.93rem}.install-banner p{font-size:.78rem;line-height:1.45;color:#6c5f65;margin:5px 0 0}.install-banner button{background:#820d31;color:#fff;border-color:#820d31;border-radius:999px;font-size:.8rem;font-weight:750;padding:11px 15px;white-space:nowrap}.install-banner .install-help{grid-column:1/-1;border-top:1px solid #eadce0;padding-top:10px;font-size:.79rem;color:#4e4148;margin:0;white-space:pre-line}@media(max-width:380px){.install-banner{grid-template-columns:1fr}.install-banner button{width:100%}}
-.shop-promise{text-align:center;font-size:.84rem;color:#67545e;margin:12px 0 7px}.install-details{margin:0 0 5px}.install-details>summary{cursor:pointer;color:#78213e;font-size:.78rem;padding:7px 3px}.install-details .install-banner{margin:7px 0}.preferences-panel{margin:0 0 5px}.shop-search{display:flex;align-items:center;flex-wrap:wrap;margin:6px 0 2px}.shop-search input[type=search]{flex:1 1 60%;min-width:0}.shop-search select:not([hidden]){flex:0 1 190px;min-width:130px}.shop-search [hidden]{display:none!important}.finds-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin:8px 0 12px}.finds-heading h2{font-size:1.55rem;font-style:italic;margin:0}.finds-heading #status{margin:0}.signal{display:inline-block;align-self:flex-start;color:#78213e;background:#faf0f3;border-radius:7px;font-size:.7rem;font-weight:750;padding:5px 7px}.reference{gap:3px 6px;line-height:1.25}.reference .was{text-decoration:line-through}.card .photo img{object-fit:contain}.card .name{min-height:2.5em}@media(max-width:600px){header{padding:12px 10px 9px}.brand{font-size:1.5rem}.sub{margin:2px 0 0}.shop-promise{margin:9px 0 4px;font-size:.78rem}.shop-search{gap:7px}.shop-search input[type=search]{flex:1 1 100%;min-width:0}.shop-search select:not([hidden]){flex:0 0 auto;min-width:0;width:auto;padding:9px;font-size:.75rem}.finds-heading h2{font-size:1.3rem}.finds-heading #status{font-size:.68rem}.shop-categories{padding-bottom:8px}.reference .was,.reference .saving{font-size:.65rem}.card .body{gap:6px}}
-.card .photo{flex:0 0 240px;height:240px;min-height:0;overflow:hidden;position:relative}.card .photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.card .body{flex:1 0 auto;min-height:0}.card{min-width:0;overflow:hidden}.card .name{overflow-wrap:anywhere}@media(max-width:600px){.card .photo{flex-basis:158px;height:158px;padding:9px}.card .photo img{width:100%;height:100%}}@media(max-width:360px){.card .photo{flex-basis:200px;height:200px}}
+/* Product grid: 2 up on phones, 3 tablet, 4 desktop */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}main{padding:18px 16px 50px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card.posted{border-color:var(--sun)}
+.photo{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.pct{position:absolute;top:8px;left:8px;background:var(--primary);color:#fff;font-weight:900;font-size:.78rem;line-height:1;padding:6px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(215,38,61,.35)}
+.fresh{position:absolute;top:8px;right:8px;background:var(--sun);color:var(--ink);font-weight:800;font-size:.68rem;line-height:1;padding:6px 8px;border-radius:999px}
+.body{display:flex;flex-direction:column;gap:6px;padding:10px;flex:1;min-width:0}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.7rem;color:var(--muted);min-width:0}
+.store{font-weight:800;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.when{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name{margin:0;font-size:.86rem;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;min-height:2.6em}
+.price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.price{font-size:1.5rem;font-weight:900;letter-spacing:-.03em;color:var(--price);line-height:1.1}
+.was{font-size:.78rem;color:var(--muted);text-decoration:line-through}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:.66rem;font-weight:800;border-radius:6px;padding:3px 7px;line-height:1.2}
+.tag.prime{background:#E6EEFF;color:#0B3F8F}
+.tag.drop{background:var(--bad-soft);color:var(--bad)}
+.tag.cond{background:var(--sun-soft);color:var(--sun-ink)}
+.tag.posted-tag{background:var(--sun);color:var(--ink)}
 
-/* Keep product images inside their cards */
-.card,
-.card .photo,
-.card .body {
-  min-width: 0;
-}
+/* Coupon: dashed tap-to-copy */
+.coupon{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;margin:2px 0;padding:8px 6px;border:2px dashed var(--sun-edge);border-radius:12px;background:var(--sun-soft);color:var(--ink);cursor:pointer;text-align:center;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.coupon:hover{background:#FFE9A3}
+.coupon-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;font-weight:900;letter-spacing:.08em;word-break:break-all}
+.coupon-hint{font-size:.72rem;font-weight:800;color:var(--sun-ink)}
+.coupon.copied{border-style:solid;border-color:var(--good);background:var(--good-soft)}
+.coupon.copied .coupon-hint{color:var(--good)}
 
-.card .photo {
-  height: 220px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-}
+/* CTA */
+.cta{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:var(--primary);color:#fff;border-radius:12px;min-height:46px;padding:8px 10px;font-weight:900;font-size:.9rem;line-height:1.15;margin-top:auto;box-shadow:0 3px 0 var(--primary-dark)}
+.cta:hover{background:var(--primary-dark)}
+.cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--primary-dark)}
 
-.card .photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
+/* Feedback + share */
+.feedback{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fb,.share-find{min-height:40px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font-size:.74rem;font-weight:800;padding:0 2px;white-space:nowrap}
+.fb:hover,.share-find:hover{background:var(--bg)}
+.fb[aria-pressed=true][data-fb=works]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.fb[aria-pressed=true][data-fb=expired]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.share-find{width:100%;border-color:transparent;background:transparent;color:var(--muted);min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.card.is-expired .photo,.card.is-expired .name,.card.is-expired .price-row{opacity:.5}
+.card.is-expired::after{content:'You marked this expired';position:absolute;top:50%;left:8px;right:8px;transform:translateY(-120%);background:var(--bad);color:#fff;font-size:.74rem;font-weight:800;text-align:center;padding:6px;border-radius:8px;pointer-events:none}
 
-@media (max-width: 600px) {
-  .card .photo {
-    height: 155px;
-    padding: 10px;
-  }
-}
-.coupon{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:8px 0 4px;padding:9px 8px;border:2px dashed #c2185b;border-radius:10px;background:#fff5f9;color:#7a1f3d;cursor:pointer;font:inherit;text-align:center}.coupon:hover{background:#ffe9f2}.coupon-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;font-weight:850;letter-spacing:.08em;word-break:break-all}.coupon-hint{font-size:.72rem;font-weight:700;color:#8a4a62}.coupon.copied{border-style:solid;border-color:#1f7a4d;background:#eafaf1;color:#155e3b}.coupon.copied .coupon-hint{color:#155e3b}
-.posted-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;color:#7a1f3d;background:#fde8ef;border-radius:999px;padding:3px 9px}.cond-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;color:#7a4b00;background:#fff1d6;border-radius:999px;padding:3px 9px}
-#postedSection{margin:18px 0 30px}#postedSection h2{font-style:italic}
-.prime-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:750;color:#0b4fa8;background:#e7f0ff;border-radius:999px;padding:3px 9px}
-.share-find{min-height:38px;border:1px solid var(--line);background:#fff;color:var(--wine-dark);border-radius:999px;font-size:.8rem;font-weight:650;cursor:pointer}
-.share-find:hover{background:var(--soft)}
-@media(max-width:600px){.share-find{font-size:.74rem;min-height:36px}.prime-tag{font-size:.62rem}}
+.empty{grid-column:1/-1;padding:32px 16px;text-align:center;color:var(--muted)}
+footer{max-width:1180px;margin:auto;padding:18px 16px 60px;border-top:1px solid var(--line)}
+.disclosure{font-size:.8rem;color:var(--muted);line-height:1.6}
 
-/* GB-5: cleaner storefront, comfortable taps, no sideways scroll */
-header{padding:16px 16px 14px}
-.shop-search, .tools{max-width:100%}
-.tools input,.tools select{max-width:100%}
-.cta,.coupon,button,#savePreferences,#shareShop{min-height:44px}
-.coupon{margin-top:4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.coupon.copied{border-style:solid;background:#e7f6ee;border-color:#2c9b6a;color:#12664a}
-.card .cta{font-size:.95rem}
 @media(max-width:600px){
-  .tools input[type=search],.tools input{min-width:0;flex:1 1 100%;width:100%}
-  .tools select{min-width:0;flex:1 1 100%;width:100%}
-  .cta{padding:12px 10px;font-size:.9rem}
-  main{overflow-x:hidden}
+ .store{padding:2px 6px;font-size:.66rem}.meta-row{font-size:.66rem;gap:4px}
+ .install-details>summary,.preferences-panel>summary{font-size:.76rem}
+ .price{font-size:1.4rem}.name{font-size:.8rem}.cta{font-size:.82rem}.body{padding:9px}
+ .sec-head h2{font-size:1.15rem}
 }
+@media(min-width:1000px){.name{font-size:.92rem}.price{font-size:1.65rem}}
+
+.noimg{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;background:linear-gradient(135deg,var(--sun-soft),#FFE0E3);color:var(--ink);font-weight:800;font-size:.85rem;text-align:center;padding:10px}
+#postedSection,#featuredSection{scroll-margin-top:150px}
 </style></head><body>
-<header><div class="wrap"><div class="brand">DAILY DROPS WITH HEATHER</div><p class="sub">Thoughtfully found. Easy to shop.</p></div></header>
+<header class="top"><div class="wrap"><div class="brand">DAILY DROPS WITH HEATHER</div><p class="sub">Thoughtfully found. Easy to shop.</p></div></header>
+<div class="ticker">🔥 Fresh finds all day · tap a code to copy it</div>
+<div class="shop-bar"><div class="bar-inner"><div class="bar-row"><input id="search" type="search" placeholder="Search today’s finds…" aria-label="Search products"><select id="category" aria-label="Filter category" hidden><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="newest" selected>Newest first</option><option value="quality">Best deals</option><option value="price">Price: low to high</option><option value="discount">Biggest discount</option></select><button id="refresh" type="button" hidden>Refresh</button></div><div id="shopCategories" class="shop-categories" aria-label="Shop categories"></div></div></div>
 <main>
-<details class="install-details"><summary>Get the Daily Drops app</summary><section class="install-banner" aria-label="Install Daily Drops app"><div><strong>Take Daily Drops with you</strong><p>Save our shop to your home screen for easy access to new finds.</p></div><button type="button" id="installShopApp">Get the app</button><p id="installHelp" class="install-help" role="status" hidden></p></section></details><details class="preferences-panel"><summary style="cursor:pointer;font-weight:700;color:#70233e">Customize your shop</summary><p class="small">Choose your favorite categories. Your preferences stay on this device.</p><div id="preferences" class="tools"></div><div class="tools"><button id="savePreferences" type="button">Save my categories</button><button id="installApp" type="button" hidden>Install Daily Drops</button><button id="shareShop" type="button">Share shop</button></div><p id="prefsStatus" class="small" role="status"></p></details><div class="tools shop-search"><input id="search" type="search" placeholder="Search today’s finds…" aria-label="Search products"><select id="category" aria-label="Filter category" hidden><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="newest" selected>Newest first</option><option value="quality">Best deals</option><option value="price">Price: low to high</option><option value="discount">Biggest discount</option></select><button id="refresh" type="button" hidden>Refresh</button></div>
-<div id="shopCategories" class="shop-categories" aria-label="Shop categories"></div><section id="postedSection" hidden><h2>📣 Just posted on Facebook</h2><p class="small">Deals Heather shared on Daily Drops with Heather. Prices change fast, so check before you buy.</p><div id="postedResults" class="grid"></div></section><section id="featuredSection" hidden><h2>Heather’s featured finds</h2><p class="small">Products selected for sharing.</p><div id="featuredResults" class="grid"></div></section><div class="finds-heading"><h2>Today’s Top Finds</h2><p id="status" class="small" role="status">Loading recent finds...</p></div><div id="results" class="grid"></div>
+<div class="tool-row"><details class="install-details"><summary>Get the Daily Drops app</summary><section class="install-banner" aria-label="Install Daily Drops app"><div><strong>Take Daily Drops with you</strong><p>Save our shop to your home screen for easy access to new finds.</p></div><button type="button" id="installShopApp">Get the app</button><p id="installHelp" class="install-help" role="status" hidden></p></section></details><details class="preferences-panel"><summary>Customize your shop</summary><p class="small">Choose your favorite categories. Your preferences stay on this device.</p><div id="preferences" class="tools"></div><div class="tools"><button id="savePreferences" type="button">Save my categories</button><button id="installApp" type="button" hidden>Install Daily Drops</button><button id="shareShop" type="button">Share shop</button></div><p id="prefsStatus" class="small" role="status"></p></details></div>
+<section id="postedSection" class="posted-wrap" hidden><div class="sec-head"><h2>📣 Just posted</h2><span id="postedCount" class="count"></span><p class="note">Deals Heather just shared on Facebook. Prices change fast, so check before you buy.</p></div><div id="postedResults" class="grid"></div><div class="more-wrap"><button id="postedMore" class="more-btn" type="button" hidden>Show all</button></div></section>
+<section id="featuredSection" hidden><div class="sec-head"><h2>⭐ Heather’s featured finds</h2><p class="note">Products selected for sharing.</p></div><div id="featuredResults" class="grid"></div></section>
+<div class="sec-head"><h2>Today’s Top Finds</h2><p id="status" class="small" role="status">Loading recent finds...</p></div><div id="results" class="grid"></div><div class="more-wrap"><button id="moreBtn" class="more-btn" type="button" hidden>Show more finds</button></div>
 </main><footer><p class="disclosure"><strong>Affiliate disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Product links may earn a commission at no additional cost to you.</p><p class="small">Prices and reference comparisons come from Amazon API snapshots, not verified historical prices. Confirm the final price at checkout. Walmart product feeds are not connected yet.</p></footer>
 <script src="./affiliate-links.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+Number(n).toFixed(2);
 const validAsin=a=>/^[A-Z0-9]{10}$/.test(String(a||''));
 const link=asin=>amazonAffiliateUrl('',asin);
 let rows=[];let featured=[];let excludedAsins=new Set();let selectedCategories=[];let lastFeedUpdated='';let shopLoadInFlight=false;let lastShopCheck=0;try{selectedCategories=JSON.parse(localStorage.getItem('dailyDropsShopCategories')||'[]');if(!Array.isArray(selectedCategories))selectedCategories=[]}catch{selectedCategories=[]}
@@ -150,29 +161,52 @@ function evidenceTag(d){return d.newObservedLow?'New observed low':d.priceEviden
 function qualityRank(d){return (d.newObservedLow?150:0)+(d.priceEvidence==='observed_reduction'?100:0)+(d.priceEvidence==='repeat_observation'?25:0)+Math.min(75,Number(d.dealScore)||0)}
 function isExcludedAudio(d){return /\b(?:headphones?|headsets?|earbuds?|earpods?|airpods?|earphones?)\b/i.test(String(d.title||''))}
 function isShopRejected(d){if(excludedAsins.has(d.asin))return true;try{const x=JSON.parse(localStorage.getItem('dailyDropsDealJudgmentsV1')||'{}');return ['pass','no-deal'].includes(x[String(d.asin||'')]?.choice)}catch{return false}} // Same-browser filtering; public-wide moderation requires a published exclusion feed.
-function referenceMarkup(d){const p=Number(d.price),r=Number(d.referencePrice);if(!Number.isFinite(r)||!Number.isFinite(p)||p<=0||r<=p)return '';return '<div class="reference"><span class="was">'+money(r)+'</span><span class="saving">'+Math.round((r-p)/r*100)+'% off'+(/list/i.test(String(d.referenceType||''))?' list price':'')+'</span></div>'}
 function hasProductImage(d){try{const u=new URL(d.imageUrl);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.href.length<=1800&&!/^(?:[0-9.]+|\[.*\])$/.test(u.hostname)&&!u.hostname.endsWith('.local')&&!u.hostname.endsWith('.internal')}catch{return false}}
+/*SHOP-HELPERS-START*/
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n).toFixed(2);
+// "5m ago", "3h ago", "2d ago", then a short date. Empty string when the time is unknown.
+function relTime(ts,now){const t=typeof ts==='number'?ts:Date.parse(ts||'');if(!Number.isFinite(t))return '';const n=Number.isFinite(now)?now:Date.now(),s=Math.floor((n-t)/1000);if(s<60)return 'just now';const m=Math.floor(s/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';const d=Math.floor(h/24);if(d<7)return d+'d ago';return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+// Posted deals use postedAt; scanner finds use the first time we saw them (fall back to the last check).
+function dealTime(d){return d.postedAt||d.firstSeenAt||d.checkedAt||''}
+function discountPct(d){const p=Number(d.price),r=Number(d.referencePrice);if(Number.isFinite(p)&&Number.isFinite(r)&&p>0&&r>p){const x=Math.round((r-p)/r*100);return x>=5?x:0}return 0}
 // Amazon cards always rebuild the tagged link; non-Amazon posted deals (Walmart/Impact, Target…) keep Heather's link.
 function offsiteUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.href.length<=1800?u.href:''}catch{return ''}}
 function dealHref(d){if(d.offsite){const u=walmartAffiliateUrl(offsiteUrl(d.url)||'');return u||'#';}return amazonAffiliateUrl(d.url,d.asin)}
 function cleanCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,30)}
+function storeName(d){return d.offsite?String(d.retailer||'store'):'Amazon'}
+function ctaLabel(d){const n=storeName(d);return /^amazon$/i.test(n)?'Shop on Amazon':'Get deal at '+n}
+function feedbackKey(d){return String(d.asin||d.id||offsiteUrl(d.url)||d.title||'').slice(0,160)}
 function couponBox(d,href){const c=cleanCode(d.couponCode);return c?'<button type="button" class="coupon" data-coupon="'+esc(c)+'" data-href="'+esc(href)+'" aria-label="Copy code '+esc(c)+' and open the deal"><span class="coupon-code">'+esc(c)+'</span><span class="coupon-hint">✂ Tap to copy code</span></button>':''}
-function card(d){return '<article class="card"><div class="photo">'+(hasProductImage(d)?'<img loading="lazy" src="'+esc(d.imageUrl)+'" alt="'+esc(d.title)+'" onerror="this.closest(\'.card\').remove()">':'<span class="small">Product image unavailable</span>')+'</div><div class="body"><span class="badge">'+esc(CATEGORY_NAMES[shopCategory(d)]||'Other finds')+'</span><h3 class="name">'+esc(d.title)+'</h3><div class="price">'+money(d.price)+'</div>'+referenceMarkup(d)+(d.newObservedLow?'<span class="signal">New recorded low</span>':d.priceEvidence==='observed_reduction'?'<span class="signal">Price dropped</span>':'')+(d.soldByAmazon===true?'<span class="prime-tag" title="Sold by Amazon">✓ Prime · Free shipping</span>':'')+couponBox(d,dealHref(d))+'<a class="cta" href="'+esc(dealHref(d))+'" target="_blank" rel="sponsored noopener noreferrer">'+(d.offsite?'Get deal at '+esc(d.retailer||'store'):'Shop on Amazon')+'</a><button type="button" class="share-find" data-share-asin="'+esc(d.asin||'')+'" data-share-url="'+esc(dealHref(d))+'" data-share-title="'+esc(String(d.title||'').slice(0,90))+'">Share this find</button></div></article>'}
+/*SHOP-HELPERS-END*/
+function imgFail(img){const c=img.closest('.card');if(c&&c.classList.contains('posted')){const s=document.createElement('span');s.className='noimg';s.textContent='🛍️ Photo coming soon';img.replaceWith(s)}else if(c)c.remove()}
+const SHARE_LABEL='↗ Share this find';
+function readFeedback(){try{const x=JSON.parse(localStorage.getItem('dailyDropsFeedbackV1')||'{}');return x&&typeof x==='object'?x:{}}catch{return {}}}
+function writeFeedback(key,v){const x=readFeedback();if(v)x[key]=v;else delete x[key];const keys=Object.keys(x);if(keys.length>400)delete x[keys[0]];try{localStorage.setItem('dailyDropsFeedbackV1',JSON.stringify(x))}catch{}}
+function card(d,opts){opts=opts&&typeof opts==='object'?opts:{};const href=dealHref(d),pct=discountPct(d),fbKey=feedbackKey(d),vote=readFeedback()[fbKey]||'',ts=dealTime(d),ago=relTime(ts),fresh=Date.now()-Date.parse(ts)<3*3600*1000;
+ const was=pct?'<span class="was">'+money(d.referencePrice)+'</span>':'';
+ const tags=(d.postedAt?'<span class="tag posted-tag">📣 Posted by Heather</span>':'')+(d.conditionLabel?'<span class="tag cond">♻ '+esc(d.conditionLabel)+'</span>':'')+(d.newObservedLow?'<span class="tag drop">New recorded low</span>':d.priceEvidence==='observed_reduction'?'<span class="tag drop">Price dropped</span>':'')+(d.soldByAmazon===true?'<span class="tag prime" title="Sold by Amazon">✓ Prime · Free shipping</span>':'');
+ return '<article class="card'+(opts.posted?' posted':'')+(vote==='expired'?' is-expired':'')+'" data-fb-card="'+esc(fbKey)+'"><div class="photo">'+(hasProductImage(d)?'<img loading="lazy" src="'+esc(d.imageUrl)+'" alt="'+esc(d.title)+'" onerror="imgFail(this)">':'<span class="small">Product image unavailable</span>')+(pct?'<span class="pct">'+pct+'% OFF</span>':'')+(fresh?'<span class="fresh">🔥 New</span>':'')+'</div><div class="body"><div class="meta-row"><span class="store">'+esc(storeName(d))+'</span>'+(ago?'<span class="when">Posted '+esc(ago)+'</span>':'')+'</div><h3 class="name">'+esc(d.title)+'</h3><div class="price-row"><span class="price">'+money(d.price)+'</span>'+was+'</div>'+(tags?'<div class="tags">'+tags+'</div>':'')+couponBox(d,href)+'<a class="cta" href="'+esc(href)+'" target="_blank" rel="sponsored noopener noreferrer">'+esc(ctaLabel(d))+'</a><div class="feedback" role="group" aria-label="Did this deal work?"><button type="button" class="fb" data-fb="works" data-fb-key="'+esc(fbKey)+'" aria-pressed="'+(vote==='works')+'">👍 Works</button><button type="button" class="fb" data-fb="expired" data-fb-key="'+esc(fbKey)+'" aria-pressed="'+(vote==='expired')+'">👎 Expired</button></div><button type="button" class="share-find" data-share-asin="'+esc(d.asin||'')+'" data-share-url="'+esc(href)+'" data-share-title="'+esc(String(d.title||'').slice(0,90))+'">'+SHARE_LABEL+'</button></div></article>'}
 // Deals Heather marked as posted on Facebook (Cloudflare publisher /api/posted), newest first.
 const POSTED_FEED='https://daily-drops-publisher.alcorn224.workers.dev/api/posted';let posted=[];
 async function loadPostedFeed(){let list=[];try{const c=JSON.parse(localStorage.getItem('dailyDropsPostedV1')||'null');if(c&&Array.isArray(c.deals)&&Date.now()-Number(c.savedAt)<3*86400000)list=c.deals}catch{}
  try{const r=await fetch(POSTED_FEED,{cache:'no-store',signal:AbortSignal.timeout(4500)});if(r.ok){const j=await r.json();if(j.format==='daily-drops-posted-v1'&&Array.isArray(j.deals)){list=j.deals;try{localStorage.setItem('dailyDropsPostedV1',JSON.stringify({deals:list,savedAt:Date.now()}))}catch{}}}}catch{}
  return list}
-function postedCard(d){const when=Date.parse(d.postedAt||'');const tags='<span class="posted-tag">📣 Posted'+(when?' '+new Date(when).toLocaleDateString([], {month:'short',day:'numeric'}):'')+'</span>'+(d.conditionLabel?'<span class="cond-tag">♻ '+esc(d.conditionLabel)+'</span>':'');return card(d).replace('<h3 class="name">',tags+'<h3 class="name">')}
-function draw(){
+const PAGE=48,POSTED_PREVIEW=8;let shown=PAGE,postedExpanded=false;
+function postedCard(d){return card(d,{posted:true})}
+function renderPosted(){const sec=$('postedSection');sec.hidden=posted.length===0;const list=postedExpanded?posted:posted.slice(0,POSTED_PREVIEW);$('postedCount').textContent=posted.length+(posted.length===1?' deal':' deals');$('postedResults').innerHTML=list.map(postedCard).join('');const more=$('postedMore');more.hidden=posted.length<=POSTED_PREVIEW;more.textContent=postedExpanded?'Show fewer':'Show all '+posted.length}
+function draw(resetPage){
+ if(resetPage===true)shown=PAGE;
  const q=$('search').value.trim().toLowerCase(),cat=$('category').value,sort=$('sort').value;
  const filtered=rows.filter(d=>!isExcludedAudio(d)&&!isShopRejected(d)&&(!q||((d.title||'')+' '+(d.keyword||'')).toLowerCase().includes(q))&&(!cat||shopCategory(d)===cat));
- if(sort==='quality')filtered.sort((a,b)=>qualityRank(b)-qualityRank(a)||Date.parse(b.checkedAt||0)-Date.parse(a.checkedAt||0));
+ const seen=d=>Date.parse(d.firstSeenAt||d.checkedAt||0)||0;
+ if(sort==='quality')filtered.sort((a,b)=>qualityRank(b)-qualityRank(a)||seen(b)-seen(a));
  if(sort==='price')filtered.sort((a,b)=>a.price-b.price);
- if(sort==='discount')filtered.sort((a,b)=>(b.discountPercent||0)-(a.discountPercent||0));
- if(sort==='newest')filtered.sort((a,b)=>Date.parse(b.checkedAt||0)-Date.parse(a.checkedAt||0));
+ if(sort==='discount')filtered.sort((a,b)=>(discountPct(b)||b.discountPercent||0)-(discountPct(a)||a.discountPercent||0));
+ if(sort==='newest')filtered.sort((a,b)=>seen(b)-seen(a));
  $('status').textContent=filtered.length+' finds · '+(lastFeedUpdated?'Updated '+new Date(lastFeedUpdated).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Freshly scanned');
- $('results').innerHTML=filtered.slice(0,150).map(card).join('')||'<div class="empty">'+(rows.length===0?'Fresh finds are on the way. Check back soon!':'No finds match your search. Try All finds or another category.')+'</div>';
+ $('results').innerHTML=filtered.slice(0,shown).map(card).join('')||'<div class="empty">'+(rows.length===0?'Fresh finds are on the way. Check back soon!':'No finds match your search. Try All finds or another category.')+'</div>';
+ const more=$('moreBtn');more.hidden=filtered.length<=shown;more.textContent='Show more finds ('+Math.max(0,filtered.length-shown)+' left)';
 }
 let archiveImageCache=new Map(),archiveImageCacheAt=0;
 async function load(options={}){
@@ -212,9 +246,9 @@ async function load(options={}){
   {const better=(d,prev)=>(d.soldByAmazon===true)>(prev.soldByAmazon===true)||((d.soldByAmazon===true)===(prev.soldByAmazon===true)&&Number(d.price)<Number(prev.price));
    for(const keyFn of [d=>/^[A-Z0-9]{10}$/.test(String(d.parentAsin||''))?'p:'+d.parentAsin:null,d=>{const t=String(d.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();return t.length>=12?'t:'+t.slice(0,120):null}]){const groups=new Map(),rest=[];for(const d of rows){const k=keyFn(d);if(!k){rest.push(d);continue}const prev=groups.get(k);if(!prev||better(d,prev))groups.set(k,d)}rows=[...groups.values(),...rest]}}
   {const known=new Map([...combined.values()].map(d=>[d.asin,d]));const seenPosted=new Set();
-   posted=(await loadPostedFeed()).filter(p=>{if(!p||typeof p.title!=='string')return false;const key=validAsin(p.asin)?p.asin:String(p.id||'');if(!key||seenPosted.has(key))return false;seenPosted.add(key);if(validAsin(p.asin))return !excludedAsins.has(p.asin)&&!cloudPass.has(p.asin)&&!isShopRejected(p);return !!offsiteUrl(p.url)&&!/^amazon$/i.test(String(p.retailer||p.store||''))}).map(p=>{if(!validAsin(p.asin))return {...p,asin:'',offsite:true,retailer:String(p.retailer||p.store||'store').slice(0,30),imageUrl:hasProductImage(p)?p.imageUrl:'',soldByAmazon:false,price:Number(p.price)};const m=known.get(p.asin)||{};const img=hasProductImage(p)?p.imageUrl:(hasProductImage(m)?m.imageUrl:(archiveImages.get(p.asin)||''));return {...m,...p,price:Number(p.price)>0?Number(p.price):m.price,imageUrl:img,soldByAmazon:p.prime===true||m.soldByAmazon===true,retailer:'Amazon',url:'',referencePrice:p.conditionLabel?null:m.referencePrice}}).filter(p=>Number(p.price)>0).slice(0,24);
+   posted=(await loadPostedFeed()).filter(p=>{if(!p||typeof p.title!=='string')return false;const key=validAsin(p.asin)?p.asin:String(p.id||'');if(!key||seenPosted.has(key))return false;seenPosted.add(key);if(validAsin(p.asin))return !excludedAsins.has(p.asin)&&!cloudPass.has(p.asin)&&!isShopRejected(p);return !!offsiteUrl(p.url)&&(!/^amazon$/i.test(String(p.retailer||p.store||''))||isAmazonShortHost(new URL(offsiteUrl(p.url)).hostname))}).map(p=>{if(!validAsin(p.asin))return {...p,asin:'',offsite:true,retailer:String(p.retailer||p.store||'store').slice(0,30),imageUrl:hasProductImage(p)?p.imageUrl:'',soldByAmazon:false,price:Number(p.price)};const m=known.get(p.asin)||{};const img=hasProductImage(p)?p.imageUrl:(hasProductImage(m)?m.imageUrl:(archiveImages.get(p.asin)||''));return {...m,...p,price:Number(p.price)>0?Number(p.price):m.price,imageUrl:img,soldByAmazon:p.prime===true||m.soldByAmazon===true,retailer:'Amazon',url:'',referencePrice:p.conditionLabel?null:m.referencePrice}}).filter(p=>Number(p.price)>0).slice(0,24);
    const postedAsins=new Set(posted.map(p=>p.asin).filter(Boolean));rows=rows.filter(d=>!postedAsins.has(d.asin));
-   $('postedSection').hidden=posted.length===0;$('postedResults').innerHTML=posted.map(postedCard).join('')}
+   renderPosted()}
   const cats=SHOP_CATEGORIES.filter(c=>rows.some(d=>shopCategory(d)===c));if(rows.some(d=>shopCategory(d)==='Other'))cats.push('Other');
   const old=$('category').value;$('category').innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(CATEGORY_NAMES[c]||'Other')+'</option>').join('');if(cats.includes(old))$('category').value=old;updateCategoryUI();
   $('shopCategories').innerHTML='<button type="button" data-shop-cat="" class="active">All finds</button>'+cats.map(c=>'<button type="button" data-shop-cat="'+esc(c)+'">'+esc(CATEGORY_NAMES[c]||'Other')+'</button>').join('');
@@ -224,8 +258,8 @@ async function load(options={}){
  }catch(e){if(!options.silent||!rows.length){rows=[];$('status').textContent='Shop updates temporarily unavailable.';$('results').innerHTML='<p class="empty">Please check back soon for curated finds.</p>'}}
  finally{shopLoadInFlight=false}
 }
-$('shopCategories').addEventListener('click',e=>{const b=e.target.closest('[data-shop-cat]');if(!b)return;$('category').value=b.dataset.shopCat;updateCategoryUI();draw()});
-for(const id of ['search','category','sort'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='category')updateCategoryUI();draw()});
+$('shopCategories').addEventListener('click',e=>{const b=e.target.closest('[data-shop-cat]');if(!b)return;$('category').value=b.dataset.shopCat;updateCategoryUI();draw(true)});
+for(const id of ['search','category','sort'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='category')updateCategoryUI();draw(true)});
 $('refresh').addEventListener('click',()=>load());
 // Refresh open shops every five minutes, and on returning to the app.
 setInterval(()=>{if(!document.hidden)load({silent:true})},5*60*1000);
@@ -251,5 +285,9 @@ load();
 function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fallbackCopy(t));return Promise.resolve(fallbackCopy(t))}
 function fallbackCopy(t){try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch{return false}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-coupon]');if(!b)return;const code=b.dataset.coupon,hint=b.querySelector('.coupon-hint');const copying=copyText(code);const href=b.dataset.href;if(href&&/^https:/.test(href))window.open(href,'_blank','noopener');let ok=false;try{ok=await copying}catch{}b.classList.toggle('copied',ok);hint.textContent=ok?'✓ Copied! Paste it at checkout':'Copy blocked — press and hold the code to copy';clearTimeout(b._copyTimer);b._copyTimer=setTimeout(()=>{b.classList.remove('copied');hint.textContent='✂ Tap to copy code'},4000)});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-share-asin]');if(!b)return;const url=b.dataset.shareUrl&&/^https:/.test(b.dataset.shareUrl)?b.dataset.shareUrl:link(b.dataset.shareAsin),title=b.dataset.shareTitle||'Daily Drops find';try{if(navigator.share){await navigator.share({title,text:title+' (found by Daily Drops with Heather)',url});return}await navigator.clipboard.writeText(url);b.textContent='Link copied ✓'}catch(err){if(err&&err.name==='AbortError')return;b.textContent='Copy failed'}setTimeout(()=>{b.textContent='Share this find'},2500)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-share-asin]');if(!b)return;const url=b.dataset.shareUrl&&/^https:/.test(b.dataset.shareUrl)?b.dataset.shareUrl:link(b.dataset.shareAsin),title=b.dataset.shareTitle||'Daily Drops find';try{if(navigator.share){await navigator.share({title,text:title+' (found by Daily Drops with Heather)',url});return}const ok=await copyText(url);b.textContent=ok?'Link copied ✓':'Copy failed'}catch(err){if(err&&err.name==='AbortError')return;b.textContent='Copy failed'}setTimeout(()=>{b.textContent=SHARE_LABEL},2500)});
+// Simple deal feedback: saved only in this browser, so each visitor sees their own vote.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;const key=b.dataset.fbKey,pick=b.dataset.fb,was=readFeedback()[key],next=was===pick?'':pick;writeFeedback(key,next);document.querySelectorAll('.fb[data-fb-key]').forEach(x=>{if(x.dataset.fbKey===key)x.setAttribute('aria-pressed',String(x.dataset.fb===next))});document.querySelectorAll('[data-fb-card]').forEach(c=>{if(c.dataset.fbCard===key)c.classList.toggle('is-expired',next==='expired')})});
+$('moreBtn').addEventListener('click',()=>{shown+=PAGE;draw()});
+$('postedMore').addEventListener('click',()=>{postedExpanded=!postedExpanded;renderPosted()});
 </script></body></html>

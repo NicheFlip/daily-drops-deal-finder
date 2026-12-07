@@ -247,4 +247,81 @@ class FrontendSmoke(unittest.TestCase):
         self.assertIn("if(!isSavableProductLink(String(draft.customLink||'').trim()))continue",posting)
         self.assertNotIn('dealnews.com',html)
 
+
+
+def _shop_helpers_run(js):
+    """Run the shop's pure helper block (between the SHOP-HELPERS markers) plus affiliate-links.js in Node."""
+    import json,shutil,subprocess
+    node=shutil.which('node')
+    if not node: raise unittest.SkipTest('node not installed')
+    html=(ROOT/'shop.html').read_text(encoding='utf-8')
+    block=html[html.index('/*SHOP-HELPERS-START*/'):html.index('/*SHOP-HELPERS-END*/')]
+    script=("const vm=require('vm');const ctx=vm.createContext({console,URL,Date,Math,Number,String,JSON});"
+            "vm.runInContext("+json.dumps((ROOT/'affiliate-links.js').read_text(encoding='utf-8'))+",ctx);"
+            "vm.runInContext("+json.dumps(block)+",ctx);"
+            "console.log(JSON.stringify(vm.runInContext("+json.dumps(js)+",ctx)));")
+    r=subprocess.run([node,'-e',script],capture_output=True,text=True,timeout=30)
+    if r.returncode: raise AssertionError(r.stderr)
+    return json.loads(r.stdout)
+
+def _luminance(hex_color):
+    h=hex_color.lstrip('#');rgb=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    f=lambda c:c/12.92 if c<=.03928 else ((c+.055)/1.055)**2.4
+    return .2126*f(rgb[0])+.7152*f(rgb[1])+.0722*f(rgb[2])
+def _contrast(a,b):
+    la,lb=_luminance(a),_luminance(b);return (max(la,lb)+.05)/(min(la,lb)+.05)
+
+class ShopRedesign(unittest.TestCase):
+    def test_relative_time(self):
+        out=_shop_helpers_run("""(()=>{const n=Date.parse('2026-12-07T12:00:00Z');const ago=s=>relTime(n-s*1000,n);
+          return [ago(5),ago(90),ago(3*3600),ago(26*3600),ago(3*86400),relTime('2026-11-01T12:00:00Z',n),relTime('',n),relTime('nope',n),
+                  dealTime({postedAt:'P',firstSeenAt:'F',checkedAt:'C'}),dealTime({firstSeenAt:'F',checkedAt:'C'}),dealTime({checkedAt:'C'})]})()""")
+        self.assertEqual(out,['just now','1m ago','3h ago','1d ago','3d ago','Nov 1','','','P','F','C'])
+    def test_discount_badge(self):
+        out=_shop_helpers_run("[discountPct({price:75,referencePrice:100}),discountPct({price:99,referencePrice:100}),discountPct({price:10}),discountPct({price:10,referencePrice:9})]")
+        self.assertEqual(out,[25,0,0,0])
+    def test_cta_links_are_tagged_and_short_links_untouched(self):
+        out=_shop_helpers_run("""[dealHref({asin:'B0BGN56J3W',url:'https://www.amazon.com/dp/B0BGN56J3W?tag=other-20'}),
+          dealHref({asin:'B0BGN56J3W',url:''}),
+          dealHref({offsite:true,url:'https://walmrt.us/4B972Y',retailer:'Walmart'}),
+          dealHref({offsite:true,url:'https://link.amazon/B0bBU72pc',retailer:'Amazon'}),
+          ctaLabel({asin:'B0BGN56J3W'}),ctaLabel({offsite:true,retailer:'Walmart'}),ctaLabel({offsite:true,retailer:'Amazon'}),
+          dealHref({offsite:true,url:'http://insecure.example/x'})]""")
+        self.assertEqual(out[0],'https://www.amazon.com/dp/B0BGN56J3W?tag=dealstoday0b3-20')
+        self.assertEqual(out[1],'https://www.amazon.com/dp/B0BGN56J3W?tag=dealstoday0b3-20')
+        self.assertEqual(out[2],'https://walmrt.us/4B972Y')
+        self.assertEqual(out[3],'https://link.amazon/B0bBU72pc')
+        self.assertEqual(out[4:7],['Shop on Amazon','Get deal at Walmart','Shop on Amazon'])
+        self.assertEqual(out[7],'#')
+    def test_coupon_button_only_when_code_exists(self):
+        out=_shop_helpers_run("[couponBox({couponCode:'save 20!'},'https://x.test/'),couponBox({couponCode:''},'https://x.test/'),couponBox({},'')]")
+        self.assertIn('class="coupon"',out[0]);self.assertIn('data-coupon="SAVE20"',out[0])
+        self.assertIn('✂ Tap to copy code',out[0]);self.assertIn('data-href="https://x.test/"',out[0])
+        self.assertEqual(out[1:],['',''])
+    def test_markup_pieces(self):
+        html,el=parse('shop.html')
+        for name in ('postedSection','postedResults','postedMore','moreBtn','shopCategories','search','sort'):
+            self.assertIn(name,el.ids)
+        for s in ('aspect-ratio:1/1','object-fit:contain','-webkit-line-clamp:2','position:sticky','overflow-x:auto',
+                  'grid-template-columns:repeat(2,minmax(0,1fr))','repeat(4,minmax(0,1fr))','data-fb="works"','data-fb="expired"',
+                  'dailyDropsFeedbackV1','Shop on Amazon','Get deal at ','SHARE_LABEL','navigator.share','Posted \'+esc(ago)'):
+            self.assertIn(s,html)
+        self.assertNotIn('fetch(\'/api/vote',html)           # no server-side vote store
+        self.assertNotIn('#DailyDropsWithHeather',html)
+        self.assertIn('DAILY DROPS WITH HEATHER',html)
+    def test_colors_are_variables_and_pass_wcag_aa(self):
+        html,_=parse('shop.html')
+        root=html[html.index(':root{'):html.index('}',html.index(':root{'))]
+        v=dict(re.findall(r'--([a-z-]+):(#[0-9A-Fa-f]{6})',root))
+        for name in ('bg','ink','muted','primary','price','sun','sun-soft','brand'):
+            self.assertIn(name,v)
+        pairs=[('ink','bg'),('ink','surface'),('muted','bg'),('muted','surface'),('muted','sun-soft'),('price','surface'),('primary','#FFFFFF'),
+               ('primary-dark','#FFFFFF'),('ink','sun'),('ink','sun-soft'),('sun-ink','sun-soft'),('good','good-soft'),('bad','bad-soft'),('brand','bg'),('brand','#FFFFFF')]
+        for fg,bg in pairs:
+            a=v.get(fg,fg);b=v.get(bg,bg)
+            if fg=='primary': a,b=bg,v['primary']   # white label on the coral button / badge
+            if fg=='primary-dark': a,b=bg,v['primary-dark']
+            if fg=='brand' and bg=='#FFFFFF': a,b='#FFFFFF',v['brand']   # white wordmark on the wine end of the header
+            self.assertGreaterEqual(_contrast(a,b),4.5,(fg,bg,a,b))
+
 if __name__=='__main__':unittest.main()
