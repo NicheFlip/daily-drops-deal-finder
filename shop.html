@@ -139,7 +139,7 @@ footer{max-width:1180px;margin:auto;padding:18px 16px 60px;border-top:1px solid 
 
 /* ===== GB-16: shop dark mode (toggle in header, saved in localStorage; follows the phone's setting until you choose) ===== */
 .theme-toggle{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.82rem;cursor:pointer}
-header.top{position:relative}
+.ticker{position:relative;padding-left:50px;padding-right:50px;min-height:44px;display:flex;align-items:center;justify-content:center}.theme-toggle{border-color:var(--sun-edge);background:rgba(255,255,255,.45);color:var(--ink)}:root[data-theme="dark"] .theme-toggle{background:rgba(255,255,255,.08);color:var(--sun-ink)}
 @media(max-width:520px){.theme-toggle .tt-text{display:none}.theme-toggle{padding:0;width:40px}}
 :root[data-theme="dark"]{
  color-scheme:dark;
@@ -331,7 +331,7 @@ $('postedMore').addEventListener('click',()=>{postedExpanded=!postedExpanded;ren
 /* GB-16: shop dark-mode toggle (same saved key as the dashboard) */
 (function(){'use strict';const KEY='dailyDropsThemeV1',root=document.documentElement;
 function apply(t){root.setAttribute('data-theme',t);const b=document.getElementById('themeToggle');if(b){const d=t==='dark';b.setAttribute('aria-pressed',String(d));b.querySelector('.tt-ico').textContent=d?'☀️':'🌙';b.querySelector('.tt-text').textContent=d?'Light':'Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}}
-function add(){const h=document.querySelector('header.top');if(!h||document.getElementById('themeToggle'))return;const b=document.createElement('button');b.type='button';b.id='themeToggle';b.className='theme-toggle';b.innerHTML='<span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-text">Dark</span>';
+function add(){const h=document.querySelector('.ticker');if(!h||document.getElementById('themeToggle'))return;const b=document.createElement('button');b.type='button';b.id='themeToggle';b.className='theme-toggle';b.innerHTML='<span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-text">Dark</span>';
  b.addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,n)}catch{}apply(n)});h.appendChild(b);apply(root.getAttribute('data-theme')||'light')}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
 })();
