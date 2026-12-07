@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-07T09:41:20.545247+00:00",
-  "changes": [
-    {
-      "asin": "B0007SZ4RE",
-      "title": "Merrell Men's Jungle Moc Slip-on Shoe, Midnight, 8.5",
-      "previousObservedPrice": 49.99,
-      "currentObservedPrice": 43.0,
-      "dropPercent": 14.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-07T09:41:20.545247+00:00",
-      "url": "https://www.amazon.com/dp/B0007SZ4RE",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-07T10:11:14.139169+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
