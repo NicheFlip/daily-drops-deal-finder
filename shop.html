@@ -136,7 +136,42 @@ footer{max-width:1180px;margin:auto;padding:18px 16px 60px;border-top:1px solid 
 
 .noimg{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;background:linear-gradient(135deg,var(--sun-soft),#FFE0E3);color:var(--ink);font-weight:800;font-size:.85rem;text-align:center;padding:10px}
 #postedSection,#featuredSection{scroll-margin-top:150px}
+
+/* ===== GB-16: shop dark mode (toggle in header, saved in localStorage; follows the phone's setting until you choose) ===== */
+.theme-toggle{position:absolute;top:50%;right:12px;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;padding:0 12px;border-radius:999px;border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.82rem;cursor:pointer}
+header.top{position:relative}
+@media(max-width:520px){.theme-toggle .tt-text{display:none}.theme-toggle{padding:0;width:40px}}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#15131A;--surface:#1F1C27;--ink:#F6EFEA;--muted:#BDB3C4;--line:#3A3346;
+ --brand:#FFB3BE;--primary:#D7263D;--primary-dark:#B81D31;--price:#FF7A8A;
+ --sun:#FFC83D;--sun-soft:#3A3116;--sun-edge:#C9920F;--sun-ink:#FFE08A;
+ --good:#8FE0B4;--good-soft:#15301F;--bad:#FF9AA6;--bad-soft:#3A1A20;
+ --shadow:0 4px 14px rgba(0,0,0,.35);
+}
+:root[data-theme="dark"] header.top{background:linear-gradient(105deg,#5E0923 0%,#861024 55%,#A8182C 100%)}
+:root[data-theme="dark"] .ticker{background:var(--sun-soft);color:var(--sun-ink)}
+:root[data-theme="dark"] .shop-bar{background:rgba(21,19,26,.95)}
+:root[data-theme="dark"] .bar-row input[type=search],:root[data-theme="dark"] .bar-row select,:root[data-theme="dark"] .shop-categories button,
+:root[data-theme="dark"] .install-details,:root[data-theme="dark"] .preferences-panel,:root[data-theme="dark"] #shareShop,:root[data-theme="dark"] #installApp,
+:root[data-theme="dark"] .more-btn,:root[data-theme="dark"] .fb,:root[data-theme="dark"] .share-find{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .shop-categories button.active{background:var(--sun);border-color:var(--sun);color:#1F2340}
+:root[data-theme="dark"] .photo{background:#FFFFFF}
+:root[data-theme="dark"] .store{background:var(--bg);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .tag.prime{background:#1B2740;color:#A9C6FF}
+:root[data-theme="dark"] .posted-wrap{background:linear-gradient(180deg,#2E2712,#221E14);border-color:var(--sun-edge)}
+:root[data-theme="dark"] .coupon:hover{background:#4A3E1A}
+:root[data-theme="dark"] .noimg{background:linear-gradient(135deg,#3A3116,#3A1A20);color:var(--ink)}
+:root[data-theme="dark"] #preferences label{background:var(--bg);border-color:var(--line)}
+:root[data-theme="dark"] .install-banner{background:var(--surface);border-color:var(--line)}
+:root[data-theme="dark"] .install-banner strong{color:var(--brand)}
+:root[data-theme="dark"] .more-btn:hover{background:var(--sun);color:#1F2340;border-color:var(--sun)}
+button,.cta,.coupon,.fb,.share-find,.shop-categories button{transition:transform .12s ease,box-shadow .18s ease,background-color .18s ease}
+button:active,.cta:active{transform:scale(.97)}
+@media(hover:hover){.card{transition:box-shadow .2s ease,transform .2s ease}.card:hover{box-shadow:0 12px 28px rgba(31,35,64,.14);transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}button:active,.cta:active{transform:none}}
 </style></head><body>
+<script>/* GB-16: apply saved theme before first paint (no flash) */(function(){try{var t=localStorage.getItem('dailyDropsThemeV1');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <header class="top"><div class="wrap"><div class="brand">DAILY DROPS WITH HEATHER</div><p class="sub">Thoughtfully found. Easy to shop.</p></div></header>
 <div class="ticker">🔥 Fresh finds all day · tap a code to copy it</div>
 <div class="shop-bar"><div class="bar-inner"><div class="bar-row"><input id="search" type="search" placeholder="Search today’s finds…" aria-label="Search products"><select id="category" aria-label="Filter category" hidden><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="newest" selected>Newest first</option><option value="quality">Best deals</option><option value="price">Price: low to high</option><option value="discount">Biggest discount</option></select><button id="refresh" type="button" hidden>Refresh</button></div><div id="shopCategories" class="shop-categories" aria-label="Shop categories"></div></div></div>
@@ -292,4 +327,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-shar
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;const key=b.dataset.fbKey,pick=b.dataset.fb,was=readFeedback()[key],next=was===pick?'':pick;writeFeedback(key,next);document.querySelectorAll('.fb[data-fb-key]').forEach(x=>{if(x.dataset.fbKey===key)x.setAttribute('aria-pressed',String(x.dataset.fb===next))});document.querySelectorAll('[data-fb-card]').forEach(c=>{if(c.dataset.fbCard===key)c.classList.toggle('is-expired',next==='expired')})});
 $('moreBtn').addEventListener('click',()=>{shown+=PAGE;draw()});
 $('postedMore').addEventListener('click',()=>{postedExpanded=!postedExpanded;renderPosted()});
-</script></body></html>
+</script><script>
+/* GB-16: shop dark-mode toggle (same saved key as the dashboard) */
+(function(){'use strict';const KEY='dailyDropsThemeV1',root=document.documentElement;
+function apply(t){root.setAttribute('data-theme',t);const b=document.getElementById('themeToggle');if(b){const d=t==='dark';b.setAttribute('aria-pressed',String(d));b.querySelector('.tt-ico').textContent=d?'☀️':'🌙';b.querySelector('.tt-text').textContent=d?'Light':'Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}}
+function add(){const h=document.querySelector('header.top');if(!h||document.getElementById('themeToggle'))return;const b=document.createElement('button');b.type='button';b.id='themeToggle';b.className='theme-toggle';b.innerHTML='<span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-text">Dark</span>';
+ b.addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,n)}catch{}apply(n)});h.appendChild(b);apply(root.getAttribute('data-theme')||'light')}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();
+</script>
+</body></html>

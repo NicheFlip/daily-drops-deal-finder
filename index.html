@@ -278,8 +278,147 @@ nav button{padding:10px 12px}
 .posted-badge{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:850;color:#fff;background:#1f6f50;padding:3px 10px;border-radius:999px}
 .posted-undo{border:0;background:none;color:#d8f5e6;text-decoration:underline;font-weight:700;cursor:pointer;padding:0 6px;min-height:28px;font-size:.78rem}
 @media(max-width:760px){.post-card{padding:12px!important}.post-pricebar .post-price{font-size:1.5rem}.post-actions2 .btn{min-height:50px}.post-everywhere{min-height:58px}.post-link-compact .post-link-saved .btn{min-height:44px}.post-coupon{flex-direction:column;align-items:stretch}.post-coupon .post-label,.post-coupon [data-coupon-slot]{flex:none;width:100%}.post-coupon [data-coupon-slot]:empty{display:none}}
+
+/* ===== GB-16: next-gen dashboard — shop palette, dark mode, motion, progress ===== */
+:root{
+ --ng-bg:#FFF8F2;--ng-surface:#FFFFFF;--ng-surface-2:#FDF1E8;--ng-ink:#1F2340;--ng-muted:#555A75;--ng-border:#F0E1D6;
+ --ng-wine:#820D31;--ng-coral:#D7263D;--ng-coral-dark:#B81D31;--ng-coral-text:#B81D31;--ng-price:#C41E3A;
+ --ng-sun:#FFC83D;--ng-sun-soft:#FFF1C2;--ng-sun-edge:#F2A900;--ng-sun-ink:#7A4A00;
+ --ng-good:#0F6B3E;--ng-good-soft:#E4F6EC;--ng-blue-soft:#E6EEFF;--ng-blue:#0B3F8F;
+ --ng-shadow:0 6px 18px rgba(31,35,64,.07);--ng-shadow-hover:0 12px 28px rgba(31,35,64,.12);
+ --dd-bg:var(--ng-bg);--dd-surface:var(--ng-surface);--dd-ink:var(--ng-ink);--dd-muted:var(--ng-muted);--dd-border:var(--ng-border);--dd-brand:var(--ng-coral);--dd-brand-deep:var(--ng-wine);--dd-shadow:var(--ng-shadow);
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --ng-bg:#15131A;--ng-surface:#1F1C27;--ng-surface-2:#282433;--ng-ink:#F6EFEA;--ng-muted:#BDB3C4;--ng-border:#3A3346;
+ --ng-wine:#FFB3BE;--ng-coral:#D7263D;--ng-coral-dark:#B81D31;--ng-coral-text:#FF8A99;--ng-price:#FF7A8A;
+ --ng-sun:#FFC83D;--ng-sun-soft:#3A3116;--ng-sun-edge:#C9920F;--ng-sun-ink:#FFE08A;
+ --ng-good:#8FE0B4;--ng-good-soft:#15301F;--ng-blue-soft:#1B2740;--ng-blue:#A9C6FF;
+ --ng-shadow:0 6px 18px rgba(0,0,0,.35);--ng-shadow-hover:0 12px 28px rgba(0,0,0,.5);
+}
+body{background:var(--ng-bg);color:var(--ng-ink)}
+/* Header: wine -> coral with a sunny stripe, same as the shop */
+header{background:linear-gradient(105deg,#820D31 0%,#B3162F 55%,#D7263D 100%)!important;color:#fff!important;border-bottom:4px solid var(--ng-sun)!important}
+header .brand,header .brand span{color:#fff!important}
+header .sub{color:#FFE9B8!important}
+header .wrap{position:relative}
+.theme-toggle{position:absolute;top:50%;right:0;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:999px;border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.82rem;cursor:pointer;backdrop-filter:blur(4px)}
+.theme-toggle:hover{background:rgba(255,255,255,.26)}
+@media(max-width:420px){.theme-toggle{padding:0 11px}.theme-toggle .tt-text{display:none}}
+
+/* Sticky status + tabs */
+.dd-sticky{background:color-mix(in srgb,var(--ng-bg) 92%,transparent)!important;backdrop-filter:blur(8px);border-bottom-color:var(--ng-border)!important}
+.status-strip{background:var(--ng-surface)!important;border-color:var(--ng-border)!important;box-shadow:var(--ng-shadow)}
+.status-strip .ss-label{color:var(--ng-muted)!important}
+.status-strip strong{color:var(--ng-ink)!important}
+.status-strip .ss-go{background:var(--ng-coral)!important;color:#fff!important}
+nav[role=tablist]{scrollbar-width:none}
+nav[role=tablist]::-webkit-scrollbar{display:none}
+nav[role=tablist] button{background:var(--ng-surface)!important;color:var(--ng-ink)!important;border:2px solid var(--ng-border)!important;border-radius:999px!important;font-weight:750;transition:transform .12s ease,background .15s ease,color .15s ease}
+nav[role=tablist] button[aria-selected=true]{background:var(--ng-ink)!important;border-color:var(--ng-ink)!important;color:var(--ng-bg)!important}
+:root[data-theme="dark"] nav[role=tablist] button[aria-selected=true]{background:var(--ng-sun)!important;border-color:var(--ng-sun)!important;color:#1F2340!important}
+.tab-badge,#postingCount,#watchCount{display:inline-block;min-width:1.5em;padding:1px 7px;margin-left:4px;border-radius:999px;background:var(--ng-sun);color:#1F2340;font-size:.72rem;font-weight:900;line-height:1.45;text-align:center;vertical-align:1px}
+.tab-badge:empty,.tab-badge[data-zero],#postingCount:empty,#postingCount[data-zero],#watchCount:empty,#watchCount[data-zero]{display:none}
+
+/* Headings, cards, surfaces */
+h1,h2{color:var(--ng-wine)}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2{color:#FFB3BE}
+.card,.product,.stat,.research-drawer,.detail-box,.empty,.scan-card,section[role="tabpanel"] .product{background:var(--ng-surface)!important;border-color:var(--ng-border)!important;color:var(--ng-ink);box-shadow:var(--ng-shadow)}
+.muted,.small.muted{color:var(--ng-muted)!important}
+.notice{background:var(--ng-sun-soft)!important;border-color:var(--ng-sun-edge)!important;color:var(--ng-ink)!important}
+input,select,textarea{background:var(--ng-surface)!important;color:var(--ng-ink)!important;border-color:var(--ng-border)!important}
+input::placeholder,textarea::placeholder{color:var(--ng-muted);opacity:.85}
+.chips button,.quicknav button,.pill-toggle,.watch-btn,.watch-chip,#postingFilter button,.wm-tabs button,.quick-more a{background:var(--ng-surface)!important;color:var(--ng-ink)!important;border-color:var(--ng-border)!important}
+.chips button[aria-pressed=true],.pill-toggle[aria-pressed="true"],#postingFilter button[aria-pressed="true"],#panel-deals .quickfinds button[aria-pressed=true],.wm-tabs button[aria-pressed=true]{background:var(--ng-ink)!important;border-color:var(--ng-ink)!important;color:var(--ng-bg)!important}
+:root[data-theme="dark"] .chips button[aria-pressed=true],:root[data-theme="dark"] .pill-toggle[aria-pressed="true"],:root[data-theme="dark"] #postingFilter button[aria-pressed="true"],:root[data-theme="dark"] #panel-deals .quickfinds button[aria-pressed=true]{background:var(--ng-sun)!important;border-color:var(--ng-sun)!important;color:#1F2340!important}
+#panel-deals .quickfinds .qcount{background:var(--ng-sun-soft)!important;color:var(--ng-ink)!important}
+
+/* Primary buttons: coral with a soft press */
+.btn:not(.secondary),.product a,.status-strip .ss-go{background:var(--ng-coral)!important;border-color:var(--ng-coral)!important;color:#fff!important}
+.btn.secondary{background:var(--ng-surface-2)!important;color:var(--ng-ink)!important;border-color:var(--ng-border)!important}
+button,.btn,.product a,.quicknav button,nav[role=tablist] button{transition:transform .12s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
+button:active,.btn:active{transform:scale(.97)}
+.scan-card,.post-card,.product,.card{transition:box-shadow .2s ease,transform .2s ease}
+@media(hover:hover){.scan-card:hover,.post-card:hover{box-shadow:var(--ng-shadow-hover);transform:translateY(-2px)}}
+
+/* Prices + badges */
+.scan-card .scan-price,.product .price{color:var(--ng-price)!important}
+.new-badge{background:var(--ng-sun)!important;color:#1F2340!important;border-color:var(--ng-sun-edge)!important;position:relative}
+.new-badge::before{content:'';position:absolute;inset:-3px;border-radius:999px;border:2px solid var(--ng-sun);animation:ngPulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes ngPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+.watch-badge{background:var(--ng-sun)!important;color:#1F2340!important}
+
+/* Skeleton loaders */
+.ng-skel{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:10px 0}
+.ng-skel-card{background:var(--ng-surface);border:1px solid var(--ng-border);border-radius:16px;padding:14px;display:grid;gap:10px}
+.ng-skel-card i{display:block;border-radius:8px;background:linear-gradient(90deg,var(--ng-surface-2) 25%,var(--ng-border) 50%,var(--ng-surface-2) 75%);background-size:200% 100%;animation:ngShimmer 1.3s linear infinite}
+.ng-skel-card i.a{height:130px}.ng-skel-card i.b{height:16px;width:80%}.ng-skel-card i.c{height:24px;width:40%}.ng-skel-card i.d{height:40px}
+@keyframes ngShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* Friendly empty states */
+.empty{text-align:center;padding:28px 18px!important;color:var(--ng-muted)!important;border:2px dashed var(--ng-border)!important;box-shadow:none!important}
+.empty::before{content:'🛍️';display:block;font-size:2rem;margin-bottom:6px}
+
+/* Daily posting goal */
+.dd-goal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,var(--ng-sun-soft),var(--ng-surface));border:1px solid var(--ng-sun-edge);border-radius:14px;padding:9px 12px;margin:8px 0 4px;font-size:.86rem;color:var(--ng-ink)}
+.dd-goal .g-text{font-weight:800;flex:1 1 auto;min-width:0}
+.dd-goal .g-bar{flex:1 1 100%;order:3;height:10px;border-radius:999px;background:var(--ng-surface-2);border:1px solid var(--ng-border);overflow:hidden;min-width:90px}
+.dd-goal .g-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ng-sun),var(--ng-coral));border-radius:999px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.dd-goal .g-btns{display:inline-flex;align-items:center;gap:4px}
+.dd-goal .g-btns button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ng-border);background:var(--ng-surface);color:var(--ng-ink);font-weight:900;font-size:1rem;line-height:1;padding:0}
+.dd-goal.done{border-color:var(--ng-good)}
+
+/* Bottom quick dock on phones: jump between the four daily tabs */
+.dd-dock{display:none}
+@media(max-width:760px){
+ .dd-dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--ng-surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--ng-border);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -6px 18px rgba(31,35,64,.08)}
+ .dd-dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:0;background:transparent;color:var(--ng-muted);font-size:.68rem;font-weight:800;border-radius:12px;padding:4px 2px}
+ .dd-dock{top:auto!important;height:auto!important;bottom:0;margin:0!important}
+.dd-dock button .dk-ico{font-size:1.2rem;line-height:1}
+ .dd-dock button[aria-current=page]{color:var(--ng-coral-text);background:var(--ng-surface-2)}
+ .dd-dock .dk-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;padding:0 5px;border-radius:999px;background:var(--ng-coral);color:#fff;font-size:.64rem;font-weight:900;line-height:18px}
+ .dd-dock .dk-badge:empty{display:none}
+ body{padding-bottom:76px}
+ .deal-toast{bottom:84px!important}
+}
+
+/* Keyboard hint (desktop only) */
+.ng-keys{display:none}
+@media(min-width:761px){.ng-keys{display:block;font-size:.74rem;color:var(--ng-muted);margin:6px 0 0}.ng-keys kbd{font:inherit;font-weight:800;border:1px solid var(--ng-border);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--ng-surface);color:var(--ng-ink)}}
+
+/* ---- Dark mode: remap the remaining hardcoded light colours ---- */
+:root[data-theme="dark"] .scan-card .scan-photo,:root[data-theme="dark"] .post-thumb,:root[data-theme="dark"] .fb-preview{background:#FFFFFF!important}
+:root[data-theme="dark"] [style*="background:#fff"],:root[data-theme="dark"] [style*="background:white"],:root[data-theme="dark"] [style*="background:#f7f9fc"],:root[data-theme="dark"] [style*="background:#fffaf9"],:root[data-theme="dark"] [style*="background:#eef4ff"],:root[data-theme="dark"] [style*="background:#edf4ff"],:root[data-theme="dark"] [style*="background:#fff5f6"]{background:var(--ng-surface)!important;color:var(--ng-ink)!important;border-color:var(--ng-border)!important}
+:root[data-theme="dark"] img[style*="background:#fff"],:root[data-theme="dark"] img[style*="background:white"]{background:#fff!important}
+:root[data-theme="dark"] .dd-banner{background:var(--ng-surface-2)!important;border-color:var(--ng-border)!important}
+:root[data-theme="dark"] .scan-card .scan-top:not(:has(.scan-photo))::before{background:var(--ng-surface-2)!important}
+:root[data-theme="dark"] .scan-card .scan-review button{background:var(--ng-surface-2)!important;color:var(--ng-ink)!important;border-color:var(--ng-border)!important}
+:root[data-theme="dark"] .scan-card .scan-review button[data-judgment="deal"][aria-pressed=true]{background:#1f7a52!important;color:#fff!important}
+:root[data-theme="dark"] .scan-card .scan-review button[data-judgment="no-deal"][aria-pressed=true]{background:#a33a3a!important;color:#fff!important}
+:root[data-theme="dark"] .scan-card .scan-review button[data-judgment="pass"][aria-pressed=true]{background:#4b5563!important;color:#fff!important}
+:root[data-theme="dark"] .ev .good,:root[data-theme="dark"] .post-fact.good,:root[data-theme="dark"] .pill.fresh-drop,:root[data-theme="dark"] .deal-badge,:root[data-theme="dark"] .scan-card .scan-price+.scan-meta,:root[data-theme="dark"] .post-link-ok,:root[data-theme="dark"] .watch-sync.ok,:root[data-theme="dark"] .fb-add .post-feedback{background:var(--ng-good-soft)!important;color:var(--ng-good)!important;border-color:#2c5a40!important}
+:root[data-theme="dark"] .ev .info,:root[data-theme="dark"] .pill,:root[data-theme="dark"] .pill.fresh-new,:root[data-theme="dark"] .post-source,:root[data-theme="dark"] .ship-badge,:root[data-theme="dark"] .fresh-summary,:root[data-theme="dark"] .price-timeline li,:root[data-theme="dark"] .post-fact,:root[data-theme="dark"] .ship-badge.unknown{background:var(--ng-blue-soft)!important;color:var(--ng-blue)!important;border-color:#2c3c5c!important}
+:root[data-theme="dark"] .ev .cond,:root[data-theme="dark"] .post-fact.cond,:root[data-theme="dark"] .cond-pill,:root[data-theme="dark"] .ship-badge.prime-only,:root[data-theme="dark"] .post-warn,:root[data-theme="dark"] .watch-sync.todo{background:var(--ng-sun-soft)!important;color:var(--ng-sun-ink)!important;border-color:var(--ng-sun-edge)!important}
+:root[data-theme="dark"] .coupon-copy{background:var(--ng-sun-soft)!important;border-color:var(--ng-sun-edge)!important;color:var(--ng-ink)!important}
+:root[data-theme="dark"] .coupon-copy .coupon-hint{color:var(--ng-sun-ink)!important}
+:root[data-theme="dark"] .coupon-copy.copied{background:var(--ng-good-soft)!important;border-color:var(--ng-good)!important;color:var(--ng-good)!important}
+:root[data-theme="dark"] .post-edit,:root[data-theme="dark"] .post-link-box,:root[data-theme="dark"] .fb-photo,:root[data-theme="dark"] .fb-link{background:var(--ng-surface-2)!important;color:var(--ng-ink)!important;border-color:var(--ng-border)!important}
+:root[data-theme="dark"] .deal-toast{background:#2a2533!important;color:#fff!important}
+:root[data-theme="dark"] a{color:var(--ng-coral-text)}
+:root[data-theme="dark"] .btn:not(.secondary),:root[data-theme="dark"] .product a{color:#fff!important}
+:root[data-theme="dark"] .detail-head button{background:var(--ng-surface-2)!important;color:var(--ng-ink)!important}
+:root[data-theme="dark"] .product button.details{background:var(--ng-surface-2)!important;color:var(--ng-ink)!important}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+ button:active,.btn:active{transform:none}
+}
+
+:root[data-theme="dark"] .dd-banner, :root[data-theme="dark"] .dd-banner p{color:var(--ng-ink)!important}
+:root[data-theme="dark"] .hist-line.up,:root[data-theme="dark"] .post-link-msg,:root[data-theme="dark"] .scan-card .scan-review button[data-judgment="no-deal"]{color:#FF9AA6!important}
 </style></head>
-<body><header><div class="wrap"><div class="brand">Daily Drops <span>with Heather</span></div><p class="sub">Your deal workspace</p></div></header>
+<body>
+<script>/* GB-16: apply saved theme before first paint (no flash) */(function(){try{var t=localStorage.getItem('dailyDropsThemeV1');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><header><div class="wrap"><div class="brand">Daily Drops <span>with Heather</span></div><p class="sub">Your deal workspace</p></div></header>
 <main>
 <div class="dd-sticky"><div id="statusStrip" class="status-strip" data-health="unknown" aria-label="Scanner status"><span class="ss-item" id="ssHealthItem"><span class="ss-dot" aria-hidden="true"></span><span class="ss-label">Scanner</span> <strong id="ssHealth">Checking…</strong></span><span class="ss-item"><span class="ss-label">Last scan</span> <strong id="ssUpdated">—</strong></span><span class="ss-item"><span class="ss-label">Leads</span> <strong id="ssCount">—</strong></span><button type="button" class="ss-go" id="ssGoDeals">Deals ↓</button></div>
 <nav role="tablist" aria-label="Sections">
@@ -1263,4 +1402,80 @@ for(const id of ['scanHealth','updated','count']){const el=document.getElementBy
 document.getElementById('ssGoDeals').addEventListener('click',()=>{if(typeof selectTab==='function')selectTab('deals');const p=document.getElementById('products');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})});
 window.renderStatusStrip=renderStatusStrip;renderStatusStrip();
 })();
-</script></body></html>
+</script><script>
+/* GB-16 next-gen dashboard helpers. Read-only on existing data: only adds UI (theme, tab badges, daily goal, dock, skeletons, keyboard). */
+(function(){
+'use strict';
+const THEME_KEY='dailyDropsThemeV1',GOAL_KEY='dailyDropsPostGoalV1',POSTED_KEY='dailyDropsPostedLocalV1';
+const root=document.documentElement;
+const byId=id=>document.getElementById(id);
+function readTheme(){try{const t=localStorage.getItem(THEME_KEY);if(t==='dark'||t==='light')return t}catch{}return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+function applyTheme(t){root.setAttribute('data-theme',t);const b=byId('themeToggle');if(b){const dark=t==='dark';b.setAttribute('aria-pressed',String(dark));b.querySelector('.tt-ico').textContent=dark?'☀️':'🌙';b.querySelector('.tt-text').textContent=dark?'Light':'Dark';b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#15131A':'#820D31')}
+applyTheme(readTheme());
+function addThemeButton(){const wrap=document.querySelector('header .wrap');if(!wrap||byId('themeToggle'))return;const b=document.createElement('button');b.type='button';b.id='themeToggle';b.className='theme-toggle';b.innerHTML='<span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-text">Dark</span>';b.addEventListener('click',()=>{const next=root.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(THEME_KEY,next)}catch{}applyTheme(next)});wrap.appendChild(b);applyTheme(root.getAttribute('data-theme'))}
+
+/* Tab count badges (Leads, Deals-new) */
+function ensureBadge(tabId){const t=byId(tabId);if(!t)return null;let s=t.querySelector('.tab-badge');if(!s){s=document.createElement('span');s.className='tab-badge';s.setAttribute('aria-hidden','true');t.appendChild(s)}return s}
+function num(t){const m=String(t||'').match(/(\d[\d,]*)/);return m?m[1].replace(/,/g,''):''}
+function syncBadges(){
+ const lb=ensureBadge('tab-leads'),ls=byId('leadstatus');if(lb&&ls){const m=ls.textContent.match(/(\d[\d,]*)\s+leads? to review/);const v=m?m[1]:'';if(lb.textContent!==v)lb.textContent=v}
+ for(const id of ['postingCount','watchCount']){const n=byId(id);if(n){if(n.textContent.trim()==='0')n.dataset.zero='1';else delete n.dataset.zero}}
+ const lb2=byId('tab-leads')&&byId('tab-leads').querySelector('.tab-badge');if(lb2){if(lb2.textContent.trim()==='0')lb2.dataset.zero='1';else delete lb2.dataset.zero}
+ syncDock();
+}
+
+/* Daily posting goal: posts marked ✓ Posted in this browser today (local time). */
+function readGoal(){try{const g=parseInt(localStorage.getItem(GOAL_KEY),10);if(g>=1&&g<=50)return g}catch{}return 5}
+function writeGoal(g){try{localStorage.setItem(GOAL_KEY,String(Math.max(1,Math.min(50,g))))}catch{}}
+function postedToday(){let n=0;try{const all=JSON.parse(localStorage.getItem(POSTED_KEY)||'{}'),now=new Date();for(const v of Object.values(all)){const t=Date.parse(v&&v.at);if(!Number.isFinite(t))continue;const d=new Date(t);if(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate())n++}}catch{}return n}
+function renderGoal(){const box=byId('ddGoal');if(!box)return;const goal=readGoal(),done=postedToday(),pct=Math.min(100,Math.round(done/goal*100)),left=Math.max(0,goal-done);
+ box.classList.toggle('done',done>=goal);
+ box.querySelector('.g-text').textContent=done>=goal?'🎉 Goal reached! '+done+' of '+goal+' posted today':'🎯 '+done+' of '+goal+' posted today · '+left+' to go';
+ box.querySelector('.g-fill').style.width=pct+'%';
+ box.setAttribute('aria-label',done+' of '+goal+' posted today')}
+function addGoal(){const panel=byId('panel-posting');if(!panel||byId('ddGoal'))return;const box=document.createElement('div');box.id='ddGoal';box.className='dd-goal';box.setAttribute('role','group');
+ box.innerHTML='<span class="g-text"></span><span class="g-bar" aria-hidden="true"><span class="g-fill"></span></span><span class="g-btns"><button type="button" data-goal="-1" aria-label="Lower daily goal">−</button><button type="button" data-goal="1" aria-label="Raise daily goal">+</button></span>';
+ const h=panel.querySelector('h1');if(h)h.insertAdjacentElement('afterend',box);else panel.prepend(box);
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(!b)return;writeGoal(readGoal()+Number(b.dataset.goal));renderGoal()});
+ renderGoal()}
+
+/* Phone bottom dock */
+const DOCK=[['deals','🏷️','Deals'],['posting','📣','Ready'],['leads','🔎','Leads'],['watch','👁️','Watch']];
+function addDock(){if(byId('ddDock'))return;const d=document.createElement('nav');d.id='ddDock';d.className='dd-dock';d.setAttribute('aria-label','Quick tabs');
+ d.innerHTML=DOCK.map(([n,i,l])=>'<button type="button" data-dock="'+n+'"><span class="dk-ico" aria-hidden="true">'+i+'</span><span>'+l+'</span><span class="dk-badge" data-dock-badge="'+n+'" aria-hidden="true"></span></button>').join('');
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-dock]');if(b&&typeof selectTab==='function')selectTab(b.dataset.dock)});
+ document.body.appendChild(d);syncDock()}
+function activeTab(){const t=document.querySelector('nav[role=tablist] button[aria-selected=true]');return t?t.id.replace('tab-',''):''}
+function syncDock(){const d=byId('ddDock');if(!d)return;const a=activeTab();d.querySelectorAll('[data-dock]').forEach(b=>{if(b.dataset.dock===a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const set=(n,v)=>{const b=d.querySelector('[data-dock-badge="'+n+'"]');if(b&&b.textContent!==v)b.textContent=v};
+ const pc=byId('postingCount');set('posting',pc&&pc.textContent.trim()!=='0'?pc.textContent.trim():'');
+ const lb=byId('tab-leads')&&byId('tab-leads').querySelector('.tab-badge');set('leads',lb?lb.textContent:'');
+ const wc=byId('watchCount');set('watch',wc&&wc.textContent.trim()!=='0'?wc.textContent.trim():'')}
+
+/* Skeleton loaders while a list is still empty and its status says Loading */
+const SKELS=[['products','status'],['postingResults',null],['leaditems','leadstatus'],['inboxResults','inboxStatus']];
+function skelHtml(n){let h='<div class="ng-skel" aria-hidden="true">';for(let i=0;i<n;i++)h+='<div class="ng-skel-card"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>';return h+'</div>'}
+function syncSkeletons(){for(const [listId,statusId] of SKELS){const list=byId(listId);if(!list)continue;const real=[...list.children].filter(c=>!c.classList.contains('ng-skel'));const st=statusId?byId(statusId):null;const loading=st?/loading|checking/i.test(st.textContent):false;const sk=list.querySelector(':scope > .ng-skel');
+  if(real.length===0&&loading){if(!sk)list.insertAdjacentHTML('beforeend',skelHtml(3))}else if(sk)sk.remove()}}
+/* Ready to Post has no loading text: show skeleton only if empty and leads not yet loaded on first paint */
+function firstPaintSkeleton(){const list=byId('products');if(list&&!list.children.length&&byId('status')&&/loading/i.test(byId('status').textContent))list.insertAdjacentHTML('beforeend',skelHtml(3))}
+
+/* Keyboard: 1 Deals · 2 Ready to Post · 3 Leads · 4 Watch · / search · d dark mode */
+function addKeys(){const nav=document.querySelector('.dd-sticky');if(nav&&!byId('ngKeys')){const p=document.createElement('p');p.id='ngKeys';p.className='ng-keys';p.innerHTML='Keyboard: <kbd>1</kbd> Deals · <kbd>2</kbd> Ready to Post · <kbd>3</kbd> Leads · <kbd>4</kbd> Watch · <kbd>/</kbd> search · <kbd>D</kbd> dark mode';nav.appendChild(p)}
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.closest('input,textarea,select,[contenteditable="true"]')))return;const map={'1':'deals','2':'posting','3':'leads','4':'watch'};
+  if(map[e.key]&&typeof selectTab==='function'){selectTab(map[e.key]);e.preventDefault()}
+  else if(e.key==='/'){const a=activeTab();const id={deals:'find',leads:'leadfind',posting:'postingFind',inbox:'inboxSearch'}[a]||'find';const el=byId(id)||byId('find');if(el){e.preventDefault();el.focus();el.select&&el.select()}}
+  else if(e.key==='d'||e.key==='D'){const b=byId('themeToggle');if(b)b.click()}})}
+
+let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;syncBadges();renderGoal();syncSkeletons()})}
+function start(){addThemeButton();addGoal();addDock();addKeys();firstPaintSkeleton();
+ const obs=new MutationObserver(schedule);
+ for(const id of ['leadstatus','postingCount','watchCount','status','leaditems','products','postingResults','inboxResults']){const el=byId(id);if(el)obs.observe(el,{childList:true,characterData:true,subtree:true})}
+ const tabs=document.querySelector('nav[role=tablist]');if(tabs)obs.observe(tabs,{attributes:true,attributeFilter:['aria-selected'],subtree:true});
+ document.addEventListener('click',()=>setTimeout(schedule,0));
+ window.addEventListener('storage',schedule);
+ schedule()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body></html>
