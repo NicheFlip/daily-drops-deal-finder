@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T17:41:15.061848+00:00",
+  "updated": "2026-12-07T18:11:16.614255+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CCK25S7Z",
+      "title": "JBL Authentics 200 - Smart Home Speaker - Black | Superb sound and performance, Inspired by retro design, Music streaming services via built-in Wi-Fi",
+      "category": "Electronics",
+      "url": "https://www.amazon.com/dp/B0CCK25S7Z",
+      "imageUrl": "https://m.media-amazon.com/images/I/31DHyov2Y8L._SL160_.jpg",
+      "price": 189.95,
+      "referencePrice": 379.95,
+      "discountPercent": 50,
+      "dealScore": 10,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T18:11:16.614255+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B008OL3UYK",
       "title": "Avalon Organics Therapy Biotin B-Complex Thickening Shampoo, 32 oz",
