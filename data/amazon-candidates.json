@@ -1,29 +1,6 @@
 {
-  "updated": "2026-12-07T20:41:14.892515+00:00",
-  "candidates": [
-    {
-      "asin": "B0GZ8BKR12",
-      "title": "Juicy Couture Chunky Heart Necklace for Women, 34\" Long Chain | Puffy Pendant Heart Necklace, Long Necklaces for Women, Y2K Jewelry, Juicy Couture Gifts",
-      "category": "Fashion",
-      "url": "https://www.amazon.com/dp/B0GZ8BKR12",
-      "imageUrl": "https://m.media-amazon.com/images/I/41bxhOZUQRL._SL160_.jpg",
-      "price": 9.99,
-      "referencePrice": 44.99,
-      "discountPercent": 78,
-      "dealScore": 20,
-      "everydayEssential": false,
-      "reason": "First observation",
-      "previousObservedPrice": null,
-      "newObservedLow": false,
-      "checkedAt": "2026-12-07T20:41:14.892515+00:00",
-      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
-      "seller": "Lifestyle Brands NYC",
-      "soldByAmazon": false,
-      "isPrime": null,
-      "freeShipping": null,
-      "shippingStatus": "third_party"
-    }
-  ],
-  "count": 1,
+  "updated": "2026-12-07T21:11:14.803227+00:00",
+  "candidates": [],
+  "count": 0,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
