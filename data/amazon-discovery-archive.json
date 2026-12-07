@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-07T03:11:13.726257+00:00",
+  "updated": "2026-12-07T03:41:12.900678+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09MG9TRVW",
+      "title": "Lacoste Heritage 100% Supima Cotton Bath Towel 30\" x 54\", Sand | Highly Absorbent & Quick Drying, Premium Super Soft, Bathroom Essential, Gift for All Occasions, Machine Washable",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B09MG9TRVW",
+      "imageUrl": "https://m.media-amazon.com/images/I/41x85PZyl9L._SL160_.jpg",
+      "price": 14.99,
+      "referencePrice": 36.0,
+      "discountPercent": 58,
+      "dealScore": 18,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T03:41:12.900678+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B08P54Z6X5",
       "title": "The Children's Place Boys Basic Straight Leg Jeans,Carbon Wash/Deep Blue Wash/Dk Juptier/Dk Rinse Wash 4 Pack,10",
