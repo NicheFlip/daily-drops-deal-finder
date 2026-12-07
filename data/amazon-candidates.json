@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-07T06:11:13.511643+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-07T06:41:14.874163+00:00",
+  "candidates": [
+    {
+      "asin": "B0F94FMBYW",
+      "title": "DEWALT 20V MAX XR\u00ae Brushless Cordless 1/2 in. Drill/Driver (Tool Only) (DCD801B) battery powered, Bright LED Work light",
+      "category": "ToolsAndHomeImprovement",
+      "url": "https://www.amazon.com/dp/B0F94FMBYW",
+      "imageUrl": "https://m.media-amazon.com/images/I/41QN+OmLNjL._SL160_.jpg",
+      "price": 106.76,
+      "referencePrice": 179.0,
+      "discountPercent": 40,
+      "dealScore": 30,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 106.8,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-07T06:41:14.874163+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Premier quick ship",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
