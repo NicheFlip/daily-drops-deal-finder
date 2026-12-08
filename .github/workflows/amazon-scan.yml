@@ -101,4 +101,23 @@ jobs:
             echo "::error::Published feed timestamp differs from generated scan"
             exit 1
           fi
-
+      - name: Auto-post new scanner deals to Telegram
+        # Runs after the scan data is published. Never blocks the scan, never runs for push test scans.
+        if: success() && github.event_name != 'push'
+        continue-on-error: true
+        env:
+          AUTO_POST_SECRET: ${{ secrets.AUTO_POST_SECRET }}
+        run: |
+          if [ -z "$AUTO_POST_SECRET" ]; then echo '::notice::AUTO_POST_SECRET not set; Telegram auto-post skipped.'; exit 0; fi
+          code="$(curl -sS --max-time 150 -o /tmp/auto-post.json -w '%{http_code}' -X POST 'https://daily-drops-publisher.alcorn224.workers.dev/api/auto-post' -H "authorization: Bearer $AUTO_POST_SECRET" -H 'content-type: application/json' --data-binary @data/amazon-deals.json || true)"
+          echo "Auto-post HTTP $code"
+          python3 - <<'PY'
+          import json
+          try:
+              r = json.load(open('/tmp/auto-post.json'))
+              print('status=%s posted=%d failed=%d skipped=%s' % (r.get('status'), len(r.get('posted', [])), len(r.get('failed', [])), r.get('skipped')))
+              for p in r.get('posted', []):
+                  print('  posted:', p.get('asin'), str(p.get('title'))[:70])
+          except Exception as e:
+              print('Auto-post response not readable:', type(e).__name__)
+          PY

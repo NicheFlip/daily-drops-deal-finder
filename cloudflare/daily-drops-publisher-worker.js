@@ -478,11 +478,18 @@ async function recordPosted(env,raw,{sendTelegram=true,resend=false}={}){
  if(sendTelegram){
   if(!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_CHAT_ID)telegram={status:'not_configured'};
   else{
+   const auto=resend?null:await autoSentMatch(env,d).catch(()=>null);
+   if(auto){
+    // Already auto-posted from the scanner: mark this shop row as sent too, and never send twice.
+    await env.DB.prepare("UPDATE shop_posts SET telegram_status='sent',telegram_message_id=COALESCE(telegram_message_id,?),telegram_sent_at=COALESCE(telegram_sent_at,?) WHERE id=? AND (telegram_status IS NULL OR telegram_status NOT IN ('sent','sending'))").bind(auto.message_id||null,auto.posted_at||new Date().toISOString(),d.id).run();
+    telegram={status:'already_sent',auto:true};
+   }else{
    const claim=await env.DB.prepare("UPDATE shop_posts SET telegram_status='sending' WHERE id=? AND (telegram_status IS NULL OR telegram_status NOT IN ('sent','sending')"+(resend?" OR 1=1":"")+")").bind(d.id).run();
    if(!(claim.meta&&claim.meta.changes===1))telegram={status:'already_sent'};
    else{
     telegram=await sendTelegramDeal(env,d).catch(e=>({status:'failed',error:String(e&&e.name||'error')}));
     await env.DB.prepare("UPDATE shop_posts SET telegram_status=?,telegram_message_id=?,telegram_sent_at=? WHERE id=?").bind(telegram.status==='sent'?'sent':'failed',telegram.messageId||null,telegram.status==='sent'?new Date().toISOString():null,d.id).run();
+   }
    }
   }
  }
@@ -541,7 +548,160 @@ async function syncFacebook(env,{fetchPosts}={}){
  }
  return {status:'ok',added,sent,firstRun};
 }
-const postedPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Add a deal · Daily Drops</title><style>body{font:16px system-ui;background:#fcf9f5;color:#25212a;max-width:640px;margin:auto;padding:14px 14px 28px}h1{font-size:1.45rem;margin:4px 0}h2{font-size:1.05rem;margin:0 0 8px}section{background:#fff;border:1px solid #eadfe0;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(78,26,42,.05)}label{display:block;margin:10px 0 0;font-weight:650;font-size:.92rem}input,select,textarea,button{box-sizing:border-box;font:inherit;padding:12px;border-radius:10px;width:100%;border:1px solid #d9cfd0;margin-top:6px}textarea{min-height:96px}button{background:#820d31;color:#fff;border:0;font-weight:700;margin:8px 0 0;min-height:48px}button.secondary{background:#f8edf0;color:#620b27}.muted{color:#756a70;font-size:14px;font-weight:500}.row{display:flex;gap:10px;align-items:center;margin:0 0 8px}.row img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eadfe0;flex:0 0 72px}.ok{color:#12664a;font-weight:700}.warn{color:#9b3a31;font-weight:700}#editor,#list{display:none}.item{display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:8px 0}.item img{width:48px;height:48px;object-fit:contain}.item button{width:auto;min-height:40px;padding:6px 12px;margin:0}.check{display:flex;gap:8px;align-items:center;font-weight:650;margin:12px 0 4px}.check input{width:auto;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin-top:10px}.more{margin:12px 0 4px;border:1px solid #eadfe0;border-radius:12px;padding:2px 12px 10px;background:#fffdfc}.more>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center;color:#620b27}#previewRow.is-empty{display:none}#message{min-height:1.4em;margin:10px 0 0;padding:10px 12px;border-radius:10px}#message:empty{display:none;padding:0;border:0}#message.ok{background:#e7f6ee;border:1px solid #b7e0c8}#message.warn{background:#fdecea;border:1px solid #f0c2bc}.actions{display:grid;gap:8px;margin-top:8px}@media(max-width:420px){body{padding:10px 10px 24px}section{padding:14px;margin:10px 0}h1{font-size:1.3rem}}</style>
+// ---- Auto-post scanner deals to Telegram (GB-21) ------------------------------------------------
+// After each Amazon/Walmart scan the scanner workflow calls POST /api/auto-post (Bearer AUTO_POST_SECRET)
+// and the 30-minute cron is a safety net. Only verified scanner deals post (never community leads), each
+// product once ever (ASIN, Walmart id, canonical URL, title+price; checked against Telegram sent records and
+// the shop's posted list), up to `cap` per scan, biggest discount first, a few seconds apart.
+// Telegram only: scanner deals already have their own place in the shop, and the shop's posted list means
+// "Heather posted this on Facebook". The Telegram text/photo comes from sendTelegramDeal (single caption path).
+const AUTO_DEFAULTS={enabled:true,cap:5,minDiscount:0};
+const AUTO_MAX_CAP=10,AUTO_MAX_AGE_HOURS=3,AUTO_SPACING_MS=4000,AUTO_MAX_ATTEMPTS=3,AUTO_FALLBACK_MINUTES=50,AUTO_MAX_BODY=3000000;
+const AUTO_FEED='https://nicheflip.github.io/daily-drops-deal-finder/data/amazon-deals.json';
+const autoReady=new WeakSet();
+async function ensureAutoTables(env){
+ if(autoReady.has(env.DB))return;
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS telegram_auto_posts (id TEXT PRIMARY KEY, asin TEXT, store TEXT, url TEXT, title TEXT, price REAL, discount_pct REAL, status TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, message_id TEXT, error TEXT, scan_updated TEXT, posted_at TEXT, updated_at TEXT NOT NULL)").run();
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS auto_post_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)").run();
+ autoReady.add(env.DB);
+}
+function cleanAutoSettings(raw,base=AUTO_DEFAULTS){
+ raw=raw||{};const out={...base};
+ if(raw.enabled!==undefined)out.enabled=raw.enabled===true||raw.enabled==='true'||raw.enabled===1||raw.enabled==='1';
+ if(raw.cap!==undefined){const n=Math.round(Number(raw.cap));if(Number.isFinite(n))out.cap=Math.min(AUTO_MAX_CAP,Math.max(1,n))}
+ if(raw.minDiscount!==undefined){const n=Math.round(Number(raw.minDiscount));if(Number.isFinite(n))out.minDiscount=Math.min(90,Math.max(0,n))}
+ return out;
+}
+async function getAutoSettings(env){
+ await ensureAutoTables(env);
+ const {results}=await env.DB.prepare("SELECT key,value FROM auto_post_settings").all();
+ const map={};for(const r of results||[])map[r.key]=r.value;
+ const base=cleanAutoSettings({enabled:map.enabled,cap:map.cap,minDiscount:map.minDiscount});
+ let lastRun=null;try{lastRun=map.lastRun?JSON.parse(map.lastRun):null}catch{}
+ return {...base,lastRun,lastScan:map.lastScan||''};
+}
+async function putAutoSetting(env,key,value){
+ await env.DB.prepare("INSERT INTO auto_post_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(key,String(value)).run();
+}
+async function saveAutoSettings(env,patch){
+ const cur=await getAutoSettings(env),next=cleanAutoSettings(patch,{enabled:cur.enabled,cap:cur.cap,minDiscount:cur.minDiscount});
+ await putAutoSetting(env,'enabled',next.enabled?'true':'false');await putAutoSetting(env,'cap',next.cap);await putAutoSetting(env,'minDiscount',next.minDiscount);
+ return next;
+}
+function autoUpsize(url){const u=officialImage(url);return u?u.replace(/\._SL\d+_\./,'._SL500_.'):''}
+// Pure: which scanner deals may auto-post, best first. Never used/open-box, never glitches, only fresh checks.
+function selectAutoDeals(deals,settings,now=Date.now()){
+ const eligible=[],skipped={};const skip=r=>{skipped[r]=(skipped[r]||0)+1};
+ for(const raw of Array.isArray(deals)?deals:[]){
+  if(!raw||typeof raw!=='object'){skip('invalid');continue}
+  const store=String(raw.retailer||raw.store||'').trim();
+  if(store!=='Amazon'&&store!=='Walmart'){skip('not_amazon_or_walmart');continue}
+  const title=String(raw.title||'').replace(/\s+/g,' ').trim();const price=Number(raw.price);
+  if(!title||!Number.isFinite(price)||price<=0||price>=100000){skip('invalid');continue}
+  if(raw.possibleGlitch===true){skip('possible_glitch');continue}
+  if(CONDITIONS.includes(raw.conditionLabel)||CONDITIONS.includes(raw.condition)){skip('used_or_open_box');continue}
+  if(store==='Amazon'&&!(raw.freeShipping===true||raw.isPrime===true||raw.soldByAmazon===true||raw.shippingStatus==='amazon')){skip('no_prime_or_free_shipping');continue}
+  const checked=Date.parse(raw.checkedAt||'');
+  if(!Number.isFinite(checked)||now-checked>AUTO_MAX_AGE_HOURS*3600000||checked-now>3600000){skip('stale_check');continue}
+  const asin=/^[A-Z0-9]{10}$/.test(String(raw.asin||'').toUpperCase())?String(raw.asin).toUpperCase():'';
+  const link=String(raw.url||raw.link||'');
+  const who=dealIdentity(link,asin);if(!who||(store==='Amazon'&&!who.asin)){skip('no_product_link');continue}
+  const pct=dealDiscountPct(raw)||0;
+  if(settings.minDiscount>0&&pct<settings.minDiscount){skip('below_min_discount');continue}
+  const ref=Number(raw.referencePrice);
+  eligible.push({...who,title:title.slice(0,220),price:Math.round(price*100)/100,referencePrice:Number.isFinite(ref)&&ref>price?ref:null,discountPercent:pct||null,
+   imageUrl:autoUpsize(raw.imageUrl||raw.image),couponCode:'',conditionLabel:null,prime:who.store==='Amazon',_score:Number(raw.dealScore)||0});
+ }
+ eligible.sort((a,b)=>(b.discountPercent||0)-(a.discountPercent||0)||b._score-a._score||a.title.localeCompare(b.title));
+ return {eligible,skipped};
+}
+function autoKeys(d){
+ const keys=[];if(d.id)keys.push('id:'+d.id);if(d.asin)keys.push('asin:'+d.asin);
+ const ident=identityUrl(d.url||'');if(ident)keys.push('url:'+ident);
+ const wm=walmartIdFromUrl(d.url||'');if(wm)keys.push('wm:'+wm);
+ const tp=titlePriceKey(d);if(tp)keys.push(tp);
+ return keys;
+}
+async function loadAutoSeen(env){
+ const seen=new Map();
+ const shop=await env.DB.prepare("SELECT id,asin,url,title,price FROM shop_posts ORDER BY posted_at DESC LIMIT 1500").all();
+ for(const r of shop.results||[])for(const k of autoKeys({id:r.id,asin:r.asin,url:r.url,title:r.title,price:r.price}))if(!seen.has(k))seen.set(k,'already_in_shop');
+ const tg=await env.DB.prepare("SELECT id,asin,url,title,price,status,attempts FROM telegram_auto_posts ORDER BY updated_at DESC LIMIT 1500").all();
+ for(const r of tg.results||[]){
+  if(r.status==='failed'&&Number(r.attempts)<AUTO_MAX_ATTEMPTS)continue;  // a failed send may be retried a couple of times
+  for(const k of autoKeys({id:r.id,asin:r.asin,url:r.url,title:r.title,price:r.price}))seen.set(k,'already_sent_to_telegram');
+ }
+ return seen;
+}
+const sleepMs=ms=>ms>0?new Promise(r=>setTimeout(r,ms)):Promise.resolve();
+async function runAutoPost(env,{deals,scanUpdated='',source='scanner',dryRun=false,delayMs=AUTO_SPACING_MS,now=Date.now(),force=false}={}){
+ await ensurePostedTables(env);await ensureAutoTables(env);
+ const settings=await getAutoSettings(env);
+ const base={ok:true,dryRun,source,enabled:settings.enabled,cap:settings.cap,minDiscount:settings.minDiscount,scanUpdated:scanUpdated||null,considered:Array.isArray(deals)?deals.length:0,posted:[],wouldPost:[],failed:[],skipped:{}};
+ const configured=!!(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID);
+ if(!dryRun){
+  if(!settings.enabled)return {...base,status:'off'};
+  if(!configured)return {...base,status:'not_configured'};
+  if(scanUpdated&&settings.lastScan===scanUpdated&&!force)return {...base,status:'already_processed'};
+ }
+ const {eligible,skipped}=selectAutoDeals(deals,settings,now);base.skipped={...skipped};
+ const seen=await loadAutoSeen(env);const batch=new Set();let attempted=0,rateLimited=false;
+ for(const d of eligible){
+  if(attempted>=settings.cap)break;
+  const keys=autoKeys(d);
+  const dup=keys.map(k=>seen.get(k)).find(Boolean);
+  if(dup){base.skipped[dup]=(base.skipped[dup]||0)+1;continue}
+  if(keys.some(k=>batch.has(k))){base.skipped.duplicate_in_scan=(base.skipped.duplicate_in_scan||0)+1;continue}
+  keys.forEach(k=>batch.add(k));
+  const item={id:d.id,asin:d.asin,title:d.title,price:d.price,discountPercent:d.discountPercent,store:d.store};
+  if(dryRun){base.wouldPost.push({...item,caption:buildTelegramCaption(d),hasPhoto:!!d.imageUrl});attempted++;continue}
+  const stamp=new Date().toISOString();
+  const claim=await env.DB.prepare("INSERT INTO telegram_auto_posts (id,asin,store,url,title,price,discount_pct,status,attempts,scan_updated,updated_at) VALUES (?,?,?,?,?,?,?,'sending',1,?,?) ON CONFLICT(id) DO UPDATE SET status='sending',attempts=telegram_auto_posts.attempts+1,scan_updated=excluded.scan_updated,updated_at=excluded.updated_at WHERE telegram_auto_posts.status='failed' AND telegram_auto_posts.attempts<?")
+   .bind(d.id,d.asin,d.store,d.url,d.title,d.price,d.discountPercent,scanUpdated||null,stamp,AUTO_MAX_ATTEMPTS).run();
+  if(!(claim.meta&&claim.meta.changes===1)){base.skipped.already_sent_to_telegram=(base.skipped.already_sent_to_telegram||0)+1;continue}
+  if(attempted>0)await sleepMs(delayMs);
+  attempted++;
+  const res=await sendTelegramDeal(env,d).catch(e=>({status:'failed',error:String(e&&e.name||'error')}));
+  const ok=res.status==='sent',end=new Date().toISOString();
+  await env.DB.prepare("UPDATE telegram_auto_posts SET status=?,message_id=?,error=?,posted_at=?,updated_at=? WHERE id=?").bind(ok?'sent':'failed',res.messageId||null,ok?null:String(res.error||'').slice(0,160),ok?end:null,end,d.id).run();
+  if(ok)base.posted.push(item);else{base.failed.push({...item,error:String(res.error||'').slice(0,120)});if(/too many requests|retry after|\b429\b/i.test(String(res.error||''))){rateLimited=true;break}}
+ }
+ if(!dryRun){
+  const summary={at:new Date().toISOString(),source,scanUpdated:scanUpdated||null,posted:base.posted.length,failed:base.failed.length,rateLimited,titles:base.posted.map(p=>p.title.slice(0,60))};
+  await putAutoSetting(env,'lastRun',JSON.stringify(summary));
+  if(scanUpdated&&!rateLimited)await putAutoSetting(env,'lastScan',scanUpdated);
+  base.rateLimited=rateLimited;
+ }
+ base.status=dryRun?'dry_run':'done';
+ return base;
+}
+async function fetchScannerFeed(){
+ const r=await fetch(AUTO_FEED+'?ts='+Date.now(),{signal:AbortSignal.timeout(10000),headers:{accept:'application/json'}});
+ if(!r.ok)throw new Error('feed HTTP '+r.status);
+ const b=await r.json();return {deals:Array.isArray(b.deals)?b.deals:[],updated:String(b.updated||'')};
+}
+// Cron safety net: only when no scanner call has posted for ~50 minutes (so it never doubles the normal run).
+async function autoPostFallback(env){
+ if(!env.DB||!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_CHAT_ID)return {status:'skipped'};
+ const s=await getAutoSettings(env);if(!s.enabled)return {status:'off'};
+ const last=s.lastRun&&Date.parse(s.lastRun.at);
+ if(Number.isFinite(last)&&Date.now()-last<AUTO_FALLBACK_MINUTES*60000)return {status:'recent_run'};
+ const feed=await fetchScannerFeed();
+ return runAutoPost(env,{deals:feed.deals,scanUpdated:feed.updated,source:'cron'});
+}
+// Telegram sent records for deals auto-posted from the scanner (so the manual flow can say "already sent").
+async function autoSentMatch(env,d){
+ await ensureAutoTables(env);
+ const rows=await env.DB.prepare("SELECT id,asin,url,title,price,message_id,posted_at FROM telegram_auto_posts WHERE status='sent' ORDER BY posted_at DESC LIMIT 1500").all();
+ const mine=new Set(autoKeys(d));
+ return (rows.results||[]).find(r=>autoKeys({id:r.id,asin:r.asin,url:r.url,title:r.title,price:r.price}).some(k=>mine.has(k)))||null;
+}
+async function listAutoSent(env,limit=300){
+ await ensureAutoTables(env);
+ const {results}=await env.DB.prepare("SELECT id,asin,url,title,price,posted_at AS postedAt FROM telegram_auto_posts WHERE status='sent' ORDER BY posted_at DESC LIMIT ?").bind(limit).all();
+ return results||[];
+}
+const postedPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Add a deal · Daily Drops</title><style>body{font:16px system-ui;background:#fcf9f5;color:#25212a;max-width:640px;margin:auto;padding:14px 14px 28px}h1{font-size:1.45rem;margin:4px 0}h2{font-size:1.05rem;margin:0 0 8px}section{background:#fff;border:1px solid #eadfe0;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(78,26,42,.05)}label{display:block;margin:10px 0 0;font-weight:650;font-size:.92rem}input,select,textarea,button{box-sizing:border-box;font:inherit;padding:12px;border-radius:10px;width:100%;border:1px solid #d9cfd0;margin-top:6px}textarea{min-height:96px}button{background:#820d31;color:#fff;border:0;font-weight:700;margin:8px 0 0;min-height:48px}button.secondary{background:#f8edf0;color:#620b27}.muted{color:#756a70;font-size:14px;font-weight:500}.row{display:flex;gap:10px;align-items:center;margin:0 0 8px}.row img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eadfe0;flex:0 0 72px}.ok{color:#12664a;font-weight:700}.warn{color:#9b3a31;font-weight:700}#editor,#list,#autoSection{display:none}.item{display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:8px 0}.item img{width:48px;height:48px;object-fit:contain}.item button{width:auto;min-height:40px;padding:6px 12px;margin:0}.check{display:flex;gap:8px;align-items:center;font-weight:650;margin:12px 0 4px}.check input{width:auto;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin-top:10px}.more{margin:12px 0 4px;border:1px solid #eadfe0;border-radius:12px;padding:2px 12px 10px;background:#fffdfc}.more>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center;color:#620b27}#previewRow.is-empty{display:none}#message{min-height:1.4em;margin:10px 0 0;padding:10px 12px;border-radius:10px}#message:empty{display:none;padding:0;border:0}#message.ok{background:#e7f6ee;border:1px solid #b7e0c8}#message.warn{background:#fdecea;border:1px solid #f0c2bc}.actions{display:grid;gap:8px;margin-top:8px}@media(max-width:420px){body{padding:10px 10px 24px}section{padding:14px;margin:10px 0}h1{font-size:1.3rem}}</style>
 <h1>Add a deal</h1>
 <p class="muted">Saves it to your shop. If Telegram is connected, it can send it there too.</p>
 <section id="login"><h2>Sign in</h2><label>Publishing secret<input id="secret" type="password" autocomplete="off"></label><button id="signin" type="button">Unlock</button></section>
@@ -562,6 +722,16 @@ const postedPage=`<!doctype html><html lang="en"><meta charset="utf-8"><meta nam
 <label class="check"><input id="sendTg" type="checkbox" checked> Also send to Telegram (only once per product)</label>
 <div class="actions"><button id="save" type="button">✓ Add to shop<span id="tgWord"> &amp; send to Telegram</span></button><button class="secondary" id="clear" type="button">Clear form</button></div>
 <p id="message" role="status" class="ok"></p>
+</section>
+<section id="autoSection">
+<h2>🤖 Auto-post scanner deals to Telegram</h2>
+<p class="muted">After every scan, the best new Amazon deals post to Telegram by themselves, each product only once. Community leads never auto-post.</p>
+<label class="check"><input id="autoOn" type="checkbox"> Auto-post is ON</label>
+<div class="two"><label>Most deals per scan<input id="autoCap" type="number" min="1" max="10" inputmode="numeric"></label><label>Smallest % off (0 = no minimum)<input id="autoMin" type="number" min="0" max="90" inputmode="numeric"></label></div>
+<button id="autoSave" type="button">Save auto-post settings</button>
+<p id="autoStatus" class="muted"></p>
+<button class="secondary" id="autoPreview" type="button">Preview what would post next</button>
+<div id="autoPreviewOut" class="muted"></div>
 </section>
 <section id="list">
 <h2>Recently posted</h2>
@@ -602,11 +772,28 @@ el('clear').onclick=()=>{clearForm();msg('Form cleared. Ready for your next deal
 async function refresh(){
 const j=await (await fetch('/api/session',{credentials:'same-origin'})).json();
 el('login').style.display=j.authenticated?'none':'block';
-for(const id of ['editor','list'])el(id).style.display=j.authenticated?'block':'none';
+for(const id of ['editor','list','autoSection'])el(id).style.display=j.authenticated?'block':'none';
 if(j.authenticated){
 el('integrations').innerHTML='Telegram: '+(j.telegram?'<span class=ok>connected</span>':'<span class=warn>not set up yet (shop still updates)</span>')+' · Facebook auto-sync: '+(j.facebookSync?'<span class=ok>on</span>':'off');
-loadList()}
+loadList();loadAuto()}
 }
+async function loadAuto(){
+const r=await fetch('/api/auto-post/settings',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+el('autoOn').checked=!!j.enabled;el('autoCap').value=j.cap;el('autoMin').value=j.minDiscount;
+const lr=j.lastRun;
+el('autoStatus').textContent=(j.enabled?'ON':'OFF')+' · up to '+j.cap+' per scan'+(j.minDiscount>0?' · at least '+j.minDiscount+'% off':' · no minimum % off')+(lr?' · last run '+new Date(lr.at).toLocaleString()+': '+lr.posted+' posted'+(lr.failed?', '+lr.failed+' failed':''):' · no runs yet')+(j.secretSet?'':' · scanner hookup not finished yet')
+}
+async function saveAuto(){
+const r=await fetch('/api/auto-post/settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({enabled:el('autoOn').checked,cap:Number(el('autoCap').value)||5,minDiscount:Number(el('autoMin').value)||0})});
+msg(r.ok?'✓ Auto-post settings saved.':'Could not save the auto-post settings.',!r.ok);await loadAuto()
+}
+el('autoSave').onclick=saveAuto;el('autoOn').onchange=saveAuto;
+el('autoPreview').onclick=async()=>{
+el('autoPreviewOut').textContent='Checking the latest scan…';
+const r=await fetch('/api/auto-post',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dryRun:true})});const j=await r.json();
+if(!r.ok){el('autoPreviewOut').textContent=j.error||'Could not preview.';return}
+el('autoPreviewOut').innerHTML=(j.wouldPost||[]).map(x=>'<details class="more"><summary>'+esc(String(x.title).slice(0,70))+' · $'+Number(x.price).toFixed(2)+(x.discountPercent?' · '+x.discountPercent+'% off':'')+'</summary><pre style="white-space:pre-wrap;font:inherit">'+esc(x.caption)+'</pre></details>').join('')||'Nothing new would post right now.'
+};
 async function loadList(){
 const j=await (await fetch('/api/posted',{cache:'no-store'})).json();
 el('items').innerHTML=(j.deals||[]).slice(0,25).map(d=>'<div class="item">'+(d.imageUrl?'<img src="'+esc(d.imageUrl)+'" alt="">':'')+'<div style="flex:1;min-width:0"><div>'+esc(String(d.title).slice(0,70))+'</div><div class="muted">'+esc(d.store||'')+(d.price?' · $'+Number(d.price).toFixed(2):'')+(d.couponCode?' · code '+esc(d.couponCode):'')+' · '+new Date(d.postedAt).toLocaleDateString()+(d.source==='facebook'?' · from Facebook':'')+(d.telegramStatus==='sent'?' · sent to Telegram':'')+'</div></div><button class="secondary" data-remove="'+esc(d.id)+'">Remove</button></div>').join('')||'Nothing posted yet.'}
@@ -648,7 +835,7 @@ await refresh()
 };
 refresh();
 <\/script></html>`;
-export default {async scheduled(event,env,ctx){ctx.waitUntil(dispatchAmazonScan(env).catch(e=>console.error('Scan timer error',e)));if(shouldDispatchCommunityScan(event))ctx.waitUntil(dispatchCommunityScan(env).catch(e=>console.error('Community leads timer error',e)));ctx.waitUntil(syncFacebook(env).then(r=>{if(r.status!=='not_configured')console.log('Facebook sync',JSON.stringify(r))}).catch(e=>console.error('Facebook sync error',e&&e.name)))},
+export default {async scheduled(event,env,ctx){ctx.waitUntil(dispatchAmazonScan(env).catch(e=>console.error('Scan timer error',e)));if(shouldDispatchCommunityScan(event))ctx.waitUntil(dispatchCommunityScan(env).catch(e=>console.error('Community leads timer error',e)));ctx.waitUntil(autoPostFallback(env).then(r=>{if(r&&r.status==='done')console.log('Auto-post (cron fallback)',JSON.stringify({posted:r.posted.length,failed:r.failed.length}))}).catch(e=>console.error('Auto-post fallback error',e&&e.name)));ctx.waitUntil(syncFacebook(env).then(r=>{if(r.status!=='not_configured')console.log('Facebook sync',JSON.stringify(r))}).catch(e=>console.error('Facebook sync error',e&&e.name)))},
 async fetch(request,env,ctx){
  try{
   const u=new URL(request.url),path=u.pathname;
@@ -669,13 +856,33 @@ async fetch(request,env,ctx){
   }
   if(path==='/api/session'&&request.method==='GET'){const ok=await authorized(request,env);return json(ok?{authenticated:true,telegram:!!(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID),facebookSync:!!(env.FB_PAGE_ID&&env.FB_PAGE_TOKEN)}:{authenticated:false})}
   if(path==='/posted'&&request.method==='GET')return new Response(postedPage,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https: data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",'referrer-policy':'no-referrer'}});
-  if(path==='/api/posted'&&request.method==='GET')return json({format:'daily-drops-posted-v1',deals:await listPosted(env)},200,cors);
+  if(path==='/api/posted'&&request.method==='GET')return json({format:'daily-drops-posted-v1',deals:await listPosted(env),telegramAuto:await listAutoSent(env).catch(()=>[])},200,cors);
   if(path==='/api/posted'&&(request.method==='POST'||request.method==='DELETE')){
    if(!originOK(request)||!(await authorized(request,env)))return json({error:'Sign in on the private Posted page first'},403);
    const d=await request.json().catch(()=>({}));
    if(request.method==='DELETE'){const id=String(d.id||d.asin||'');if(!/^(?:[A-Z0-9]{10}|wm:\d{5,}|u:[^\s]{3,220})$/.test(id))return json({error:'Invalid id'},400);await ensurePostedTables(env);await env.DB.prepare('DELETE FROM shop_posts WHERE id=?').bind(id).run();return json({ok:true,id,removed:true})}
    const res=await recordPosted(env,{...d,source:'dashboard'},{sendTelegram:d.sendTelegram!==false,resend:d.resend===true});
    return res.error?json({error:res.error},400):json(res);
+  }
+  if(path==='/api/auto-post'&&request.method==='POST'){
+   // Scanner workflow (Bearer AUTO_POST_SECRET) posts new deals; a signed-in session may only preview (dry run).
+   const bearer=(request.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');
+   const viaSecret=!!(env.AUTO_POST_SECRET&&bearer&&equal(bearer,env.AUTO_POST_SECRET));
+   const viaSession=!viaSecret&&originOK(request)&&await authorized(request,env);
+   if(!viaSecret&&!viaSession)return json({error:'Not allowed'},403);
+   const text=await request.text();if(text.length>AUTO_MAX_BODY)return json({error:'Too large'},413);
+   let d={};try{d=text?JSON.parse(text):{}}catch{return json({error:'Invalid JSON'},400)}
+   let deals=Array.isArray(d.deals)?d.deals:null,updated=String(d.updated||'').slice(0,60);
+   if(!deals){const feed=await fetchScannerFeed();deals=feed.deals;updated=feed.updated}
+   const res=await runAutoPost(env,{deals,scanUpdated:updated,source:viaSecret?'scanner':'preview',dryRun:viaSession||d.dryRun===true,force:viaSecret&&d.force===true});
+   return json(res);
+  }
+  if(path==='/api/auto-post/settings'&&(request.method==='GET'||request.method==='POST')){
+   if(!(request.method==='GET'||originOK(request))||!(await authorized(request,env)))return json({error:'Sign in first'},403);
+   let s2;
+   if(request.method==='POST'){const d=await request.json().catch(()=>({}));await saveAutoSettings(env,d)}
+   s2=await getAutoSettings(env);
+   return json({enabled:s2.enabled,cap:s2.cap,minDiscount:s2.minDiscount,lastRun:s2.lastRun,telegram:!!(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID),secretSet:!!env.AUTO_POST_SECRET});
   }
   if(path==='/api/telegram/test'&&request.method==='POST'){
    if(!originOK(request)||!(await authorized(request,env)))return json({error:'Sign in first'},403);

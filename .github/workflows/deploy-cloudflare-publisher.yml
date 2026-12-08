@@ -5,6 +5,7 @@ on:
     paths:
       - 'cloudflare/daily-drops-publisher-worker.js'
       - 'cloudflare/worker.test.mjs'
+      - 'cloudflare/auto-post.test.mjs'
       - '.github/workflows/deploy-cloudflare-publisher.yml'
   workflow_dispatch:
 permissions:
@@ -42,7 +43,7 @@ jobs:
         run: node --check cloudflare/daily-drops-publisher-worker.js
       - name: Test Worker (posted deals, Telegram dedupe, Facebook sync) offline
         if: steps.configured.outputs.ready == 'true'
-        run: node --test cloudflare/worker.test.mjs
+        run: node --test cloudflare/worker.test.mjs cloudflare/auto-post.test.mjs
       - name: Create deployment config using existing D1 database
         if: steps.configured.outputs.ready == 'true'
         shell: bash
@@ -81,10 +82,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          AUTO_POST_SECRET: ${{ secrets.AUTO_POST_SECRET }}
         shell: bash
         run: |
           # Each value is piped straight to Cloudflare and never echoed. Missing ones are skipped.
-          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID FB_PAGE_ID FB_PAGE_TOKEN; do
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID FB_PAGE_ID FB_PAGE_TOKEN AUTO_POST_SECRET; do
             if [[ -z "${!name}" ]]; then echo "::notice::$name repo secret not set; that feature stays off."; continue; fi
             printf '%s' "${!name}" | npx --yes wrangler@4 secret put "$name" --config wrangler.json >/dev/null
             echo "$name stored on Worker"
