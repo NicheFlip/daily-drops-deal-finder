@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T07:39:07.216659+00:00",
+  "updated": "2026-12-08T08:11:12.739935+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B076611KCY",
+      "title": "Vitamin C Serum For Face \u2013 Anti Aging Face Serum with Vitamin C, Hyaluronic Acid, Vitamin E. Brightening Formula. Improve Appearance of Dark Spots, Tone, Fine Lines & Wrinkles, Glo",
+      "category": "Beauty",
+      "url": "https://www.amazon.com/dp/B076611KCY",
+      "imageUrl": "https://m.media-amazon.com/images/I/41ylEdhGCUL._SL160_.jpg",
+      "price": 7.99,
+      "referencePrice": 13.99,
+      "discountPercent": 43,
+      "dealScore": 3,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T08:11:12.739935+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Florence Dermatologist Tested",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B0GCH8KY4V",
       "title": "NULAS 15-Piece Kitchen Knife Set with Block and Built-In Sharpener, Black | High-carbon stainless steel blades, nonstick coating, ergonomic handles and dishwasher-safe care",
