@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T00:41:15.453796+00:00",
+  "updated": "2026-12-08T01:11:13.601588+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09BXT3J9Z",
+      "title": "Amazon Basics Facial Tissues with Lotion, 2-Ply, 1350 Count (18 Packs of 75), Cube Box, (Packaging May Vary)",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B09BXT3J9Z",
+      "imageUrl": "https://m.media-amazon.com/images/I/41UNeIzikDL._SL160_.jpg",
+      "price": 15.73,
+      "referencePrice": 27.7,
+      "discountPercent": 43,
+      "dealScore": 3,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T01:11:13.601588+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0HS13FGKS",
       "title": "The Coffee Cookbook for Beginners: Easy Coffeehouse Drinks, Iced Lattes, Sweet Treats and Breakfast Recipes with Simple Brewing Techniques for Your Home Kitchen",
