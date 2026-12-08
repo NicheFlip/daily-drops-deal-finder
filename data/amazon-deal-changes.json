@@ -1,21 +1,5 @@
 {
-  "updated": "2026-12-08T06:11:15.218623+00:00",
-  "changes": [
-    {
-      "asin": "B0F3BB8D37",
-      "title": "Blink Mini 2K+ (newest model) \u2013 Plug-in Home & Pet Indoor Security Camera with 2K video resolution, night vision, enhanced audio, motion detection \u2013 1 camera (Black)",
-      "previousObservedPrice": 39.99,
-      "currentObservedPrice": 15.99,
-      "dropPercent": 60.0,
-      "newObservedLow": true,
-      "checkedAt": "2026-12-08T06:11:15.218623+00:00",
-      "url": "https://www.amazon.com/dp/B0F3BB8D37",
-      "seller": "Amazon.com",
-      "soldByAmazon": true,
-      "isPrime": true,
-      "freeShipping": true,
-      "shippingStatus": "amazon"
-    }
-  ],
+  "updated": "2026-12-08T06:41:14.537186+00:00",
+  "changes": [],
   "note": "API-observed price drops only; checkout not verified."
 }
