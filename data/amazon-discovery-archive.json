@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T04:11:13.487217+00:00",
+  "updated": "2026-12-08T04:41:14.747201+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0FD7G48D4",
+      "title": "Prime Carbonized Bamboo Wooden Spoons for Cooking Set of 7 Pcs \u2013 Wooden Cooking Utensils with Long Handle, Includes Flat Wood Spoon, Bamboo Spatula, and Slotted Spoon for Kitchen U",
+      "category": "HomeAndKitchen",
+      "url": "https://www.amazon.com/dp/B0FD7G48D4",
+      "imageUrl": "https://m.media-amazon.com/images/I/51g8YY0htbL._SL160_.jpg",
+      "price": 9.99,
+      "referencePrice": 19.99,
+      "discountPercent": 50,
+      "dealScore": 10,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 11.99,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T04:41:14.747201+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "WOODLANDS AMERICA",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B078GWPQQY",
       "title": "The Children's Place Girls Basic Denim Jacket,Azure Wash,XL (14)",
