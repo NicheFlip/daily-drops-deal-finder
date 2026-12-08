@@ -680,12 +680,13 @@ async function fetchScannerFeed(){
  if(!r.ok)throw new Error('feed HTTP '+r.status);
  const b=await r.json();return {deals:Array.isArray(b.deals)?b.deals:[],updated:String(b.updated||'')};
 }
-// Cron safety net: only when no scanner call has posted for ~50 minutes (so it never doubles the normal run).
+// Cron safety net: only after one scanner call has worked, and only when none has run for ~50 minutes (so it never doubles the normal run).
 async function autoPostFallback(env){
  if(!env.DB||!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_CHAT_ID)return {status:'skipped'};
  const s=await getAutoSettings(env);if(!s.enabled)return {status:'off'};
  const last=s.lastRun&&Date.parse(s.lastRun.at);
- if(Number.isFinite(last)&&Date.now()-last<AUTO_FALLBACK_MINUTES*60000)return {status:'recent_run'};
+ if(!Number.isFinite(last))return {status:'not_started'};  // the scanner's own call must have worked once before the safety net turns on
+ if(Date.now()-last<AUTO_FALLBACK_MINUTES*60000)return {status:'recent_run'};
  const feed=await fetchScannerFeed();
  return runAutoPost(env,{deals:feed.deals,scanUpdated:feed.updated,source:'cron'});
 }

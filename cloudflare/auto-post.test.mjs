@@ -147,6 +147,10 @@ test('HTTP: secret required to post; sessions may only preview; settings need si
 test('cron fallback only runs when no scanner call posted recently',async()=>{
  const live=deal('B0HHHHHH01',70,{checkedAt:new Date().toISOString()});
  const log=[];globalThis.fetch=fakeFetch(log,{feed:{updated:'scan-cron',deals:[live]}});const e=env(TG);
+ assert.equal((await T.autoPostFallback(e)).status,'not_started');  // never before the scanner's own call has worked
+ assert.equal(tgCalls(log).length,0);
+ await T.runAutoPost(e,{deals:[],scanUpdated:'scan-0',delayMs:0});
+ await e.DB.prepare("INSERT INTO auto_post_settings (key,value) VALUES ('lastRun',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify({at:new Date(Date.now()-90*60000).toISOString()})).run();
  const first=await T.autoPostFallback(e);assert.equal(first.status,'done');assert.equal(first.posted.length,1);
  assert.equal((await T.autoPostFallback(e)).status,'recent_run');
  const e2=env();assert.equal((await T.autoPostFallback(e2)).status,'skipped');
