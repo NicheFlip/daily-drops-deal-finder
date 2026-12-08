@@ -428,19 +428,14 @@ function buildTelegramCaption(d,limit=TELEGRAM_CAPTION_LIMIT){
  if(!captionWasPrice(base)){const w=dealWasPrice(d);if(w)base.wasPrice=w}
  if(!captionCleanCode(base.couponCode||base.coupon)){const c=telegramCoupon(d);if(c&&c.kind==='clip')base.couponNote=(base.couponNote||'')+' clip coupon on page'}
  const link=telegramLink(d);
- const disc=htmlEscape(DISCLOSE(d));
- const render=plain=>{
-  const lines=plain.split('\n').map(l=>{
-   const m=l.match(/^👉 (\S+) #ad$/);
-   if(m)return '👉 <a href="'+htmlEscape(m[1])+'">'+htmlEscape(m[1])+'</a> #ad';
-   const c=l.match(/^🏷 USE CODE: (\S+)$/);
-   if(c)return '🏷 USE CODE: <code>'+htmlEscape(c[1])+'</code>';
-   return htmlEscape(l);
-  });
-  return lines.join('\n')+'\n\n'+disc;
- };
- let text=render(buildDealCaption(base,link));
- for(let max=60;text.length>limit&&max>=12;max-=12)text=render(buildDealCaption({...base,title:captionShortTitle(titleFallback,max)},link));
+ const html=plain=>plain.split('\n').map(l=>{
+  if(link&&l===(link+' #ad').trim())return '<a href="'+htmlEscape(link)+'">'+htmlEscape(link)+'</a> #ad';
+  const c=l.match(/^🏷 USE CODE: (\S+)$/);
+  if(c)return '🏷 USE CODE: <code>'+htmlEscape(c[1])+'</code>';
+  return htmlEscape(l);
+ }).join('\n');
+ let text=html(buildTelegramPost(base,link));
+ for(let max=7;text.length>limit&&max>=3;max--)text=html(buildTelegramPost({...base,title:telegramShortName(titleFallback,max)},link));
  return text;
 }
 async function telegramCall(env,method,body){
@@ -913,3 +908,84 @@ async fetch(request,env,ctx){
   return json({error:'Not found'},404);
  }catch(e){console.error('Publisher error',e);return json({error:'Publisher temporarily unavailable'},500)}
 }};
+/*TELEGRAM-POST-START*/
+// ---------------------------------------------------------------------------
+// Telegram-only caption (GB-20): short, like the big deal channels. Few lines,
+// no hashtags, no long disclosure (#ad covers the post). Facebook / Copy-post
+// captions keep using buildDealCaption above and are unchanged.
+//   🚨 77% OFF 🔥 PRICE DROP      (>=60% off)
+//   🔥 55% OFF                    (40-59% off)
+//   🔥                            (<40% / unknown, only for a price-drop or lowest-price flag)
+//   Short product name            (6-8 words)
+//   $29.99 (Reg. $129.99)
+//   🏷 USE CODE: X                (if any)
+//   ✂️ one deal note              (if any)
+//
+//   link #ad
+// ---------------------------------------------------------------------------
+function telegramDiscountPct(d){
+ d=d||{};const p=Number(d.price),w=Number(captionWasPrice(d));
+ if(p>0&&w>p){const pct=Math.round((1-p/w)*100);if(pct>=1&&pct<=99)return pct}
+ for(const k of ['discountPercent','discountPct','pctOff','percentOff']){const n=Number(d[k]);if(Number.isFinite(n)&&n>=1&&n<=99)return Math.round(n)}
+ for(const k of ['caption','note','description']){const m=String(d[k]||'').match(/(\d{1,2})\s*%\s*off/i);if(m){const n=Number(m[1]);if(n>=1&&n<=99)return n}}
+ return null;
+}
+function telegramHotFlag(d){
+ d=d||{};
+ if(d.priceDrop===true||d.newObservedLow===true||d.lowestPrice===true)return true;
+ if(/observed_(?:reduction|low)|new_low/i.test(String(d.priceEvidence||'')))return true;
+ const p=Number(d.price),prev=Number(d.previousPrice);if(p>0&&prev>p)return true;
+ return /\bprice drop|lowest (?:price|ever)|\brecord low\b/i.test([d.caption,d.note,d.description].map(x=>String(x||'')).join(' '));
+}
+function telegramHook(d){
+ const pct=telegramDiscountPct(d);
+ if(pct!==null&&pct>=60)return '🚨 '+pct+'% OFF 🔥 PRICE DROP';
+ if(pct!==null&&pct>=40)return '🔥 '+pct+'% OFF';
+ return telegramHotFlag(d)?'🔥':'';
+}
+// Spec words that start a list of features rather than the product name.
+const TG_SPEC_WORDS=/^(?:with|w\/|for|includes?|featuring|features?)\b/i;
+function telegramShortName(title,maxWords=8){
+ let t=captionShortTitle(String(title||''),400).replace(/…$/,'');
+ t=t.replace(/\s*\([^)]*\)/g,' ').replace(/\s*\[[^\]]*\]\s*/g,' ').replace(/\s+/g,' ').trim();
+ // Cut at the first comma, colon, semicolon or sentence end.
+ let cut=t.search(/\s*[,;:]\s*|\.\s|\.$/);
+ // Dash: keep the part after it when the part before is short ("Blink Outdoor 4 – Wireless smart security camera").
+ const dash=t.search(/\s+[–—-]\s+/);
+ if(dash>=0&&(cut<0||dash<cut)){
+  const left=t.slice(0,dash).trim(),right=t.slice(dash).replace(/^\s+[–—-]\s+/,'');
+  if(left.split(/\s+/).length<=5&&!TG_SPEC_WORDS.test(right))t=left+' '+right;
+  else t=left;
+  cut=t.search(/\s*[,;:]\s*|\.\s|\.$/);
+ }
+ if(cut>=0)t=t.slice(0,cut);
+ t=t.replace(/\s+[–—-]\s+/g,' ').replace(/[\s\-–—:,;.!|]+$/,'').replace(/\s+/g,' ').trim();
+ const words=t.split(' ').filter(Boolean);
+ if(words.length>maxWords)t=words.slice(0,maxWords).join(' ').replace(/[\s\-–—:,;.!|]+$/,'');
+ return t;
+}
+function telegramPriceLine(d){
+ d=d||{};const price=captionDealPrice(d.price);if(!price)return '';
+ const was=Number(captionWasPrice(d));
+ return price+(was>Number(d.price)?' (Reg. '+captionRegPrice(was)+')':'');
+}
+function telegramNoteLine(d,code){
+ const notes=captionDealNotes(d,code).filter(n=>!(code&&/USE CODE/i.test(n)));
+ if(notes.length)return notes[0];
+ if(!code&&captionClipCoupon(d))return '✂️ Clip the coupon on the page';
+ return '';
+}
+// Plain-text Telegram caption (not escaped).
+function buildTelegramPost(d,link){
+ d=d||{};const lines=[];
+ const url=captionLink(d,link);
+ const code=captionCleanCode(d.couponCode||d.coupon)||captionCodeFromText(d);
+ const hook=telegramHook(d);if(hook)lines.push(hook);
+ const name=telegramShortName(d.title);if(name)lines.push(name);
+ const price=telegramPriceLine(d);if(price)lines.push(price);
+ if(code)lines.push('🏷 USE CODE: '+code);
+ const note=telegramNoteLine(d,code);if(note)lines.push(note);
+ lines.push('',(url+' #ad').trim());
+ return lines.join('\n');
+}
+/*TELEGRAM-POST-END*/
