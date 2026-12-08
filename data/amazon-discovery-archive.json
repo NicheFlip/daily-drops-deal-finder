@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T08:41:13.264082+00:00",
+  "updated": "2026-12-08T09:11:14.859776+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0DHLQT3CG",
+      "title": "Blink Outdoor 4 \u2013 Wireless smart security camera, two-year battery life, 1080p HD day and infrared night live view, two-way talk. Sync Module Core included \u2013 3 camera system",
+      "category": "Electronics",
+      "url": "https://www.amazon.com/dp/B0DHLQT3CG",
+      "imageUrl": "https://m.media-amazon.com/images/I/21vbapsgBLL._SL160_.jpg",
+      "price": 44.99,
+      "referencePrice": 189.99,
+      "discountPercent": 76,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 65.99,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T09:11:14.859776+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0B91Z31ND",
       "title": "PHILIPS LED Ultra Definition Daylight Light Bulbs, 4-Pack | 800 Lumen, 5000K, Dimmable, Frosted Flicker-Free, CRI 95 True Colors, Glass Design, Up to 15000 Hour Lifespan",
