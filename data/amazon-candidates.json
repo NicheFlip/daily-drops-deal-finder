@@ -1,6 +1,29 @@
 {
-  "updated": "2026-12-08T06:41:14.537186+00:00",
-  "candidates": [],
-  "count": 0,
+  "updated": "2026-12-08T07:11:14.776946+00:00",
+  "candidates": [
+    {
+      "asin": "B0DHLSWJXL",
+      "title": "Blink Outdoor 4 \u2013 Wireless smart security camera, two-year battery life, 1080p HD day and infrared night live view, two-way talk. Sync Module Core included \u2013 2 camera system",
+      "category": "Electronics",
+      "url": "https://www.amazon.com/dp/B0DHLSWJXL",
+      "imageUrl": "https://m.media-amazon.com/images/I/21v3z0vIWHL._SL160_.jpg",
+      "price": 29.99,
+      "referencePrice": 129.99,
+      "discountPercent": 77,
+      "dealScore": 20,
+      "everydayEssential": false,
+      "reason": "Observed price drop",
+      "previousObservedPrice": 44.99,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T07:11:14.776946+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    }
+  ],
+  "count": 1,
   "note": "Research queue only; not verified at checkout. Unchanged offers suppressed."
 }
