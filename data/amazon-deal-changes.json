@@ -1,5 +1,51 @@
 {
-  "updated": "2026-12-08T08:11:12.739935+00:00",
-  "changes": [],
+  "updated": "2026-12-08T08:41:13.264082+00:00",
+  "changes": [
+    {
+      "asin": "B00DTIGWV6",
+      "title": "Parent's Choice Gentle Clean Fragrance-free Unscented No Scent Baby Wet Wipes Suitable for Sensitive Skin Infused with Vitamin E and Aloe, 240 Count (Value Pack Includes 3 80-Count",
+      "previousObservedPrice": 15.99,
+      "currentObservedPrice": 5.55,
+      "dropPercent": 65.3,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T08:41:13.264082+00:00",
+      "url": "https://www.amazon.com/dp/B00DTIGWV6",
+      "seller": "Legacy Edit",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0FFF3757L",
+      "title": "medicube Multi Silicone Jelly Brush - Pore Brush & Face Mask Applicator | 4-in-1 Multi Silicone Jelly Brush for Pore Cleansing - Face Mask Application & Gentle Face Massage, Korean",
+      "previousObservedPrice": 8.99,
+      "currentObservedPrice": 3.2,
+      "dropPercent": 64.4,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-08T08:41:13.264082+00:00",
+      "url": "https://www.amazon.com/dp/B0FFF3757L",
+      "seller": "Medicube & Aprilskin",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
+    {
+      "asin": "B0D1XLXSSY",
+      "title": "medicube Jelly Brush - Mask Application Tool for Even Coverage | Easy to Clean, Durable Silicone - For All Skin Types, Kbeauty Accessory, 1 Piece",
+      "previousObservedPrice": 7.99,
+      "currentObservedPrice": 3.2,
+      "dropPercent": 59.9,
+      "newObservedLow": true,
+      "checkedAt": "2026-12-08T08:41:13.264082+00:00",
+      "url": "https://www.amazon.com/dp/B0D1XLXSSY",
+      "seller": "Medicube & Aprilskin",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    }
+  ],
   "note": "API-observed price drops only; checkout not verified."
 }
