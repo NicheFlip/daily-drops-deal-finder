@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T12:11:18.547809+00:00",
+  "updated": "2026-12-08T12:41:14.464561+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B06XPSP1ZJ",
+      "title": "DreamBone Kabobz Rawhide-Free Dog Treats With Real Protein, 18 Count | Daily Chew, Digests Safely and Completely, Made With Real Chicken, Duck, Pork and Veggies, For Adult Dogs",
+      "category": "PetSupplies",
+      "url": "https://www.amazon.com/dp/B06XPSP1ZJ",
+      "imageUrl": "https://m.media-amazon.com/images/I/516pbppHweL._SL160_.jpg",
+      "price": 8.11,
+      "referencePrice": 17.89,
+      "discountPercent": 55,
+      "dealScore": 15,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T12:41:14.464561+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B0BG9B1JJ8",
       "title": "Kipling Women's Seoul Extra Large 17\u201d Laptop Backpack, Durable, Roomy with Padded Shoulder Straps, Bag",
