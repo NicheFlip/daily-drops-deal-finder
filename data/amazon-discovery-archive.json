@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T11:11:21.120390+00:00",
+  "updated": "2026-12-08T11:41:15.704280+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B0CNCL35CH",
+      "title": "Dr.Melaxin Calcium Collagen Multi Balm Stick for Eye, Neck & Face, 0.31oz | Adenosine Firming Stick for Wrinkles, Under Eye Balm for Dark Circles, Hollow Under Eyes & Smile Lines, ",
+      "category": "Beauty",
+      "url": "https://www.amazon.com/dp/B0CNCL35CH",
+      "imageUrl": "https://m.media-amazon.com/images/I/31VAEP73URL._SL160_.jpg",
+      "price": 11.4,
+      "referencePrice": 19.0,
+      "discountPercent": 40,
+      "dealScore": 0,
+      "everydayEssential": false,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T11:41:15.704280+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Dr.Melaxin_Official",
+      "soldByAmazon": false,
+      "isPrime": null,
+      "freeShipping": null,
+      "shippingStatus": "third_party"
+    },
     {
       "asin": "B074QC9B33",
       "title": "Nature Made Multivitamin + Omega-3, Multivitamin Gummies for Adults, 140 Ct | Adult Gummy Vitamins & Minerals, Multivitamin Gummies for Women and Men, Daily Nutritional Support, 70",
