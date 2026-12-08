@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-08T01:41:13.560865+00:00",
+  "updated": "2026-12-08T02:11:16.277115+00:00",
   "retentionDays": null,
   "events": [
+    {
+      "asin": "B09C31HJYF",
+      "title": "Amazon Basics Facial Tissues with Lotion, 2-Ply, 300 Count (4 Boxes, 75 Tissues per Box), Packaging May Vary",
+      "category": "All",
+      "url": "https://www.amazon.com/dp/B09C31HJYF",
+      "imageUrl": "https://m.media-amazon.com/images/I/419WqsQhYvL._SL160_.jpg",
+      "price": 3.76,
+      "referencePrice": 6.84,
+      "discountPercent": 45,
+      "dealScore": 5,
+      "everydayEssential": true,
+      "reason": "First observation",
+      "previousObservedPrice": null,
+      "newObservedLow": false,
+      "checkedAt": "2026-12-08T02:11:16.277115+00:00",
+      "verification": "Amazon API snapshot; checkout and coupon stacking not verified",
+      "seller": "Amazon.com",
+      "soldByAmazon": true,
+      "isPrime": true,
+      "freeShipping": true,
+      "shippingStatus": "amazon"
+    },
     {
       "asin": "B09BXT3J9Z",
       "title": "Amazon Basics Facial Tissues with Lotion, 2-Ply, 1350 Count (18 Packs of 75), Cube Box, (Packaging May Vary)",
